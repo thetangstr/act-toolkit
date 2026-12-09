@@ -1,0 +1,50 @@
+{
+  "inventory_version": 1,
+  "mode": "code",
+  "read_at": "Bench Fittings stub source",
+  "signin": {
+    "identifier": "email",
+    "method": "password and email code",
+    "where": [
+      "stub-business/server.ts:85"
+    ],
+    "can_grant_limited_access": true,
+    "customer_id_field": "id (stub-business/server.ts:13)"
+  },
+  "actions": [
+    {
+      "id": "A-01",
+      "action": "See my fitting",
+      "who": "signed-in customer",
+      "where": [
+        "stub-business/server.ts:127"
+      ],
+      "reads": [
+        "bookings"
+      ],
+      "changes": [],
+      "money": "none",
+      "undoable": "not applicable",
+      "policies": [],
+      "reached_today": "api",
+      "confidence": "read"
+    },
+    {
+      "id": "A-02",
+      "action": "See my account summary",
+      "who": "signed-in customer",
+      "where": [
+        "stub-business/server.ts:140"
+      ],
+      "reads": [
+        "account"
+      ],
+      "changes": [],
+      "money": "none",
+      "undoable": "not applicable",
+      "policies": [],
+      "reached_today": "api",
+      "confidence": "read"
+    }
+  ]
+}

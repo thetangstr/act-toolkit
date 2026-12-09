@@ -1,0 +1,4865 @@
+[
+  {
+    "name": "17hats",
+    "kind": "events",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Public/embedded slot picker; immediate scheduling or configured approval/payment. Account, card/deposit specifics and CAPTCHA not found (S119) (S120).",
+    "staff_ui": "web",
+    "ai_today": "17hats MCP launched November 24, 2026. Claude/ChatGPT can look up pipeline/invoices, update records, build forms/workflows and send with member approval (S121).",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "ABC Glofox",
+    "kind": "classes",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": true
+    },
+    "api_docs_url": "https://api-portal.glofox.com/api-portal/glofox/api/openapi-reference.html",
+    "customer_flow": "web",
+    "customer_flow_requires": "Customer portal asks users to sign in or create an account before booking. Specific deposit/card rule not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Front Desk Agent answers and books. Sales Agent nurtures leads. Available in Sept. 2026.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Acuity Scheduling",
+    "kind": "classes",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://developers.acuityscheduling.com/reference/quick-start",
+    "customer_flow": "web",
+    "customer_flow_requires": "Hosted class scheduler. Studio can require a deposit or prepayment and configure intake.",
+    "staff_ui": "mixed",
+    "ai_today": "Booking Assistant recommends services and appointment time slots. November 2026 help excludes classes and describes a hosted checkout handoff.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Acuity Scheduling",
+    "kind": "personal-care",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": false
+    },
+    "api_docs_url": "https://developers.acuityscheduling.com/reference/quick-start",
+    "customer_flow": "web",
+    "customer_flow_requires": "Booking page. Account optional (inferred from booking while logged out). Card/deposit/payment depends on merchant settings. Bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Acuity Scheduling",
+    "kind": "pet-care",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://developers.acuityscheduling.com/reference/quick-start",
+    "customer_flow": "web",
+    "customer_flow_requires": "Guest booking possible; optional client accounts. Merchant may require card details, full payment or deposit. Invisible Google reCAPTCHA.",
+    "staff_ui": "mixed",
+    "ai_today": "Booking Assistant widget (documented Nov 25, 2026) recommends services/time slots and hands checkout to the client; Acuity Assistant answers/routes support. Reserve with Google advertises AI Mode as coming soon.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Advance Auto Parts APAL / AdvancePro",
+    "kind": "auto-services",
+    "covers": [
+      "operations",
+      "supplier"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Consumer shop web and Advance Professional ordering app. Professional account required. Guest/card/deposit/bot details not verified.",
+    "staff_ui": "unknown",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Airbnb",
+    "kind": "lodging",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://developer.withairbnb.com/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Guest must set up an account, provide payment and verify identity. Instant Book or request to book depends on listing. Universal deposit and bot-check requirements not found.",
+    "staff_ui": "mixed",
+    "ai_today": "September 2026 release announced natural-language or voice search and AI chat support. Transactional AI checkout not found.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Akada / DanceWorks",
+    "kind": "classes",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Parent portal offers online registration and a family app. Payment is supported. Exact card or deposit requirement not found.",
+    "staff_ui": "mixed",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Alert Rental / EasyPro",
+    "kind": "rentals",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Optional merchandising site shows live availability and lets the operator authorize customers to order or change. Card/deposit/bot requirements not found.",
+    "staff_ui": "mixed",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "ALLDATA Manage Online",
+    "kind": "auto-services",
+    "covers": [
+      "operations",
+      "supplier"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "unknown",
+    "customer_flow_requires": "Manage Online retail booking not found. ALLDATA Shop Manager is a distinct product with a Booking Portal.",
+    "staff_ui": "web",
+    "ai_today": "ALLDATA Diagnostic Intelligence began April 2026 and supports diagnosis in a separate product. Manage Online assistant and connection not found.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Amilia SmartRec",
+    "kind": "classes",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://app.amilia.com/ApiDocs/ApiDocs/v3org.html",
+    "customer_flow": "web",
+    "customer_flow_requires": "Amilia account required and first purchase requires consent to share information. Card and deposit rules by studio not found.",
+    "staff_ui": "web",
+    "ai_today": "SmartRec Connector MCP beta, Nov. 2026, approved org admins. Reads availability/pricing and edits selected activity details. Cannot register people.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Angi",
+    "kind": "home-services",
+    "covers": [
+      "booking"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Pre-priced work online with email sign-in at checkout and upfront price. Website also accepts quote requests. [S222]",
+    "staff_ui": "mixed",
+    "ai_today": "AI Helper (June 2025) scopes requests. Angi app in ChatGPT (March 2026) and Gemini guide matching. September 2026 sponsored ChatGPT pilot enters service request flow. [S224] [S225]",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "ASA TireMaster",
+    "kind": "auto-services",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Optional TireConnect website requests. Account, card/deposit and bot requirements not found.",
+    "staff_ui": "desktop",
+    "ai_today": "ASA OMNI (2026), separate vendor AI inspection notes app. Native AI receptionist not found.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Aspire",
+    "kind": "home-services",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://guide.youraspire.com/apidocs/faqs",
+    "customer_flow": "web",
+    "customer_flow_requires": "Invite and account/password for customer portal. Existing visit dates visible. Self-serve consumer time slots not found. [S190] [S191]",
+    "staff_ui": "mixed",
+    "ai_today": "Command Center/Atlas (October 8, 2026 limited release) answers business questions and builds visuals. Public MCP not found. [S197]",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "ATDOnline",
+    "kind": "auto-services",
+    "covers": [
+      "supplier"
+    ],
+    "api_access": "unknown",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "none",
+    "customer_flow_requires": "Wholesale staff portal only for active ATD trade customers. B2C booking/order not found.",
+    "staff_ui": "web",
+    "ai_today": "none found (ATD describes AI routing for its own deliveries)",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "AutoLeap",
+    "kind": "auto-services",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Shop-site and Google booking can offer a time. Card, deposit, account and bot check not found.",
+    "staff_ui": "web",
+    "ai_today": "AIR (April 2026) collects contact and vehicle details and places appointment requests on the calendar.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Autologue AIS",
+    "kind": "auto-services",
+    "covers": [
+      "operations",
+      "supplier"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "unknown",
+    "customer_flow_requires": "AIS itself has no public buyer page found. Ask whether the store deploys a separate commerce connector.",
+    "staff_ui": "terminal",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "AutoOps (Steer)",
+    "kind": "auto-services",
+    "covers": [
+      "booking"
+    ],
+    "api_access": "unknown",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://api.autoops.com/docs/website-installation.md",
+    "customer_flow": "web",
+    "customer_flow_requires": "Embedded flow collects contact, vehicle, requested service and timing. Account/card/bot controls not established. TireConnect variant can include payment.",
+    "staff_ui": "web",
+    "ai_today": "AutoOps Pro AI-suggested replies for staff. AutoOps Voice hands callers to a text booking link. Separate launch dates not found.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "AutoZone Z-net / store POS",
+    "kind": "auto-services",
+    "covers": [
+      "operations",
+      "supplier"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Consumer online order and participating store pickup. Counter requires order and ID. AutoZonePro is commercial. Guest/card/deposit and bot requirements not verified.",
+    "staff_ui": "unknown",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "BentoBox / Clover Hospitality Reservations",
+    "kind": "restaurants",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Name, phone and email. Account, card/deposits and bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Bike Rental Manager",
+    "kind": "rentals",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": false,
+      "create_booking_or_order": false,
+      "change_or_cancel": true,
+      "payment": false
+    },
+    "api_docs_url": "https://api-us.bikerentalmanager.com/docs",
+    "customer_flow": "web",
+    "customer_flow_requires": "Customer booking page. Stripe card option with operator-configured amount. Login and bot check not found.",
+    "staff_ui": "web",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Boatsetter",
+    "kind": "rentals",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Verified account and payment details to book. Deposit and bot requirements not found.",
+    "staff_ui": "mixed",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Bookeo",
+    "kind": "tours",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": false
+    },
+    "api_docs_url": "https://www.bookeo.com/api/setup/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Embedded or hosted web booking; optional returning-customer sign-in, gateway card/wallets and configured deposits. Bot check not found.",
+    "staff_ui": "web",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Booker",
+    "kind": "personal-care",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": true,
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://developers.booker.com/apis",
+    "customer_flow": "web",
+    "customer_flow_requires": "Branded responsive booking, card for paid online bookings, saved card opt-in. Account and bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Messenger[ai] (2026 snapshot), answers client questions, responds to missed calls and supports sales. Booking behavior not found in cited pricing copy.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Booking.com",
+    "kind": "lodging",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": true
+    },
+    "api_docs_url": "https://developers.booking.com/demand/docs/getting-started/prerequisites",
+    "customer_flow": "web",
+    "customer_flow_requires": "Guest site and app. A valid card is needed for most properties as a guarantee. Deposit and prepayment vary by rate/property. Account and bot-check requirements not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Smart Messenger and Auto-Reply (October 2025) assist property-to-guest communications. Vendor announced a ChatGPT app for accommodation browsing and handoff to its website.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "BookingKoala",
+    "kind": "home-services",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Hosted booking checkout. Card is required when cash/check is disabled. Login, separate deposit and bot check not found. [S171]",
+    "staff_ui": "mixed",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Booksy",
+    "kind": "personal-care",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://docs.booksy.com/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Booksy account to book. Business may require deposit or card on file. Bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Google AI Mode (Nov 2025) can book into a provider calendar. US ChatGPT plugin (Oct 2026) displays live slots and directs to Booksy checkout. Native AI Receptionist beta (Oct 2026) answers calls and books.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Booqable",
+    "kind": "rentals",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": true
+    },
+    "api_docs_url": "https://developers.booqable.com/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Hosted checkout, optional or mandatory account depending on operator, online payments and optional security deposit. Bot check not found.",
+    "staff_ui": "web",
+    "ai_today": "Bo for staff, July 30, 2026. Reviews shortages, conflicts, upcoming pickups and quote follow-up.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Boulevard",
+    "kind": "personal-care",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": true
+    },
+    "api_docs_url": "https://developers.joinblvd.com/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Valid card required. Existing clients get a verification code. New clients supply contact details. Deposit if configured. Separate bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Beau (Nov 2026 text update), handles voice/text and appointment booking, changes, confirmation and cancellations.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Bókun",
+    "kind": "rentals",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": true
+    },
+    "api_docs_url": "https://bokun.dev/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Hosted or embedded booking pages and online payment options. Account, deposit and bot requirements not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Bókun AI Booking Agent, documented by 2026, launch date not found. Parses email/WhatsApp or phone details into staff-created bookings.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Bókun",
+    "kind": "tours",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": true
+    },
+    "api_docs_url": "https://docs.bokun.io/en/articles/327-using-bokun-s-api-and-web-services",
+    "customer_flow": "web",
+    "customer_flow_requires": "Web widget; contact and optional pickup fields. Configurable card, full payment, deposit or pay on arrival. Account and bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "AI Booking Agent drafts from inbound requests and Bókun merchant MCP lists products, checks availability and holds bookings (September 2026).",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Calendly",
+    "kind": "classes",
+    "covers": [
+      "booking"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://developer.calendly.com/docs/api-guides/schedule-events-with-ai-agents",
+    "customer_flow": "web",
+    "customer_flow_requires": "Invitees can book without a Calendly account. Organizer can require email verification or Stripe/PayPal payment.",
+    "staff_ui": "mixed",
+    "ai_today": "Callie inbox scheduling, Aug. 2026. Vendor MCP for booking and cancellation, Oct. 2026.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Campground Master",
+    "kind": "lodging",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Hercules/Reservation Friend can provide website bookings, card payment and confirmation where enabled. Other parks may use a manual request form or take bookings through staff. Account and bot-check requirements not found.",
+    "staff_ui": "desktop",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Campspot",
+    "kind": "lodging",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://software.campspot.com/features/integrations/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Park direct booking and Campspot Marketplace. Marketplace takes full payment at booking and pays the park. Park-direct deposit policy may vary. Accounts are available to view trips. Whether an account or bot check is required at booking was not found.",
+    "staff_ui": "web",
+    "ai_today": "Campspot AI (2026). Select features are in pilot with rollout planned into spring 2027. AI Voice talks to guests and helps with reservations. AI features also cover chat, analytics, marketing and pricing.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Caterease",
+    "kind": "events",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": false,
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://caterease.app/docs",
+    "customer_flow": "web",
+    "customer_flow_requires": "Optional Web Inquiry. Graze menu/modifiers/checkout lets staff review and convert orders to events or quick orders. Account, universal card/deposit and CAPTCHA rules not found (S70) (S71) (S76).",
+    "staff_ui": "mixed",
+    "ai_today": "Cai Assistant documented by October 2026 retrieves events, clients and reports. Launch date and booking execution not found (S73).",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "CaterZen",
+    "kind": "events",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Vendor shows a customer-account web ordering flow. Supported options vary by seller, including card or pay on pickup/delivery. Mandatory account in all flows, deposit and CAPTCHA not found (S167) (S168).",
+    "staff_ui": "web",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Checkfront",
+    "kind": "rentals",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": true
+    },
+    "api_docs_url": "https://developers.checkfront.com/4.0/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Checkout forms and configurable deposit/full payment. Optional reCAPTCHA v3. Universal account requirement not found.",
+    "staff_ui": "mixed",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Checkfront",
+    "kind": "tours",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "open",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": true
+    },
+    "api_docs_url": "https://api.checkfront.com/overview/getting_started.html",
+    "customer_flow": "web",
+    "customer_flow_requires": "Hosted page/widget. Account, full or partial payment, deposit and payment-page reCAPTCHA are merchant settings.",
+    "staff_ui": "mixed",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "ChowNow",
+    "kind": "restaurants",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": "unknown",
+      "payment": true
+    },
+    "api_docs_url": "https://developer.chownow.com/docs/getting-started",
+    "customer_flow": "web",
+    "customer_flow_requires": "Account and approved payment required at checkout. Deposit and bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "ClassPass",
+    "kind": "classes",
+    "covers": [
+      "booking"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://developers.classpass.com/specInfo",
+    "customer_flow": "web",
+    "customer_flow_requires": "ClassPass web/app booking. Subscription and valid payment method for full access. Exact bot check not found.",
+    "staff_ui": "web",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "ClinicSense",
+    "kind": "personal-care",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Business booking page. Square No-Show Guard can require card or prepayment. Separate account requirement/bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "AI Scribe / voice-powered notes (documented 2026). Practitioners review AI drafts. Booking assistant not found.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Cloudbeds",
+    "kind": "lodging",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": true
+    },
+    "api_docs_url": "https://developers.cloudbeds.com/docs/property-and-group-account-api-access",
+    "customer_flow": "web",
+    "customer_flow_requires": "Direct engine with property-configured card capture, bank transfer or deposit. A valid authorization can be required to confirm. Account and bot-check requirements not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Guest Experience AI Agent (Q4 2026) answers property questions in the guest’s language and can turn a message into a staff ticket.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Clover",
+    "kind": "restaurants",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": true
+    },
+    "api_docs_url": "https://docs.clover.com/dev/docs/oauth-and-tokens-faqs",
+    "customer_flow": "web",
+    "customer_flow_requires": "Menu/cart shown. Account, card requirement, deposit and bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Clover Chatbot documented November 2026 for automated responses. Restaurant ordering or reservations capability not found.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "CosmoProf",
+    "kind": "personal-care",
+    "covers": [
+      "supplier"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Licensed professional or student uses pro account. Sign in, select a pickup store and check out. Payment method and bot check not found in published steps.",
+    "staff_ui": "mixed",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "DanceWorks Desktop",
+    "kind": "classes",
+    "covers": [
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "none",
+    "customer_flow_requires": "Public class booking screen not found for the desktop edition.",
+    "staff_ui": "desktop",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "DaySmart Pet (123Pet)",
+    "kind": "pet-care",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Cloud supports guest booking or login/account depending on merchant settings; card or deposit may be required. Desktop provides online booking with configurable card. CAPTCHA not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Rocky, AI support assistant (documented Aug 21, 2026), routes software-support requests. Native booking receptionist not found.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "DaySmart Salon",
+    "kind": "personal-care",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Business booking page. Configurable deposit or card on file. Account and bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "DaySmart Business Advisor (Oct 2025), answers merchant business questions and suggests next steps. Customer booking effect not found.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "dESCO ESC",
+    "kind": "home-services",
+    "covers": [
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "none",
+    "customer_flow_requires": "Homeowner web booking or ordering page not found.",
+    "staff_ui": "desktop",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Digital Dining",
+    "kind": "restaurants",
+    "covers": [
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "unknown",
+    "customer_flow_requires": "Native diner flow and checkout controls not found.",
+    "staff_ui": "desktop",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Dinerware",
+    "kind": "restaurants",
+    "covers": [
+      "operations"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": true,
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://pos.heartlandpaymentsystems.com/kb/kb_upload/file/Dinerware%20Checkmate%20Integration.pdf#page=6",
+    "customer_flow": "unknown",
+    "customer_flow_requires": "Native diner flow and checkout controls not found.",
+    "staff_ui": "desktop",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "DJ Event Planner",
+    "kind": "events",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Browser date checker and quote form. Staff follows up, then portal login and configured payment provider such as PayPal. Card requirement, deposit and CAPTCHA not found (S127).",
+    "staff_ui": "web",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "DoorDash Marketplace",
+    "kind": "restaurants",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": false,
+      "change_or_cancel": true,
+      "payment": false
+    },
+    "api_docs_url": "https://developer.doordash.com/en-US/docs/marketplace/overview/integration_requirements/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Consumer account may be required. Checkout payment method. Deposit and bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Ask DoorDash in-app natural-language search launched June 2026. September 2026 SMS beta offers cart and checkout. Private-beta ordering MCP.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Dubsado",
+    "kind": "events",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Hosted or embedded scheduler, or private link. Can take an appointment subject to forms and full payment of a configured scheduler invoice. Account/card/deposit/CAPTCHA specifics not found (S112) (S113).",
+    "staff_ui": "mixed",
+    "ai_today": "Dubsado MCP beta connects Claude and ChatGPT for read-only lookup in 2026 (S111). AI Notetaker was documented by August 7, 2026 and summarizes meetings (S117) (S118).",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Eat App",
+    "kind": "restaurants",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://restaurant.eatapp.co/migration/knowledge/using-the-eat-app-partner-api-to-get-and-post-availability",
+    "customer_flow": "web",
+    "customer_flow_requires": "Card/prepayment when venue shift has payment rule. Universal account and bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Restaurant MCP for ChatGPT/Claude, read-only answers about reservation and guest data. Launch date not found.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Epicor Eagle for the Aftermarket",
+    "kind": "auto-services",
+    "covers": [
+      "operations",
+      "supplier"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Optional vendor B2B/B2C web commerce, shop-specific account/card/deposit/bot checks not found.",
+    "staff_ui": "desktop",
+    "ai_today": "Epicor PIA (2023) inventory/stocking analysis sold as a companion product. AI receptionist not found.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Epicor Vision",
+    "kind": "auto-services",
+    "covers": [
+      "operations",
+      "supplier"
+    ],
+    "api_access": "unknown",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://www.epicor.com/en-us/products/enterprise-resource-planning-erp/vision/vision-in-the-cloud/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Vendor-described optional custom B2C eStores. Account, card/deposit and bot checks vary by merchant and were not verified.",
+    "staff_ui": "mixed",
+    "ai_today": "Epicor PIA (2023) stocking analysis offered to Vision users.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Event Rental Systems",
+    "kind": "rentals",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Online booking with payment. A merchant example requires a nonrefundable deposit. Universal account and bot requirements not found.",
+    "staff_ui": "mixed",
+    "ai_today": "AI Product Management announced April 24, 2023 for product descriptions and inventory copy. Current booking assistant not found.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Event Temple",
+    "kind": "events",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://developers.eventtemple.com/docs/before-you-start.md",
+    "customer_flow": "web",
+    "customer_flow_requires": "Venue booking engine emails a passwordless sign-in link, collects date/time, headcount, space/add-ons. Per-space instant or request mode; full/deposit/later payment varies. CAPTCHA not found (S148) (S147).",
+    "staff_ui": "web",
+    "ai_today": "AI Sales Suite August 2025, now AI Sales Coordinator. Can collect details and create a booking record for staff pipeline review (S151) (S152).",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Eventbrite",
+    "kind": "classes",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://www.eventbrite.com/platform/new/api",
+    "customer_flow": "web",
+    "customer_flow_requires": "Hosted or embedded checkout. Account created using buyer’s email address. Paid events use checkout; bot-check requirement not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Event discovery in ChatGPT advertised on the 2026 roadmap. Booking via the AI connection not found.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Eventective",
+    "kind": "events",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Public web marketplace and inquiry flow. Vendor can send contract and collect deposits. Account/card/CAPTCHA gates for the initial form not found (S233) (S232).",
+    "staff_ui": "web",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "eviivo",
+    "kind": "lodging",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://eviivo.com/api/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Website button/widget with secure card checkout and optional deposit. Account or bot-check requirement not found.",
+    "staff_ui": "mixed",
+    "ai_today": "eviivo Concierge (September 2023) answers property questions. The DirectBooker partnership (May 2026) uses MCP to show live rates/availability to ChatGPT and Claude before sending guests to the property’s site.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "EZRentOut",
+    "kind": "rentals",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": true
+    },
+    "api_docs_url": "https://ezo.io/ezrentout/developers/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Optional login restriction. Credit card or PayPal on enabled stores. Deposit and bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Zoe, documented by 2026, launch date not found. Adds assets from specifications, advises on maintenance and creates work orders.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "FareHarbor",
+    "kind": "rentals",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": false
+    },
+    "api_docs_url": "https://developer.fareharbor.com/api/external/v1/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Lightframe completes reservations on merchant site. Checkout requirements vary by merchant. Universal card/deposit/account/bot rules not found.",
+    "staff_ui": "mixed",
+    "ai_today": "FareHarbor Agent, April 27, 2026, handles guest communications and sends booking/payment links. ChatGPT distribution app announced April 15, 2026.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "FareHarbor",
+    "kind": "tours",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": false
+    },
+    "api_docs_url": "https://developer.fareharbor.com/api/external/v1/home",
+    "customer_flow": "web",
+    "customer_flow_requires": "Hosted Lightframe; cards and supported wallets. Configurable deposit. Buyer account and bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "FareHarbor MCP (2026-12-01) for permissioned staff reads and selected writes; FareHarbor Agent sends guests checkout links; Dashboard Assistant; consumer ChatGPT distribution (2026-04-15).",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Ferguson",
+    "kind": "home-services",
+    "covers": [
+      "supplier"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://developer.ferguson.com/",
+    "customer_flow": "web",
+    "customer_flow_requires": "For trade buyers. Account pricing/stock and commercial purchase orders, pickup or delivery. Public card/deposit/bot requirement not found. [S257] [S239]",
+    "staff_ui": "mixed",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "FieldEdge",
+    "kind": "home-services",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://docs-dev.fieldedge.com/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Vendor describes online appointment requests and has a public appointment landing page. Specific contractor checkout fields and confirmation semantics not found. [S105] [S110]",
+    "staff_ui": "mixed",
+    "ai_today": "Native AI not found. Vendor announced Free2Grow third-party AI call answering and booking in September 2026. [S109]",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "FieldPulse",
+    "kind": "home-services",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://help.fieldpulse.com/api-reference/getting-started",
+    "customer_flow": "web",
+    "customer_flow_requires": "Customer selects a service and available slot and provides contact details. [S127]",
+    "staff_ui": "mixed",
+    "ai_today": "Maverick (October 15, 2026) drafts jobs and estimates and retrieves reports. Public MCP searches help documentation. [S131] [S132]",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "FishingBooker",
+    "kind": "tours",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Web booking requests lead and mobile details; card, configured deposit or full payment. Account and bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Focus POS",
+    "kind": "restaurants",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://api.focuspos.com/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Account, card/deposit and bot check not found.",
+    "staff_ui": "desktop",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Fresha",
+    "kind": "personal-care",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Fresha account to confirm booking. Card or prepayment may apply. Bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "AI Concierge (May 2026), answers calls/messages and handles bookings. Public marketplace MCP for ChatGPT and Claude (Aug 2026) finds services and times and hands off to Fresha checkout.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Getmyboat",
+    "kind": "rentals",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Card needed. Direct Charge can offer guest checkout. Marketplace sign-in enforcement and bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "GetYourGuide Supplier",
+    "kind": "tours",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": false
+    },
+    "api_docs_url": "https://integrator.getyourguide.com/documentation/overview",
+    "customer_flow": "web",
+    "customer_flow_requires": "Web/app card checkout, with eligible reserve-now/pay-later. Account, universal deposit and bot check not found.",
+    "staff_ui": "web",
+    "ai_today": "Supplier AI Recommended Actions (April 2026); consumer assistant distribution and Claude search MCP (September 2026).",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Gigbuilder",
+    "kind": "events",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://www.gigbuilder.com/api/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Hosted date check and lead handoff; browser contract link then separate deposit. Card through Stripe, Square or PayPal, or configured payment app. Account and CAPTCHA not found (S132) (S133).",
+    "staff_ui": "web",
+    "ai_today": "First-party AI assistant drafts email, suggests music, builds event timelines and answers questions. Launch date not found (S136).",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Giggster",
+    "kind": "events",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Account required. Web card form and location agreement for a request; host approval normally precedes full charge. Instant Book for eligible listings. Security deposit configurable; bot check not found (S225) (S227) (S229) (S230).",
+    "staff_ui": "web",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Gingr",
+    "kind": "pet-care",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": true
+    },
+    "api_docs_url": "https://docs.gingr.io/documentation/swagger.json",
+    "customer_flow": "web",
+    "customer_flow_requires": "Registered account, email/mobile sign-in. Deposits depend on merchant settings and integrated credit-card processing. CAPTCHA not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Broadly by Vendasta (vendor 2025 recap) offers AI inquiry replies, booking and review outreach. Gingr also has AI-assisted vendor support (seen 2026).",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "GlossGenius",
+    "kind": "personal-care",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "No login or app download. Card on file or deposit when configured. Bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Reception by Genius AI (documented Oct 2026), answers calls and texts and books appointments.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Goodshuffle Pro",
+    "kind": "rentals",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Wish list/quote captures dates, quantities, contact and venue. Staff follow up before customer signs and pays. Universal account/deposit/bot rules not found.",
+    "staff_ui": "web",
+    "ai_today": "AI Search generally available in October 2026. Native booking assistant not found.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Google Local Services Ads",
+    "kind": "home-services",
+    "covers": [
+      "booking"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://developers.google.com/actions-center/verticals/local-services/e2e/integration-steps/overview",
+    "customer_flow": "web",
+    "customer_flow_requires": "Search ad booking chooses partner, service details, date and arrival window. Activation and customer checks vary by partner. [S228] [S229]",
+    "staff_ui": "web",
+    "ai_today": "Google Search agentic pricing/availability calls (July 2025) are adjacent to the LSA booking channel. [S232]",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Groomer.io",
+    "kind": "pet-care",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "unknown",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Appointment request or available slot pending staff approval. Optional card on file/deposit. Account requirement and bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "GrooMore",
+    "kind": "pet-care",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Branded web portal with booking requests, configurable intake/agreements and optional card on file. Vendor supports client accounts and deposit links. Universal account requirement and bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Grubhub",
+    "kind": "restaurants",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://www.postman.com/grubhub/grubhub-apis/collection/bxmcjbm/grubhub-marketplace-apis",
+    "customer_flow": "web",
+    "customer_flow_requires": "Checkout charges selected payment method. Account, deposit and bot check not found in reviewed current flow evidence.",
+    "staff_ui": "mixed",
+    "ai_today": "Alexa+ voice ordering March 2026. Bilt AI Concierge ordering announced November 2026 as forthcoming.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Guesty",
+    "kind": "lodging",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": true
+    },
+    "api_docs_url": "https://open-api-docs.guesty.com/docs/authentication",
+    "customer_flow": "web",
+    "customer_flow_requires": "Guesty direct booking portal shows availability and accepts reservations. Credit card required by default, configurable by quote/payment settings. Universal deposit, account and bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "ReplyAI AutoReply Agent (2026) replies in Guesty Inbox. Pro accounts have a read-only MCP beta.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Gym Assistant",
+    "kind": "classes",
+    "covers": [
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "none",
+    "customer_flow_requires": "Optional Member Portal has account/password for membership. A customer class booking screen was not found.",
+    "staff_ui": "desktop",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Heartland Restaurant / Genius",
+    "kind": "restaurants",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://api.hrpos.heartland.us/v2/swagger.json",
+    "customer_flow": "web",
+    "customer_flow_requires": "Account creation and new/existing payment card documented. Universal account requirement, deposit and bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Genius AI reporting insights in 2026. AI-powered voice ordering handheld previewed May 2026.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "HoneyBook",
+    "kind": "events",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://developers.honeybook.com/assets/guides/request-access.md",
+    "customer_flow": "web",
+    "customer_flow_requires": "Lead form can take configured service, slot, contract and payment without a HoneyBook account. Card required when paying through the form; SMS verification can occur. Legacy contact-form bot protection documented; new form CAPTCHA and specific deposit rules not found. Venue availability is view-only at day level (S90) (S101) (S99) (S100) (S91).",
+    "staff_ui": "mixed",
+    "ai_today": "Member-authorized HoneyBook MCP in August 2026 (S95). September 2026 ChatGPT tool builds drafts (S97). MyCo connects email, calendar and CRM for inquiry/follow-up help (S98).",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Hospitable",
+    "kind": "lodging",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://help.hospitable.com/en/articles/8609392-accessing-the-public-api-with-a-personal-access-token-pat",
+    "customer_flow": "web",
+    "customer_flow_requires": "Guests enter contact, billing and payment details. Property settings can require identity verification, agreement and approval. Installments and separate deposit authorization possible. Account and bot-check requirements not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Inbox AI drafts guest responses from host data. Official ChatGPT and Claude connections via Hospitable MCP (documented 2026) can read calendars, make quotes and manage manual reservations.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Hostaway",
+    "kind": "lodging",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": true
+    },
+    "api_docs_url": "https://api.hostaway.com/documentation",
+    "customer_flow": "web",
+    "customer_flow_requires": "Direct booking website asks for dates, guest count and details, payment details and acceptance of rules. Security deposits depend on payment setup. Account and bot-check requirements not found.",
+    "staff_ui": "mixed",
+    "ai_today": "CoHost (September 2026) can send a guest message, create a task or reply to a review. Vendor documents connecting Claude Developer Platform to the REST API.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Housecall Pro",
+    "kind": "home-services",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": false
+    },
+    "api_docs_url": "https://docs.housecallpro.com/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Hosted or embedded online booking. Configurable deposit or full up-front payment. [S74]",
+    "staff_ui": "mixed",
+    "ai_today": "CSR AI (July 2026 docs) answers and maps requests to services and available technicians, then books. Vendor MCP not found. [S77]",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "iClassPro",
+    "kind": "classes",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Families log in and sign up in Customer Portal. Card/eCheck payment supported. Request vs immediate enrollment is a studio setting.",
+    "staff_ui": "web",
+    "ai_today": "Growth Engine from Sept. 2026 scores leads and suggests follow-up.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "InflatableOffice",
+    "kind": "rentals",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": false
+    },
+    "api_docs_url": "https://rental.software/support/knowledge-base/articles/api",
+    "customer_flow": "web",
+    "customer_flow_requires": "Merchant website quote, book and pay. Required account, standard deposit and bot check not found.",
+    "staff_ui": "web",
+    "ai_today": "Vendor AI tools documented by 2026, launch date not found. Staff create/update leads in chat. Configured website AI can show prices/availability and request quotes. KB MCP is read only.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Jackrabbit Class",
+    "kind": "classes",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://sandbox-api.jackrabbitclass.com/scalar/v1",
+    "customer_flow": "web",
+    "customer_flow_requires": "New families create an account, provide family details, accept policies and supply payment info. Returning families use Parent Portal.",
+    "staff_ui": "web",
+    "ai_today": "Zippy AI email assistant announced March 2024. Third-party Labs MCP is published separately.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Jobber",
+    "kind": "home-services",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "open",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://developer.getjobber.com/docs/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Hosted or embedded requests, on-site assessment slots or direct services. Payment method field absent on embedded or social forms. Client Hub uses email authentication. Quotes can require deposits. [S63] [S64] [S254] [S70]",
+    "staff_ui": "mixed",
+    "ai_today": "Receptionist answers and books jobs (November 2026 docs). Staff Jobber MCP launched September 25, 2026 for ChatGPT and Claude, supports select client/request writes. Job and schedule changes and payment outside MCP scope. [S67] [S68] [S71]",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Kennel Connection",
+    "kind": "pet-care",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Client Portal login; facility may require signup approval, deposits or full payment; bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "AI Engine/Dynamic Pricing Rules (May 2026): preset boarding surcharges, including holiday or handling rules. Assistant none found.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Kickserv",
+    "kind": "home-services",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://app.kickserv.com/api-docs",
+    "customer_flow": "web",
+    "customer_flow_requires": "Hosted/embedded contact request uses reCAPTCHA. Customer Center uses an expiring emailed link for existing work and later invoice payment. Deposit at intake not found. [S155] [S153] [S156]",
+    "staff_ui": "mixed",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Kicksite",
+    "kind": "classes",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "unknown",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Member Portal uses family account. Prospect landing pages can support direct signup. Classes can require program eligibility, and membership checkout available.",
+    "staff_ui": "web",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Lightspeed DMS Rental",
+    "kind": "rentals",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://lightspeedsf.my.site.com/ClientPortal/s/article/Third-Party-Access-Program-Details",
+    "customer_flow": "web",
+    "customer_flow_requires": "Online reservations and lead capture are supported. Public checkout account/card/deposit/bot requirements not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Lightspeed AI Command Center, generally available Aug 18, 2026. Staff ask questions against live and historical dealership data.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Lightspeed Restaurant",
+    "kind": "restaurants",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://api-portal.lsk.lightspeed.app/quick-start/intro",
+    "customer_flow": "web",
+    "customer_flow_requires": "Name, email and phone in Order Anywhere. Pickup can pay online or in person. Account inferred optional in ordering guide. Reservation deposit and bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Lightspeed AI, January 2026, conversational analytics for restaurant staff.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Little Hotelier",
+    "kind": "lodging",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": false,
+      "change_or_cancel": false,
+      "payment": false
+    },
+    "api_docs_url": "https://developer.siteminder.com/direct-booking-api/additional-resources/generate-api-key",
+    "customer_flow": "web",
+    "customer_flow_requires": "Property-branded web checkout supports card payment and property-specific cancellation rules. Mandatory card, deposit, account and bot-check behavior not found across properties.",
+    "staff_ui": "mixed",
+    "ai_today": "Visito (vendor-listed integration, March 2025) offers a voice assistant and shares live rates and direct-booking links. SiteMinder’s developer AI assistant helps find API docs.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "LMN",
+    "kind": "home-services",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Signed-in customer portal for requests, estimates, schedule and invoice payment. Guest proposal link for scope approval/signature. Live customer slot selection not found. [S178] [S179] [S181]",
+    "staff_ui": "mixed",
+    "ai_today": "AskLMN (November 2026 closed beta) answers business data questions for eligible single-location accounts. Vendor MCP not found. [S183]",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Lodgify",
+    "kind": "lodging",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://docs.lodgify.com/docs/getting-started-1",
+    "customer_flow": "web",
+    "customer_flow_requires": "Direct website with predefined guest fields and configurable payment options for instant booking. Mandatory deposit, account and bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "AI Assistant drafts guest replies in the reservation workflow (March 2024 enhancement).",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "LubeSoft / LubeSoft Express",
+    "kind": "auto-services",
+    "covers": [
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "unknown",
+    "customer_flow_requires": "Public end-customer booking/ordering, identity, card, deposit and bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "MaddenCo Tire Dealer System",
+    "kind": "auto-services",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "unknown",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Tireweb Retail commerce and installation booking where deployed. Account, card/deposit and bot requirements not established.",
+    "staff_ui": "mixed",
+    "ai_today": "None found from MaddenCo. Named Tireweb partner offers Tireweb AI (2026) for live quotes and bay booking.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Mangomint",
+    "kind": "personal-care",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "No client account. Card and deposit can apply by setup. Optional text-phone verification in documented situations. Separate bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Mira (Oct 21, 2026), answers calls and messages, and books, reschedules and cancels.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Mariana Tek",
+    "kind": "classes",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": true
+    },
+    "api_docs_url": "https://docs.marianatek.com/api/customer/v1/schema/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Studio website embed supports customer account, memberships, credits and class bookings. Card/deposit model is studio-dependent.",
+    "staff_ui": "web",
+    "ai_today": "Mariana Tek MCP Connector reached beta during 2026. Claude and ChatGPT can query studio data. Booking writes via MCP not found.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "MassageBook",
+    "kind": "personal-care",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Standard documented flow prompts for sign-in or account creation. Business-depending card hold, deposit or full prepay. Some new marketplace clients must prepay. Bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Meevo",
+    "kind": "personal-care",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": false
+    },
+    "api_docs_url": "https://docs.meevoapi.com/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Embeddable or shared booking links. New flow can verify by phone passcode. Configurable card or deposit. Separate bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "MeevoIQ Front Desk Advisor (Oct 2026), answers calls, books, reschedules and cancels, including multi-service requests.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Mindbody",
+    "kind": "classes",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": true
+    },
+    "api_docs_url": "https://developers.mindbodyonline.com/Resources/Endpoints",
+    "customer_flow": "web",
+    "customer_flow_requires": "Customer-facing schedule widgets support bookings and purchases. Package or purchase rules depend on studio.",
+    "staff_ui": "web",
+    "ai_today": "Playlist AI Concierge, July 8, 2026. Answers calls/inquiries and automates bookings.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Mindbody",
+    "kind": "personal-care",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": true
+    },
+    "api_docs_url": "https://developers.mindbodyonline.com/ui/documentation/public-api",
+    "customer_flow": "web",
+    "customer_flow_requires": "Embeddable booking. For card purchases in the Mindbody App, account required. Widget-level account/card/deposit varies by business or flow (inferred). Bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "AI Concierge (Nov 2026) answers voice, chat and texts and books appointments and classes.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Mitchell 1 Manager SE",
+    "kind": "auto-services",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Premium Book It Now integrates with Manager SE and Google. The older SocialCRM OLA handles requests. Card, deposit, account and bot controls not found.",
+    "staff_ui": "desktop",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "MoeGo",
+    "kind": "pet-care",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": false
+    },
+    "api_docs_url": "https://moegolibrary.github.io/moegoapis/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Boarding/daycare uses phone number and SMS verification. Merchant may require a card or deposit. Separate CAPTCHA not found.",
+    "staff_ui": "mixed",
+    "ai_today": "AI Receptionist waitlist (2026 observation, launch date not found), answers calls and books with add-ons. Smart Note (Oct 18, 2026, early access) summarizes pet/client notes before grooming.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Momence",
+    "kind": "classes",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": true
+    },
+    "api_docs_url": "https://api.docs.momence.com/docs/get-started",
+    "customer_flow": "web",
+    "customer_flow_requires": "Embedded schedule and forms. Purchasers can be asked to check a waiver box and pay at checkout. Account and card requirements depend on offering.",
+    "staff_ui": "web",
+    "ai_today": "Inbox Agent handles eligible conversational changes, freezes, cancellations and common questions, documented in 2026.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "My Music Staff",
+    "kind": "classes",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Public forms can book a first lesson, collect payment and capture policy consent. Existing students use the protected portal. Studio-specific card/deposit requirement not found.",
+    "staff_ui": "web",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "MyStudio",
+    "kind": "classes",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": false,
+      "create_booking_or_order": false,
+      "change_or_cancel": false,
+      "payment": false
+    },
+    "api_docs_url": "https://help.mystudio.io/custom-api-and-iframe",
+    "customer_flow": "web",
+    "customer_flow_requires": "Public registration/purchase links and member app. Requirements depend on the offering. Card, deposit and bot check by offering not found.",
+    "staff_ui": "web",
+    "ai_today": "Amplify AI lead engagement and trial booking, live in 2026 (launch date not found).",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "NAPA Auto Parts TAMS / RPM",
+    "kind": "auto-services",
+    "covers": [
+      "operations",
+      "supplier"
+    ],
+    "api_access": "unknown",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Customer guest checkout and pickup with credit card/AfterPay/PayPal are documented. Bot check not verified. Trade tools require separate setup.",
+    "staff_ui": "unknown",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "NAPA TRACS",
+    "kind": "auto-services",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "unknown",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Optional Bookar customer scheduling. Account/card/deposit/bot requirements not found.",
+    "staff_ui": "desktop",
+    "ai_today": "MILES AI Virtual Service Advisor from BOLT ON, vendor-listed integration for questions and booking. Launch date not found.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "NCR Aloha",
+    "kind": "restaurants",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": true,
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://developer.ncrvoyix.com/portals/dev-portal/api-explorer/details/1750/how-to?howToId=927",
+    "customer_flow": "web",
+    "customer_flow_requires": "Optional guest checkout and configurable reCAPTCHA on documented classic digital ordering build. Card/deposit requirements not found by venue.",
+    "staff_ui": "desktop",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Newbook",
+    "kind": "lodging",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "open",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": true
+    },
+    "api_docs_url": "https://developers.newbook.cloud/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Guest web checkout supports payments. Mendocino Redwoods’ published Newbook policy requires a one-night deposit. Account and bot-check requirements not found.",
+    "staff_ui": "web",
+    "ai_today": "NEW.B.I.E AI Chatbot was described in 2020 as answering simultaneous inquiries. Current availability not found.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Nexpart (WHI Solutions)",
+    "kind": "auto-services",
+    "covers": [
+      "supplier"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://www.whisolutions.com/products/integration-tools/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Trade portal needs buyer login. Optional reseller-branded ordering site. Store-specific account, card/deposit and bot requirements not found.",
+    "staff_ui": "web",
+    "ai_today": "Service Trend Advisor shows regional trending parts. Launch date not found.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "NTW (TIPS)",
+    "kind": "auto-services",
+    "covers": [
+      "supplier"
+    ],
+    "api_access": "unknown",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": true,
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://developerqa.tbccorp.com/tbccorp/qa/forum/4",
+    "customer_flow": "none",
+    "customer_flow_requires": "Trade TIPS account login, B2C flow not found.",
+    "staff_ui": "web",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "OpenTable",
+    "kind": "restaurants",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": true
+    },
+    "api_docs_url": "https://docs.opentable.com/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Account optional, restaurant can require card, venue-specific prepaid experiences/add-ons. Bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Concierge (July 2025) answers dining questions and hands off live availability to booking. Approved Voice AI partners manage tables (2026).",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Oracle MICROS Simphony",
+    "kind": "restaurants",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://docs.oracle.com/en/industries/food-beverage/simphony/omsstsg2api/index.html",
+    "customer_flow": "web",
+    "customer_flow_requires": "Web widget. Merchant needs Oracle Payments. Diner account, deposit and bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Simphony Smart Assistant announced March 18, 2026 for operators' technical questions.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "OrbisX",
+    "kind": "auto-services",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://orbisx.com/integrations/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Service/vehicle details, appointment request or instant booking as configured, optional deposit, terms and consent. Account and bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Luna for follow-ups, inventory and estimates, and Voice Booking for live slots and bookings. Launch dates not found.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "OwnerRez",
+    "kind": "lodging",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": false
+    },
+    "api_docs_url": "https://api.ownerrez.com/help/v2",
+    "customer_flow": "web",
+    "customer_flow_requires": "Inquiry, quote and Book Now widgets. Confirm & Pay can collect a rental agreement signature and card details. Required deposit depends on property. Account and bot check not found.",
+    "staff_ui": "web",
+    "ai_today": "Rezzy drafts guest replies (July 2025). Vendor launched Claude and ChatGPT MCP connections with read/write scopes in October 2026 and added booking cancellation in November.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "O’Reilly proprietary POS / catalog",
+    "kind": "auto-services",
+    "covers": [
+      "operations",
+      "supplier"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": true,
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://integrations.oreillypro.com/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Public retail web permits guest ordering. Trade ordering uses OReillyPro. Merchant card/deposit and bot checks not verified.",
+    "staff_ui": "unknown",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "PartsTech",
+    "kind": "auto-services",
+    "covers": [
+      "supplier"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://sites.google.com/partstech.com/partstech-api/punchout-api/get-started-guide",
+    "customer_flow": "none",
+    "customer_flow_requires": "Buyer account and linked professional supplier for stock/orders. Retail customers can receive quote approval links. Public end-consumer ordering not found.",
+    "staff_ui": "web",
+    "ai_today": "Smart AI Preferred Brands uses purchase history to prioritize brands. Launch date not found.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Paw Partner",
+    "kind": "pet-care",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Facility-specific account and pet profiles; card/deposit/CAPTCHA requirement not found for the example portal.",
+    "staff_ui": "mixed",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Pawfinity",
+    "kind": "pet-care",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Example merchant requires a Pawfinity account; deposit/full payment and request vs direct booking depend on service. Bot check not found.",
+    "staff_ui": "web",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Peek Pro",
+    "kind": "rentals",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": false
+    },
+    "api_docs_url": "https://octodocs.peek.com/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Card and wallets supported. Peek.com account optional for faster checkout. Merchant-specific deposit and bot requirements not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Peek Copilot documented in 2024. Consumer Peek MCP exposes live availability/prices and vendor advertises Claude Cowork. Launch dates for those connections not found.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Peek Pro",
+    "kind": "tours",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": false
+    },
+    "api_docs_url": "https://octodocs.peek.com/getting-started/request-access.md",
+    "customer_flow": "web",
+    "customer_flow_requires": "Hosted checkout widget; cards/wallets, optional rental deposits. Buyer account and bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Peek Pro 9 Digital Workforce (2026); separate consumer Peek.com discovery MCP and checkout links (2025).",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Peerspace",
+    "kind": "events",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Verified guest account. Host approval or enabled Instant Book. Card required for a formal request under the card help page; payment support also lists bank transfer and certain installments. Identity checks may apply. CAPTCHA not found (S216) (S218) (S222) (S219) (S223).",
+    "staff_ui": "mixed",
+    "ai_today": "Stu, documented by the read date, handles common support issues 24/7. Launch date and booking-action ability not found (S221).",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Perfect Venue",
+    "kind": "events",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": false,
+      "create_booking_or_order": false,
+      "change_or_cancel": false,
+      "payment": false
+    },
+    "api_docs_url": "https://help.perfectvenue.com/knowledge/leads-api-enterprise-feature",
+    "customer_flow": "web",
+    "customer_flow_requires": "Express Book shows date/time and menu, collects contact and party size, terms and card for configured deposit. Acceptance moves request to confirmed; staff can decline. Stripe or Square required on venue side. Guest account and bot check not found (S45) (S46) (S47).",
+    "staff_ui": "mixed",
+    "ai_today": "AI Reply available by August 9, 2023 (S48). Event Assistant First Reply automates initial inquiry replies; release date not found (S49).",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "PetEdge",
+    "kind": "pet-care",
+    "covers": [
+      "supplier"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Web account required at checkout according to vendor guide; payment method, trade pricing sign-in. CAPTCHA and deposits not found.",
+    "staff_ui": "web",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "PetExec",
+    "kind": "pet-care",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": true
+    },
+    "api_docs_url": "https://secure.petexec.net/api/apidoc/index.html",
+    "customer_flow": "web",
+    "customer_flow_requires": "Facility account with username/password; merchant can configure a boarding deposit; bot check not found.",
+    "staff_ui": "web",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Phorest",
+    "kind": "personal-care",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": false
+    },
+    "api_docs_url": "https://developer.phorest.com/docs/getting-started",
+    "customer_flow": "web",
+    "customer_flow_requires": "Login after picking time. Reservation fee or deposit can be required. Bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Ivy Front Desk AI (documented Nov 2026). Uses live availability to handle bookings, confirmations and requests in Phorest Chat.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Pike13",
+    "kind": "classes",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": true
+    },
+    "api_docs_url": "https://developer.pike13.com/docs/api/v2",
+    "customer_flow": "web",
+    "customer_flow_requires": "Customer class enrollment can require eligible plans/passes or a card on file.",
+    "staff_ui": "mixed",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Pixieset Studio Manager",
+    "kind": "events",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Booking site date/time and contact. Configured questionnaire, contract and deposit or full fee. Cards when Stripe is configured. Account and CAPTCHA not found (S79) (S80).",
+    "staff_ui": "mixed",
+    "ai_today": "Photo Editor batch AI edits/smart culling (June 23, 2026) and Website Write with AI (documented July 8, 2026). Booking assistant not found (S84) (S85).",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Planning Pod",
+    "kind": "events",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Browser lead capture may show event or availability calendar. Subsequent client portal login for contracts/invoices and scheduled deposits; initial card/CAPTCHA not found (S158) (S164).",
+    "staff_ui": "web",
+    "ai_today": "PodPilot documented November 17, 2026. Drafts proposals, messages and event orders and proposes edits for staff approval. Launch date not found (S162).",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "PM Attendant",
+    "kind": "auto-services",
+    "covers": [
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "unknown",
+    "customer_flow_requires": "Public end-customer booking/ordering, account, card/deposit and bot check not found.",
+    "staff_ui": "web",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Point of Rental",
+    "kind": "rentals",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://api.pointofrental.com/docs",
+    "customer_flow": "web",
+    "customer_flow_requires": "Essentials can use guest or account checkout and operator-enabled online payments. Deposit and bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Intelligent Phone Agent, March 2, 2026, handles availability, quotes and call-offs/pickup scheduling. Vendor read-only MCP also documented.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Point of Rental Expert",
+    "kind": "rentals",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Optional eCommerce add-on imports online rental quotes. Account portal shows existing quotes/reservations and bills. Universal checkout, card/deposit and bot rules not found.",
+    "staff_ui": "desktop",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Polaris Adventures / MPWR",
+    "kind": "rentals",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "An outfitter example links to Polaris for UTV/kayak booking and publishes a damage-waiver option. Card, account and bot check not found.",
+    "staff_ui": "mobile",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "POSitouch",
+    "kind": "restaurants",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Enabled Shift4/partner storefront. Account, card/deposit and bot check not found for POSitouch-specific flow.",
+    "staff_ui": "mixed",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "ProPet",
+    "kind": "pet-care",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": false,
+      "change_or_cancel": false,
+      "payment": false
+    },
+    "api_docs_url": "https://api.propetware.com/docs",
+    "customer_flow": "web",
+    "customer_flow_requires": "Client account; provider can require forms, agreements, card and deposits. US sample new-account form asks for image letters.",
+    "staff_ui": "mixed",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Protractor",
+    "kind": "auto-services",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://www.protractor.com/shopmanager/Setup/CRM/External_Services.htm",
+    "customer_flow": "web",
+    "customer_flow_requires": "Online Service Scheduler writes into Protractor. Account/card/deposit and bot check not found.",
+    "staff_ui": "desktop",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "PushPress",
+    "kind": "classes",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "unknown",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Hosted appointment page asks for login/account creation. Paid plans and specific requirements depend on studio.",
+    "staff_ui": "web",
+    "ai_today": "PushPress Core AI Assistant, documented 2026. Staff can book classes, charge fees and update memberships in chat.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "QuickBooks Desktop",
+    "kind": "home-services",
+    "covers": [
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://static.developer.intuit.com/output_html/qbdesktop/docs/get-started.html",
+    "customer_flow": "none",
+    "customer_flow_requires": "No native customer job-booking screen found. Separate invoice payment links are documented. [S208]",
+    "staff_ui": "desktop",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "R.O. Writer",
+    "kind": "auto-services",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Request preferred day/time and service with contact information. Staff reviews or reschedules. Card, deposit and bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "RO Writer Connect (March 2026 launch) vendor pricing lists round-the-clock AI appointment scheduling. Separate AI-feature launch date not found.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Rentman",
+    "kind": "rentals",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://api.rentman.net/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Connected webshop takes requests and contact details. Account, deposit and bot requirements depend on storefront and were not found.",
+    "staff_ui": "web",
+    "ai_today": "Rentman MCP documented May 2026 for stock questions and project requests/drafts. Template project creation also documented in 2026.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Resmark",
+    "kind": "tours",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": false
+    },
+    "api_docs_url": "https://helpdesk.resmarksystems.com/en-us/article/resmark-api-getting-started-1r05920/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Website/web widget, configured cards and deposits. Risk-based payment authentication can be configured. Buyer account and bot check not found.",
+    "staff_ui": "web",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "ResNexus",
+    "kind": "lodging",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://info.availabilityexchange.com/documentation",
+    "customer_flow": "web",
+    "customer_flow_requires": "Property-branded direct reservation web engine. Universal card, deposit, account and bot-check requirements not found.",
+    "staff_ui": "web",
+    "ai_today": "Sadie AI (July 2026) is a vendor-offered front desk integration that answers guest questions, shares rates and availability, and captures direct bookings.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Resy",
+    "kind": "restaurants",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "unknown",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Card when venue requires cancellation/no-show policy or prepaid ticket. Sign-in in ChatGPT flow. Universal web sign-in and checkout bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Resy MCP for Claude April 2026 (availability and handoff). ChatGPT reservations August 2026 (confirmation in chat).",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Revelation Pets",
+    "kind": "pet-care",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": false,
+      "create_booking_or_order": false,
+      "change_or_cancel": false,
+      "payment": false
+    },
+    "api_docs_url": "https://support.revelationpets.com/hc/en-us/articles/360056544532-Application-Programming-Interface-API-Guide",
+    "customer_flow": "web",
+    "customer_flow_requires": "Email/name/password and facility terms; additional pet/vet details; merchant may request payment/deposit. Bot check not found.",
+    "staff_ui": "web",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Rezdy",
+    "kind": "rentals",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": false,
+      "change_or_cancel": true,
+      "payment": true
+    },
+    "api_docs_url": "https://developers.rezdy.com/rezdyapi/index-supplier.html",
+    "customer_flow": "web",
+    "customer_flow_requires": "Online gateway or manual methods. Account, deposit and bot requirements not found.",
+    "staff_ui": "web",
+    "ai_today": "Vendor announced Chaty AI phone receptionist integration in 2026, for real-time availability and bookings. Third-party RezMCP listing found, vendor MCP not found.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Rezdy",
+    "kind": "tours",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": true
+    },
+    "api_docs_url": "https://developers.rezdy.com/rezdyapi/index-supplier.html",
+    "customer_flow": "web",
+    "customer_flow_requires": "Hosted or embedded booking form; operator-configured guest fields, card gateway or manual payment. Universal deposit, buyer account and bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Rezdy promoted its Chaty phone receptionist integration in April 2026: answer calls, check live availability and secure bookings.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Rezgo",
+    "kind": "rentals",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": "unknown",
+      "payment": true
+    },
+    "api_docs_url": "https://www.rezgo.com/api-documentation/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Hosted widget, payment page and conditional deposit. Mandatory account and bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Smart Descriptions, documented November 12, 2026. Helps staff load inventory descriptions.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Rezgo",
+    "kind": "tours",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": "unknown",
+      "payment": true
+    },
+    "api_docs_url": "https://www.rezgo.com/api-documentation/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Hosted checkout requests buyer/guest details, payment or configured deposit. Account and bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "AI inventory descriptions and reporting assistant documented July 2025.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "RMS",
+    "kind": "lodging",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": true
+    },
+    "api_docs_url": "https://www.postman.com/rmscloud/rest-api-external-workspace/collection/xz7guz5/rms-rest-api",
+    "customer_flow": "web",
+    "customer_flow_requires": "New Booking Engine can take payment based on gateway settings. RMS Vault stores the card without charging it. Account and bot check not found.",
+    "staff_ui": "web",
+    "ai_today": "Sadie voice integration (February 2026) handles booking inquiries, availability checks, changes and FAQs.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Rosy Salon Software",
+    "kind": "personal-care",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Registration/login on observed storefront. Card requirement configurable at salon level. RosyPay required by vendor for new online booking feature. Bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Vendor-offered REACH.ai integration (Feb 2026), analyzes booking histories to automate email/text engagement.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Rover",
+    "kind": "pet-care",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Account and payment method for booking, provider acceptance before confirmation; deposit/CAPTCHA not found.",
+    "staff_ui": "mixed",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "RoverPass",
+    "kind": "lodging",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Guest booking portal shows live availability and collects payment for a site. Account, universal deposit and bot-check requirements not found.",
+    "staff_ui": "web",
+    "ai_today": "CampAI Chatbot answers park questions. AI Assist uses park bookings, payments and occupancy to answer staff questions (launch date not found).",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "SalonCentric",
+    "kind": "personal-care",
+    "covers": [
+      "supplier"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Wholesale buyer needs professional account and first-time registration with cosmetology license number. Account sign-in for professional pricing/order placement. Bot-check and payment method requirements not found.",
+    "staff_ui": "mixed",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Sawyer",
+    "kind": "classes",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": false,
+      "create_booking_or_order": false,
+      "change_or_cancel": false,
+      "payment": false
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "At booking, customers are prompted to create a Sawyer account. Card charged at checkout. ACH only on provider sites.",
+    "staff_ui": "web",
+    "ai_today": "AI Business Advisor, Aug. 2026. Monthly AI report on business performance and priorities.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Service Fusion",
+    "kind": "home-services",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": false,
+      "payment": false
+    },
+    "api_docs_url": "https://docs.servicefusion.com/api.json",
+    "customer_flow": "web",
+    "customer_flow_requires": "Account creation or login to request work. A staff member confirms date/time. Card/deposit at request not found. [S114] [S115]",
+    "staff_ui": "mixed",
+    "ai_today": "ZyraTalk (November 2026 docs) is an EverPro sibling that answers calls and books using the Service Fusion schedule. Zapier MCP is separate. [S119] [S120]",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "ServiceM8",
+    "kind": "home-services",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": false
+    },
+    "api_docs_url": "https://developer.servicem8.com/docs/authentication",
+    "customer_flow": "web",
+    "customer_flow_requires": "Services add-on hosts enquiry, quote, time or service booking. Can require fixed or percentage deposit or full upfront payment. [S139] [S140]",
+    "staff_ui": "mixed",
+    "ai_today": "ServiceM8 15 (September 2026) includes Phone Agent receptionist, Office Agent that prepares work for approval, and vendor MCP via ChatGPT/Claude. [S145] [S144] [S148]",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "ServiceTitan",
+    "kind": "home-services",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": false
+    },
+    "api_docs_url": "https://developer.servicetitan.io/api/docs/apis/tenant-jpm-v2",
+    "customer_flow": "web",
+    "customer_flow_requires": "Scheduling Pro website flow asks trade, issue, slot and contact details. Configurable required or optional card on file. Deposit not found. [S44] [S45]",
+    "staff_ui": "mixed",
+    "ai_today": "Homh (2026) discovers eligible businesses, reads live slots and confirms bookings in ChatGPT, Gemini and Claude. Voice Agent (2026 docs) handles calls and books work. Max website MCP announced, standalone protocol reference not found. [S48] [S49] [S50]",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "SevenRooms",
+    "kind": "restaurants",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://api-docs.sevenrooms.com/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Name, phone and email. Account for some features. Venue-dependent prepayment. Bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "SevenRooms Voice AI (documented April 2026), manages reservations and sends payment links for deposits.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Shop-Ware",
+    "kind": "auto-services",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://api.shop-ware.com/api-docs/public/v1/swagger.yaml",
+    "customer_flow": "web",
+    "customer_flow_requires": "Website scheduler advertises real-time availability. Public inputs or account/card/deposit/bot requirements not established.",
+    "staff_ui": "mixed",
+    "ai_today": "AI Receptionist (demonstrated November 2026), answers calls and questions and books appointments.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Shopmonkey",
+    "kind": "auto-services",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://shopmonkey.dev/overview#authentication",
+    "customer_flow": "web",
+    "customer_flow_requires": "CRM Essentials website scheduler and Book Online with Google. Shop-specific account/card/deposit/bot check not established.",
+    "staff_ui": "mixed",
+    "ai_today": "Shopmonkey Concierge (October 2026) greets callers, looks up or creates customer records, answers questions and schedules.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "SiteOne Landscape Supply",
+    "kind": "home-services",
+    "covers": [
+      "supplier"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Trade login for personalized prices/local stock. Guest checkout available. Order for store pickup or job-site delivery. Acknowledgment alone leaves fulfillment pending. [S244] [S245] [S246] [S247] Terms identify credit card details at checkout. [S249]",
+    "staff_ui": "mixed",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Spark Membership",
+    "kind": "classes",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "unknown",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Hosted checkout for tuition, trial, event and gear. Account/card/deposit configuration specifics not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Spark Minds Introboost AI handles lead engagement via predefined workflows, documented Sept. 2025.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "SpotOn",
+    "kind": "restaurants",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://developers.spoton.com/central-api/docs/spoton-oauth-integration-guide",
+    "customer_flow": "web",
+    "customer_flow_requires": "Reserve can collect contact and party details. Card used where payment applies. Account, deposit and bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "SpotOn Intelligence launched November 2026 for operator insights. Picked for You suggests order items.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Square",
+    "kind": "events",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": true
+    },
+    "api_docs_url": "https://developer.squareup.com/docs/build-basics/access-tokens",
+    "customer_flow": "web",
+    "customer_flow_requires": "Browser menu and payment checkout without Cash App. Optional enhanced payment verification when payment looks suspicious. Custom catering can instead go through an estimate and deposit invoice (S197) (S198) (S200) (S201). Account and CAPTCHA gates across sellers not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Square MCP Server, May 21, 2025, lets assistants interact with the seller account (S205). Square ChatGPT app and Claude plugin, July 1, 2026, for eligible food-and-beverage discovery and ordering (S206).",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Square",
+    "kind": "restaurants",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "open",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": true
+    },
+    "api_docs_url": "https://developer.squareup.com/docs/build-basics/access-tokens",
+    "customer_flow": "web",
+    "customer_flow_requires": "Browser payment. Phone optional for status texts. Account, deposit and bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "July 2026 Square ChatGPT app and Claude plugin for discovery/ordering. Square AI phone orders with text checkout.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Square Appointments",
+    "kind": "personal-care",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "open",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": true
+    },
+    "api_docs_url": "https://developer.squareup.com/docs/bookings-api/what-it-is",
+    "customer_flow": "web",
+    "customer_flow_requires": "Shareable site. Pre-existing account requirement not found. Merchant may require card hold, deposit or prepayment. Bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Square Assistant (Oct 2019) handles confirmations, changes and cancellations by text. Squaremates (Nov 2026) is a seller dashboard assistant for insights and actions.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Square Appointments",
+    "kind": "pet-care",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "open",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": true
+    },
+    "api_docs_url": "https://developer.squareup.com/reference/square/bookings-api",
+    "customer_flow": "web",
+    "customer_flow_requires": "Phone/SMS security code in the documented booking-profile flow. Seller can require a card, no-show protection, prepayment or deposit. CAPTCHA not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Square Assistant SMS confirms, cancels and reschedules (launch date not found). Square AI dashboard analytics and help, launched in US open beta June 2025; Square MCP for assistant apps.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "SQUIRE",
+    "kind": "personal-care",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Account-free service/barber/time selection. Prepayment can be configured. Separate card rule or bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "SQUIRE Operator (documented Nov 2026), answers calls/texts/chat, books to calendar and adds same-day waitlist entries.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Studio Ninja",
+    "kind": "events",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Pro/Master hosted booking flow with date/time and mandatory first name, email and phone. Payment depends on account/configuration; November 2026 help says new users see manual payments only. Account or CAPTCHA requirements not found (S103) (S104).",
+    "staff_ui": "mixed",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Studio Pro (DanceStudio-Pro)",
+    "kind": "classes",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Family account in web Parent Portal. Checkout can collect registration fee and tuition.",
+    "staff_ui": "mixed",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "StyleSeat",
+    "kind": "personal-care",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Guest booking documented. Card required for fee and to hold time. Some professionals manually approve requests. Bot check and universal deposit rule not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Sage (Oct 2026) uses voice for staff calendar operations. Nov 2026 privacy policy lists client linking with ChatGPT, Claude, Gemini, Siri and Alexa+; capabilities may vary.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Sysco Shop",
+    "kind": "events",
+    "covers": [
+      "supplier"
+    ],
+    "api_access": "unknown",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "none",
+    "customer_flow_requires": "Trade rather than guest checkout. Product subset can be browsed as guest by ZIP; full catalog and ordering require a business account. Card/deposit/CAPTCHA not found (S245).",
+    "staff_ui": "mixed",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "TapGoods",
+    "kind": "rentals",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://tapgoods.zendesk.com/hc/en-us/articles/31179087370132-What-is-TapGoods-API",
+    "customer_flow": "web",
+    "customer_flow_requires": "Storefront cart and operator-configured deposit/signature. Mandatory account and bot check not found.",
+    "staff_ui": "web",
+    "ai_today": "TapWise announced November 24, 2025. Staff ask questions against business data. Official MCP not found.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "TCS Tire Power",
+    "kind": "auto-services",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Cinch add-on online booking, requirements for account/card/deposit/bot checks not found.",
+    "staff_ui": "desktop",
+    "ai_today": "Vendor-listed Cinch AI Voice (2026 page, launch date not found) answers calls and books appointments.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Teachworks",
+    "kind": "classes",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://documenter.getpostman.com/view/10096149/SWTABydD",
+    "customer_flow": "web",
+    "customer_flow_requires": "Existing and new customers can use the studio’s booking button to schedule lessons or join open classes. Form fields configured by studio. Payment and bot check requirement not found.",
+    "staff_ui": "web",
+    "ai_today": "Teachworks AI Agent, Aug. 2025, answers product-support questions.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Teddy",
+    "kind": "pet-care",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Service/time request, one-time SMS login code supported, staff approval. Facility may require deposit or card on file. Bot check and universal account requirement not found.",
+    "staff_ui": "web",
+    "ai_today": "Ask Teddy (documented 2026), a text/voice staff assistant that finds openings and books, changes or cancels on confirmation, plus reports and payroll. Teddy AI Receptionist (documented 2026) answers missed calls, gathers pet data and sends follow-up text.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Tekmetric",
+    "kind": "auto-services",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://api.tekmetric.com/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Embedded or linked flow. One US shop discloses name, phone, email, vehicle and message. Account, card/deposit and bot requirements not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Tekmetric Receptionist (November 3, 2026 early access), answers basic questions and books directly onto the shop's calendar.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "The Flybook",
+    "kind": "rentals",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://dev.theflybook.com/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Optional availability-by-date flow through checkout. Card processing supported. Account, deposit and bot requirements not found.",
+    "staff_ui": "web",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "The Flybook",
+    "kind": "tours",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://dev.theflybook.com/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Hosted/embedded booking with offering-specific confirmation or inquiry. Generic card, deposit, account and bot check requirements not found.",
+    "staff_ui": "web",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "The Studio Director",
+    "kind": "classes",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Password-protected family web account. Card or e-check depends on studio settings.",
+    "staff_ui": "mixed",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "theCut",
+    "kind": "personal-care",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Public discovery, then account/booking steps. Payment options per barber. Universal deposit/card requirement or bot check not found.",
+    "staff_ui": "mobile",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "ThinkReservations",
+    "kind": "lodging",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": false,
+      "payment": true
+    },
+    "api_docs_url": "https://developers.thinkreservations.com/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Direct checkout allows a property-configured deposit charged at booking. Account and bot-check requirements not found.",
+    "staff_ui": "mixed",
+    "ai_today": "ThinkMessenger AI Button (December 2025) drafts context-aware replies for staff.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Thumbtack",
+    "kind": "home-services",
+    "covers": [
+      "booking"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": "unknown",
+      "payment": true
+    },
+    "api_docs_url": "https://developers.thumbtack.com/docs/getting-started",
+    "customer_flow": "web",
+    "customer_flow_requires": "Web discovery and account entry, with direct booking documented in the app. Magic link/social account entry. Partner MCP creates or links an account for preset jobs and can charge. [S218] [S219] [S214]",
+    "staff_ui": "mixed",
+    "ai_today": "AI-powered homeowner project scoping announced April 30, 2026. Text, images and voice. Partner MCP exposes search and separately enabled preset booking. [S217] [S211] [S212]",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Time To Pet",
+    "kind": "pet-care",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Client account. Provider can require a payment method on file and collect deposits; bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Business Advisor (Q3 rollout, reported Nov. 4, 2026) gives admins monthly AI-generated metrics analysis and chat about results. [O13] [O14]",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Tire Guru",
+    "kind": "auto-services",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://api.prod.tireguru.net/docs/authentication",
+    "customer_flow": "web",
+    "customer_flow_requires": "Integrated tire checkout with payment. An Abilene US shop shows initial service selection without sign-in. Later account/card/deposit/bot checks not verified.",
+    "staff_ui": "web",
+    "ai_today": "none found (Podium AI Employee is a listed third-party partner)",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "TireHub Now",
+    "kind": "auto-services",
+    "covers": [
+      "supplier"
+    ],
+    "api_access": "unknown",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "none",
+    "customer_flow_requires": "Wholesale buyer portal requiring login. B2C flow not found.",
+    "staff_ui": "web",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "TireShop (FreedomSoft)",
+    "kind": "auto-services",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Customer web via optional OpenBay partner where available, native customer portal and account/card/deposit/bot requirements not found.",
+    "staff_ui": "desktop",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Tireweb",
+    "kind": "auto-services",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://developer.tirewire.com/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Merchant storefront supports order checkout and installation scheduling. Merchant-specific account/card/deposit/bot requirements not found.",
+    "staff_ui": "web",
+    "ai_today": "Tireweb AI (2026) answers questions, quotes live inventory and books bays.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Toast",
+    "kind": "restaurants",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": true
+    },
+    "api_docs_url": "https://doc.toasttab.com/doc/devguide/apiIntegrationTypes.html",
+    "customer_flow": "web",
+    "customer_flow_requires": "Guest or express checkout. Card details as applicable, cash/credit delivery options depend on merchant. Toast Tables optional card capture for Toast Pay. Tables account, deposit and bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Toast IQ Grow/Team, October 2026. Grow adds SEO, reviews and offers agents.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Toast Catering & Events",
+    "kind": "events",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://doc.toasttab.com/doc/devguide/apiIntegrationTypes.html",
+    "customer_flow": "web",
+    "customer_flow_requires": "Catering Online Ordering add-on has web checkout with mandatory, optional, no or partial/deposit payment, per merchant setting. Card-on-file possible; account/CAPTCHA not found (S180).",
+    "staff_ui": "mixed",
+    "ai_today": "ToastIQ launched May 1, 2025 (S185). By November 2026, setup assistance could guide eligible new businesses through hours, lead time, fulfillment and settings. Broad customer-facing catering booking AI not found (S186).",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Tock",
+    "kind": "restaurants",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": false,
+      "create_booking_or_order": false,
+      "change_or_cancel": false,
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://tock.zendesk.com/hc/en-us/articles/25447494175508-API-FAQ",
+    "customer_flow": "web",
+    "customer_flow_requires": "Free, deposit and prepaid bookings vary by experience. Universal account and bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Google AI Mode, November 2025, includes Tock discovery and a booking link. No Tock-native AI receptionist found.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Total Party Planner",
+    "kind": "events",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Optional TPP Order lets a buyer browse menu, select items, submit an order and pay online. Account, universal card/deposit requirement and CAPTCHA not found (S56).",
+    "staff_ui": "web",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "TouchBistro",
+    "kind": "restaurants",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Pay/tip online, mandatory for configured DoorDash Drive. Some reservations require payment details. Account and bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "TourTools",
+    "kind": "tours",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Optional TourTools Online site add-on accepts reservations and payment; without add-on use staff desktop. Buyer account, card requirement, deposit and bot check not found.",
+    "staff_ui": "desktop",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "TrekkSoft",
+    "kind": "tours",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": "unknown",
+      "payment": true
+    },
+    "api_docs_url": "https://developer.trekksoft.com/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Public web widget once configured, with cards or other supported payment options and optional down payment/pay-later. Buyer account and bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Tripleseat",
+    "kind": "events",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": false
+    },
+    "api_docs_url": "https://support.tripleseat.com/hc/en-us/articles/41942861771543-API-Overview-Resources",
+    "customer_flow": "web",
+    "customer_flow_requires": "Embedded web inquiry and Direct Book for enabled locations, with configured menu/minimums and payment steps. Standard staff review or venue-configured auto-approval. Inquiry spam check optional. Guest account and Direct Book CAPTCHA not found (S23) (S28) (S36).",
+    "staff_ui": "web",
+    "ai_today": "Tripleseat Intelligence, announced May 18, 2026; Cohost described November 4, 2026 for design partners, texting leads, checking availability and preparing bookings for staff review. General availability not found (S30) (S31).",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "TutorBird",
+    "kind": "classes",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Public forms can book a first lesson, collect payment and capture policy consent. Existing students use the protected portal. Studio-specific card/deposit requirement not found.",
+    "staff_ui": "web",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "TWICE (Rentle)",
+    "kind": "rentals",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": true
+    },
+    "api_docs_url": "https://server.twicecommerce.com/api/admin/openapi-mintlify.json",
+    "customer_flow": "web",
+    "customer_flow_requires": "Contact details, terms acceptance and payment selection. Credit or debit card required for automatic security deposits. Mandatory account and bot check not found.",
+    "staff_ui": "web",
+    "ai_today": "TWICE 2.0 (August 18, 2026) publishes a documentation MCP. Authorized assistants make account calls directly with operator Admin API keys.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Uber Eats",
+    "kind": "restaurants",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": false,
+      "change_or_cancel": true,
+      "payment": false
+    },
+    "api_docs_url": "https://developer.uber.com/docs/eats/guides/getting-started",
+    "customer_flow": "web",
+    "customer_flow_requires": "Account and payment method. Deposit and checkout bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "ChatGPT discovery and Uber checkout handoff by February 2026. Alexa+ ordering March 2026.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Urable",
+    "kind": "auto-services",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": false,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": false
+    },
+    "api_docs_url": "https://app.urable.com/docs/openapi.yaml",
+    "customer_flow": "web",
+    "customer_flow_requires": "Virtual Shop takes service, add-ons and time. Configurable card/deposit. Account and bot-check requirements not found.",
+    "staff_ui": "mixed",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "US Foods MOXē",
+    "kind": "events",
+    "covers": [
+      "operations",
+      "supplier"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "none",
+    "customer_flow_requires": "Trade ordering rather than a caterer's guest flow. US Foods customer staff sign in passwordlessly. Guest event booking, account/card/deposit/CAPTCHA not applicable (S241).",
+    "staff_ui": "mixed",
+    "ai_today": "Menu IQ launched February 23, 2026 to analyze menu costs and profitability. MOXē also advertises AI ordering suggestions; their launch date not found (S237) (S238).",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "US Foods MOXē",
+    "kind": "restaurants",
+    "covers": [
+      "supplier"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "none",
+    "customer_flow_requires": "No diner-facing flow. Staff distributor account sign-in.",
+    "staff_ui": "mixed",
+    "ai_today": "Menu IQ launched February 2026 and analyzes food and menu costs. MOXē AI delivery alerts.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Vagaro",
+    "kind": "personal-care",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": false,
+      "change_or_cancel": false,
+      "payment": false
+    },
+    "api_docs_url": "https://docs.vagaro.com/public/docs/getting-started",
+    "customer_flow": "web",
+    "customer_flow_requires": "Customer account. A merchant may require card or deposit and may require manual approval. Bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Vera on the listing and SMS (Aug 24, 2026), checks availability and sends links to book, change or cancel.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Ventrata",
+    "kind": "tours",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": true
+    },
+    "api_docs_url": "https://docs.ventrata.com/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Website checkout with configured gateways and optional deposit. Buyer account and bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Venny Help Center AI, launch date not found. Docs-search MCP published. Transactional Ventrata AI Connection shown on roadmap.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Viator Supplier",
+    "kind": "tours",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": false
+    },
+    "api_docs_url": "https://docs.viator.com/supplier-api/technical/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Viator web/app checkout may require an account, supports cards and wallets, and has pay later for eligible offers. Bot check and universal deposit not found.",
+    "staff_ui": "web",
+    "ai_today": "Official consumer listings/search MCP; Viator inside Claude (April 2026) and Gemini discovery with checkout link (July 2026).",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Vrbo",
+    "kind": "lodging",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": true
+    },
+    "api_docs_url": "https://developers.expediagroup.com/rapid/lodging/vacation-rentals/vrbo-integration-guide",
+    "customer_flow": "web",
+    "customer_flow_requires": "Guest booking via web/app. Listing may be instant or approval-based. Configured payment schedules can require an authorized card. Identity verification is optional on the public help page. Universal account and bot-check requirements not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Vrbo Property Expert (fall 2026) answers property questions before or after booking. Natural Language Search helps travelers find a stay.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Wag!",
+    "kind": "pet-care",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Web boarding intake starts with pets; vendor documents an account, pet profile and payment method, and offers app booking. Deposit and CAPTCHA not found.",
+    "staff_ui": "mobile",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Walla",
+    "kind": "classes",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Studio web widget or app. Any live studio waiver must be signed first. Specific payment requirements not found.",
+    "staff_ui": "web",
+    "ai_today": "AI Inbox Agent and Concierge Agent, live in 2026 (launch date not found). Answers through text or web, books classes when payment is on file, and sends checkout links.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "WebRezPro",
+    "kind": "lodging",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Mobile-responsive web engine. Property guarantee policy can require a deposit or full prepayment. Version 11 docs identify Cloudflare Turnstile. Account requirements not found.",
+    "staff_ui": "web",
+    "ai_today": "Pulse (vendor-listed integration, September 2026) turns guest data into insights, guest workflows and upsell offers.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "WeddingPro (The Knot and WeddingWire)",
+    "kind": "events",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": "unknown",
+      "create_booking_or_order": "unknown",
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Public storefront quote form shows name, email and wedding date field. Vendor profile can show pricing; later account, card, deposit and bot checks not found (S210). Treat as lead intake (inferred).",
+    "staff_ui": "mixed",
+    "ai_today": "The Knot app within ChatGPT, February 3, 2026, recommends vendors (S212). WeddingPro Draft Assistant, November 12, 2026, drafts replies in iOS (S213).",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "WellnessLiving",
+    "kind": "classes",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": true
+    },
+    "api_docs_url": "https://apidoc.wellnessliving.io/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Client account sign-in for class booking. Some payment flows defer collection until attendance.",
+    "staff_ui": "web",
+    "ai_today": "CAASI Chat Agent and Phone Agent, released July 28, 2026, act on front-desk inquiries and booking workflows.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Western Power Sports Data Depot",
+    "kind": "rentals",
+    "covers": [
+      "supplier"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://www.wps-inc.com/data-depot/v4/api/introduction",
+    "customer_flow": "none",
+    "customer_flow_requires": "Dealer portal requires dealer credentials. Retail rental flow not found.",
+    "staff_ui": "web",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "WeTravel",
+    "kind": "tours",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "open",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": false,
+      "change_or_cancel": true,
+      "payment": false
+    },
+    "api_docs_url": "https://developer.wetravel.com/v3/reference/availability-overview.md",
+    "customer_flow": "web",
+    "customer_flow_requires": "Guest checkout available; card or bank payment, configured deposits and email verification to manage a guest booking. Bot check not found.",
+    "staff_ui": "web",
+    "ai_today": "Smart Import itinerary AI (August 2026); CRM email-draft suggestions (September 2026).",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Wodify",
+    "kind": "classes",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://docs.wodify.com/docs/getting-started",
+    "customer_flow": "web",
+    "customer_flow_requires": "Embedded class calendar can support guest booking without a Wodify login. Membership and paid booking requirements vary.",
+    "staff_ui": "web",
+    "ai_today": "Wodify MCP for connected assistant access to business reporting, documented in 2026. Booking in MCP not found.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Workiz",
+    "kind": "home-services",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": false
+    },
+    "api_docs_url": "https://developer.workiz.com/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Web request form asks for phone or email. Operator can request card, deposit or full amount. Charge occurs when a request becomes a job. [S90] [S96]",
+    "staff_ui": "mixed",
+    "ai_today": "Genius Answering/Jessica (May 2026 docs) responds and can book jobs. Vendor MCP fetches help docs. [S93] [S92]",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Worldpac speedDIAL",
+    "kind": "auto-services",
+    "covers": [
+      "supplier"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": "unknown",
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://developer.worldpac.com/sms/docs-page.html",
+    "customer_flow": "none",
+    "customer_flow_requires": "Professional shop account. No end-consumer booking or ordering flow found.",
+    "staff_ui": "mixed",
+    "ai_today": "none found",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Xola",
+    "kind": "rentals",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": true
+    },
+    "api_docs_url": "https://developers.xola.com/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Embedded checkout supports payment. Account/bot/deposit requirements not found.",
+    "staff_ui": "web",
+    "ai_today": "Vendor’s Xola MCP beta, launch date not found, works with Claude and other clients. Reads events/revenue and executes booking and payment workflows.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Xola",
+    "kind": "tours",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": true
+    },
+    "api_docs_url": "https://developers.xola.com/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Embedded checkout; cards, possible deposits. Buyer account and bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Xola MCP beta uses merchant credentials. It reads experiences and events and runs authorized booking, refunds, balance collection and other workflows. Launch date not found.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Yelp Guest Manager",
+    "kind": "restaurants",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": false
+    },
+    "api_docs_url": "https://docs.developer.yelp.com/docs/reservation",
+    "customer_flow": "web",
+    "customer_flow_requires": "Card may be required. Account, deposit and bot check not found.",
+    "staff_ui": "mobile",
+    "ai_today": "Yelp Host (Oct 2025): calls, bookings, waitlist and SMS. July 2026 expansion covers food ordering and OpenTable. ChatGPT reservation/waitlist August 2026.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Zaui",
+    "kind": "tours",
+    "covers": [
+      "booking",
+      "operations",
+      "supplier"
+    ],
+    "api_access": "customer",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": true
+    },
+    "api_docs_url": "https://docs.zaui.com/zapi/getting-started/getting-started",
+    "customer_flow": "web",
+    "customer_flow_requires": "Default online booking portal, configured card gateways and optional deposit. Login available for self-edits. Initial account and bot check not found.",
+    "staff_ui": "mixed",
+    "ai_today": "Nera machine-learning pricing engine (January 2026) analyzes booking patterns, demand and availability.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Zen Planner",
+    "kind": "classes",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "unknown",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": "unknown"
+    },
+    "api_docs_url": "https://docs.partners.daxko.com/openapi/ZenPlanner/v1/",
+    "customer_flow": "web",
+    "customer_flow_requires": "Username/password at studio member website when enabled. Account also supports payment and waiver management.",
+    "staff_ui": "mixed",
+    "ai_today": "Zen Planner Engage AI-powered marketing and campaign generation, documented in 2026.",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "ZenMaid",
+    "kind": "home-services",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "none",
+    "api_can": {
+      "read_availability": false,
+      "create_booking_or_order": false,
+      "change_or_cancel": false,
+      "payment": false
+    },
+    "api_docs_url": null,
+    "customer_flow": "web",
+    "customer_flow_requires": "Hosted/embedded form can collect preferred times. Vendor says the calendar is not live. Square/Stripe card details or deposits are optional configurations. [S163] [S164]",
+    "staff_ui": "mixed",
+    "ai_today": "Zoe in early access (November 2026), summarizes booked cleans and cancellations. Vendor describes connecting Claude/ChatGPT via a customer-authorized browser. [S167] [S168]",
+    "read": "2026-12-01"
+  },
+  {
+    "name": "Zenoti",
+    "kind": "personal-care",
+    "covers": [
+      "booking",
+      "operations"
+    ],
+    "api_access": "partner",
+    "api_can": {
+      "read_availability": true,
+      "create_booking_or_order": true,
+      "change_or_cancel": true,
+      "payment": true
+    },
+    "api_docs_url": "https://docs.zenoti.com/docs/onboarding",
+    "customer_flow": "web",
+    "customer_flow_requires": "Guest account login via password or verification code. Mandatory contact fields after verification under configured signup. Card may be required. Bot challenge not found.",
+    "staff_ui": "mixed",
+    "ai_today": "AI Receptionist and AI Concierge (Sep 2025) answer FAQs and can book and reschedule.",
+    "read": "2026-12-01"
+  }
+]

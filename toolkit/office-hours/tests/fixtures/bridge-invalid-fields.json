@@ -1,0 +1,11 @@
+{
+  "bad-path.json": "/operations/0/path",
+  "blocking-decision.json": "/open_blocking",
+  "duplicate-method.json": "/signin/methods",
+  "invalid-requirement.json": "/operations/0/requirements/0",
+  "out-of-range-limit.json": "/limits/signed",
+  "password-without-call.json": "/calls/verify_password",
+  "reserved-name.json": "/operations/0/name",
+  "street-address.json": "/operations/0/title",
+  "unknown-field.json": "/signin/identifier/normalisation"
+}

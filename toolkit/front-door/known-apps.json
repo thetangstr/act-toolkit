@@ -1,0 +1,14 @@
+{
+  "updated": "2026-11-23",
+  "apps": {
+    "Claude": ["https://claude.ai/api/mcp/auth_callback"],
+    "ChatGPT": [
+      "https://chatgpt.com/connector_platform_oauth_redirect",
+      "https://chatgpt.com/connector/oauth/"
+    ],
+    "Google": [
+      "https://oauth-redirect.googleusercontent.com/r/",
+      "https://oauth-redirect.googleusercontent.com/a/"
+    ]
+  }
+}

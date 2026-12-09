@@ -1,0 +1,50 @@
+{
+  "_about": {
+    "business_name": "The business name customers see.",
+    "zone": "The business's IANA time zone, used for dates, times, and notice.",
+    "services_wording": "Map native service IDs to customer-facing names, or leave empty.",
+    "staff_names": "Map native staff IDs to customer-facing names when the adapter does not provide them.",
+    "rules_text": "The business's customer-facing change and cancellation rules.",
+    "payment_text": "How and when customers pay, such as pay at the visit.",
+    "notice_minutes": "Minimum time before an existing booking can be changed or cancelled.",
+    "identity": "Bearer-file identity takes a customer-map path or path_env naming its environment variable. Guest identity (kind guest) also accepts signed Poppy sessions from poppy_agents and, with front_door_secret_env, a trusted front door.",
+    "customers": "Use existing_only to require a customer in the booking system, or create to enroll on quote.",
+    "smtp": "Use null for no mail, or supply from, host, and port (host_env and port_env also work).",
+    "approval_routes": "Required. Enable relayed_yes to require a customer yes for each write.",
+    "request_id_meta_key": "Set to the request-metadata key your assistant platform sends for retries, if any.",
+    "state_dir": "Writable directory outside the toolkit, relative to this file or absolute. Run one desk per booking system.",
+    "listen": "Interface and port to bind; port_env can name an environment variable supplying the port.",
+    "allowed_origins": "Web page origins, such as https://shop.example, that may call /mcp through /webmcp.js. Empty allows the desk's own origin only.",
+    "adapter": "Importable MODULE:CLASS and the adapter's settings. Keep credentials in named environment variables.",
+    "extensions": "Use null for no extensions, or an importable module such as extensions from this file's folder.",
+    "quote_expiry_minutes": "How long a quote can be approved, in minutes. The default is 10.",
+    "public_url": "The desk's public https origin for /.well-known/poppy.json, or null to use the listen address."
+  },
+  "business_name": "Example Studio",
+  "zone": "America/Chicago",
+  "services_wording": {},
+  "staff_names": {},
+  "rules_text": "Give us 24 hours' notice to change or cancel.",
+  "payment_text": "Pay at the visit.",
+  "notice_minutes": 1440,
+  "identity": {"kind": "bearer_file", "path_env": "ACTDESK_CUSTOMERS"},
+  "customers": "existing_only",
+  "smtp": null,
+  "approval_routes": ["relayed_yes"],
+  "request_id_meta_key": null,
+  "state_dir": "",
+  "listen": {"host": "127.0.0.1", "port_env": "ACTDESK_PORT"},
+  "allowed_origins": [],
+  "adapter": {
+    "module": "actdesk.adapters.easy_appointments:EasyAppointments",
+    "settings": {
+      "url_env": "ACTDESK_EA_URL",
+      "token_env": "ACTDESK_EA_TOKEN",
+      "loopback_only": true,
+      "zone": "America/Chicago"
+    }
+  },
+  "extensions": null,
+  "quote_expiry_minutes": 10,
+  "public_url": null
+}

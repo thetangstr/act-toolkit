@@ -1,0 +1,43 @@
+name: Pilot request
+description: Ask to run an ACT pilot at your shop.
+title: "Pilot request: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** Anyone can read it. Don't post private details here:
+        no customer names, phone numbers, addresses, passwords, API keys or booking-system logins.
+        Tell us only how to reach you, and we will take the details from there.
+  - type: input
+    id: shop
+    attributes:
+      label: Shop name (optional)
+    validations:
+      required: false
+  - type: input
+    id: city
+    attributes:
+      label: City (optional)
+    validations:
+      required: false
+  - type: input
+    id: booking-system
+    attributes:
+      label: Booking system
+      description: For example Shopmonkey, Tekmetric, Easy!Appointments, or "none".
+    validations:
+      required: true
+  - type: textarea
+    id: job
+    attributes:
+      label: The fixed-price job
+      description: One job customers could book at a set price, for example "Tire rotation, $49.99, 1 hour".
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: How to reach you
+      description: A public way to reach you, such as a business email or a GitHub handle. It will be public.
+    validations:
+      required: true

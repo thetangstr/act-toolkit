@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Office hours enablement map",
+  "description": "Mode matches inventory. Each inventory action has one mark supported by decisions or its scan citations. Changes and money movement cannot be open_read. Documentation-only writes stay hand_off until a stakeholder decision sets a mark. Every open decision is listed and every open blocking decision has a blocker. A map with actions and no blockers selects a first workflow.",
+  "type": "object",
+  "properties": {
+    "map_version": {
+      "const": 1
+    },
+    "mode": {
+      "enum": [
+        "code",
+        "docs"
+      ]
+    },
+    "intent": {
+      "type": "object",
+      "properties": {
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "assistants": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "confirmed_by": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "statement",
+        "assistants",
+        "confirmed_by"
+      ],
+      "additionalProperties": false
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "mark": {
+            "enum": [
+              "open_read",
+              "needs_approval",
+              "hand_off",
+              "not_offered"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "decisions": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(OH-(0[1-9]|1[0-9]|2[0-6])|SQ-[1-9][0-9]*)$"
+                },
+                {
+                  "const": "scan"
+                }
+              ]
+            },
+            "minItems": 1
+          },
+          "who": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id",
+          "mark",
+          "reason",
+          "decisions"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "first_workflow": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "why": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "action",
+            "why"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "gap": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "from": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(OH-(0[1-9]|1[0-9]|2[0-6])|SQ-[1-9][0-9]*)$"
+              },
+              {
+                "const": "scan"
+              }
+            ]
+          },
+          "stops": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "gap",
+          "from",
+          "stops"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "open_decisions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(OH-(0[1-9]|1[0-9]|2[0-6])|SQ-[1-9][0-9]*)$"
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "map_version",
+    "mode",
+    "intent",
+    "actions",
+    "first_workflow",
+    "blockers",
+    "open_decisions"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,77 @@
+{
+  "bridge_version": 1,
+  "business": {
+    "name": "Bench Fittings",
+    "test_business": true
+  },
+  "implementation": "in_app",
+  "signin": {
+    "methods": [
+      "password",
+      "email_code"
+    ],
+    "identifier": {
+      "kind": "email",
+      "label": "Email"
+    },
+    "new_accounts": false
+  },
+  "calls": {
+    "verify_password": {
+      "status": "exists",
+      "existing_code": [
+        "stub-business/server.ts"
+      ],
+      "note": "Check the synthetic customer's email and password."
+    },
+    "deliver_code": {
+      "status": "exists",
+      "existing_code": [
+        "stub-business/server.ts"
+      ],
+      "note": "Put a code into the in-memory test mailbox."
+    },
+    "resolve_customer": {
+      "status": "exists",
+      "existing_code": [
+        "stub-business/server.ts"
+      ],
+      "note": "Look up the customer by email."
+    },
+    "account": {
+      "status": "exists",
+      "existing_code": [
+        "stub-business/server.ts"
+      ],
+      "note": "Return the customer's account summary."
+    }
+  },
+  "operations": [
+    {
+      "name": "list_my_bookings",
+      "path": "/agent-bridge/customers/{customer_id}/bookings",
+      "title": "Orders at 173 Example Street",
+      "description": "Show the signed-in customer's fitting.",
+      "from_actions": [
+        "A-01"
+      ],
+      "existing_code": [
+        "stub-business/server.ts"
+      ],
+      "status": "exists"
+    }
+  ],
+  "open_operation": true,
+  "limits": {
+    "signed": 60,
+    "unsigned": 120
+  },
+  "withdrawal": {
+    "revoke_on": [
+      "password_change",
+      "account_closed"
+    ]
+  },
+  "not_built": [],
+  "open_blocking": []
+}

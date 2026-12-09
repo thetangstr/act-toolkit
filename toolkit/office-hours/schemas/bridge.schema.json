@@ -1,0 +1,434 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Front door bridge spec",
+  "description": "Documentation-only mode uses an adapter. Operation names are unique and the last path segment is the advertised bridge call. Every operation comes from open_read actions. List exactly the map's needs_approval actions under not_built. Fixed call URLs come from the bridge contract. A replacement read for a handler with side effects needs a stale-state decision and at least two requirements covering omitted writes and stale-state behavior.",
+  "type": "object",
+  "properties": {
+    "bridge_version": {
+      "const": 1
+    },
+    "business": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "test_business": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "test_business"
+      ],
+      "additionalProperties": false
+    },
+    "implementation": {
+      "enum": [
+        "in_app",
+        "adapter"
+      ]
+    },
+    "signin": {
+      "type": "object",
+      "properties": {
+        "methods": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "password",
+              "email_code"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 2,
+          "uniqueItems": true
+        },
+        "identifier": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "email",
+                "username"
+              ]
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "kind",
+            "label"
+          ],
+          "additionalProperties": false
+        },
+        "new_accounts": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "methods",
+        "identifier",
+        "new_accounts"
+      ],
+      "additionalProperties": false
+    },
+    "calls": {
+      "type": "object",
+      "properties": {
+        "account": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "exists",
+                "to_add"
+              ]
+            },
+            "existing_code": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Email addresses must end in .test or use example.com. Street addresses are forbidden."
+            }
+          },
+          "required": [
+            "status",
+            "existing_code",
+            "note"
+          ],
+          "additionalProperties": false
+        },
+        "verify_password": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "exists",
+                "to_add"
+              ]
+            },
+            "existing_code": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Email addresses must end in .test or use example.com. Street addresses are forbidden."
+            }
+          },
+          "required": [
+            "status",
+            "existing_code",
+            "note"
+          ],
+          "additionalProperties": false
+        },
+        "deliver_code": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "exists",
+                "to_add"
+              ]
+            },
+            "existing_code": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Email addresses must end in .test or use example.com. Street addresses are forbidden."
+            }
+          },
+          "required": [
+            "status",
+            "existing_code",
+            "note"
+          ],
+          "additionalProperties": false
+        },
+        "resolve_customer": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "exists",
+                "to_add"
+              ]
+            },
+            "existing_code": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Email addresses must end in .test or use example.com. Street addresses are forbidden."
+            }
+          },
+          "required": [
+            "status",
+            "existing_code",
+            "note"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "account"
+      ],
+      "additionalProperties": false
+    },
+    "operations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "not": {
+              "enum": [
+                "get_capabilities",
+                "get_my_account"
+              ]
+            }
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^/agent-bridge/customers/\\{customer_id\\}/[a-zA-Z0-9_-]+$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "Email addresses must end in .test or use example.com. Street addresses are forbidden."
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "Email addresses must end in .test or use example.com. Street addresses are forbidden."
+          },
+          "from_actions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "minItems": 1
+          },
+          "existing_code": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "status": {
+            "enum": [
+              "exists",
+              "to_add"
+            ]
+          },
+          "requirements": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "Email addresses must end in .test or use example.com. Street addresses are forbidden."
+            }
+          }
+        },
+        "required": [
+          "name",
+          "path",
+          "title",
+          "description",
+          "from_actions",
+          "existing_code",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 6
+    },
+    "open_operation": {
+      "type": "boolean"
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "signed": {
+          "type": "integer",
+          "minimum": 30,
+          "maximum": 120
+        },
+        "unsigned": {
+          "type": "integer",
+          "minimum": 30,
+          "maximum": 120
+        }
+      },
+      "required": [
+        "signed",
+        "unsigned"
+      ],
+      "additionalProperties": false
+    },
+    "withdrawal": {
+      "type": "object",
+      "properties": {
+        "revoke_on": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        }
+      },
+      "required": [
+        "revoke_on"
+      ],
+      "additionalProperties": false
+    },
+    "not_built": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "mark": {
+            "const": "needs_approval"
+          },
+          "why": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "Email addresses must end in .test or use example.com. Street addresses are forbidden."
+          }
+        },
+        "required": [
+          "action",
+          "mark",
+          "why"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "open_blocking": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(OH-(0[1-9]|[1-9][0-9]+)|SQ-[1-9][0-9]*)$"
+      },
+      "maxItems": 0,
+      "description": "Derived from pending and open blocking decisions. A non-empty result prevents validation and front-door startup."
+    }
+  },
+  "required": [
+    "bridge_version",
+    "business",
+    "implementation",
+    "signin",
+    "calls",
+    "operations",
+    "open_operation",
+    "limits",
+    "withdrawal",
+    "not_built",
+    "open_blocking"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "signin": {
+            "properties": {
+              "methods": {
+                "contains": {
+                  "const": "password"
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "calls": {
+            "required": [
+              "verify_password"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "signin": {
+            "properties": {
+              "methods": {
+                "contains": {
+                  "const": "email_code"
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "calls": {
+            "required": [
+              "deliver_code",
+              "resolve_customer"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

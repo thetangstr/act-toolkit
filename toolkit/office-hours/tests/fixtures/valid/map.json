@@ -1,0 +1,38 @@
+{
+  "map_version": 1,
+  "mode": "code",
+  "intent": {
+    "statement": "Read the signed-in customer's fitting and account.",
+    "assistants": [
+      "claude",
+      "chatgpt",
+      "gemini",
+      "muse"
+    ],
+    "confirmed_by": "reference"
+  },
+  "actions": [
+    {
+      "id": "A-01",
+      "mark": "open_read",
+      "reason": "The read is scoped to the customer.",
+      "decisions": [
+        "OH-08"
+      ]
+    },
+    {
+      "id": "A-02",
+      "mark": "open_read",
+      "reason": "Returns the customer's own account summary.",
+      "decisions": [
+        "OH-08"
+      ]
+    }
+  ],
+  "first_workflow": {
+    "action": "A-01",
+    "why": "Show the fitting without changing it."
+  },
+  "blockers": [],
+  "open_decisions": []
+}

@@ -1,0 +1,400 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Office hours decisions",
+  "description": "Decision IDs and option keys are unique. Findings need citations or a description of where the scan looked. The bank determines which OH questions apply, can use scan evidence, or are blocking. The CLI checks code citations and per-action answers against the business and inventory.",
+  "type": "object",
+  "properties": {
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(OH-(0[1-9]|[1-9][0-9]+)|SQ-[1-9][0-9]*)$"
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "decided",
+              "open",
+              "not_applicable"
+            ]
+          },
+          "found": {
+            "type": "string"
+          },
+          "citations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "asked": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "cost": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "requires_note": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "key",
+                "label",
+                "cost"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 2
+          },
+          "recommended": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "answer": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "answered_by": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "decided",
+                    "open"
+                  ]
+                },
+                "answer": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "answered_by": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "note": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "action_decisions": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "additionalProperties": {
+                    "enum": [
+                      "open_read",
+                      "needs_approval",
+                      "hand_off",
+                      "not_offered"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "status",
+                "answer",
+                "answered_by",
+                "at"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "family": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "why": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "blocking": {
+            "type": "boolean"
+          },
+          "always_confirm": {
+            "type": "boolean"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "scan_may_answer": {
+            "type": "boolean"
+          },
+          "complete_answer": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "stale_state_for": {
+            "description": "Inventory IDs covered by this scan question's stakeholder decision about stale state.",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "action_decisions": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "additionalProperties": {
+              "enum": [
+                "open_read",
+                "needs_approval",
+                "hand_off",
+                "not_offered"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "found",
+          "citations",
+          "asked",
+          "options",
+          "recommended",
+          "changes"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": { "required": ["stale_state_for"] },
+            "then": {
+              "properties": {
+                "id": { "pattern": "^SQ-" },
+                "answered_by": { "not": { "const": "scan" } }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "open",
+                    "decided"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "answer",
+                "answered_by",
+                "at"
+              ]
+            },
+            "else": {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "answer"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "answered_by"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "at"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "note"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "action_decisions"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "open"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "answer": {
+                  "const": "don't know yet"
+                }
+              },
+              "not": {
+                "required": [
+                  "action_decisions"
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "not_applicable"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "reason"
+              ],
+              "properties": {
+                "blocking": {
+                  "const": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "id": {
+                  "pattern": "^SQ-"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "family",
+                "why"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "answered_by": {
+                  "const": "scan"
+                }
+              },
+              "required": [
+                "answered_by"
+              ]
+            },
+            "then": {
+              "properties": {
+                "citations": {
+                  "minItems": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "not_applicable"
+                },
+                "always_confirm": {
+                  "const": true
+                }
+              },
+              "required": [
+                "always_confirm"
+              ]
+            },
+            "then": {
+              "properties": {
+                "citations": {
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "decisions"
+  ],
+  "additionalProperties": false
+}

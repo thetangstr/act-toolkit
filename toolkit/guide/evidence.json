@@ -1,0 +1,476 @@
+{
+  "chapters": {
+    "reachable": {
+      "R1": {
+        "claude": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "chatgpt": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "gemini": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "muse": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        }
+      },
+      "R2": {
+        "claude": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "chatgpt": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "gemini": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "muse": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        }
+      },
+      "R3": {
+        "claude": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "chatgpt": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "gemini": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "muse": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        }
+      },
+      "R4": {
+        "claude": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "chatgpt": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "gemini": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "muse": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        }
+      },
+      "R5": {
+        "claude": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "chatgpt": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "gemini": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "muse": {
+          "mark": "not_tried"
+        }
+      },
+      "R6": {
+        "claude": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "chatgpt": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "gemini": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "muse": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        }
+      },
+      "R7": {
+        "claude": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "chatgpt": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "gemini": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "muse": {
+          "mark": "not_tried"
+        }
+      },
+      "R8": {
+        "claude": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "chatgpt": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "gemini": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "muse": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        }
+      },
+      "R9": {
+        "claude": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "chatgpt": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "gemini": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "muse": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        }
+      },
+      "R10": {
+        "claude": {
+          "mark": "not_tried"
+        },
+        "chatgpt": {
+          "mark": "not_tried"
+        },
+        "gemini": {
+          "mark": "not_tried"
+        },
+        "muse": {
+          "mark": "not_tried"
+        }
+      },
+      "R11": {
+        "claude": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "chatgpt": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "gemini": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "muse": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        }
+      },
+      "R12": {
+        "claude": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "chatgpt": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "gemini": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "muse": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        }
+      },
+      "R13": {
+        "claude": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "chatgpt": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "gemini": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "muse": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        }
+      }
+    },
+    "onboarding": {
+      "O1": {
+        "claude": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "chatgpt": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "gemini": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "muse": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        }
+      },
+      "O2": {
+        "claude": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "chatgpt": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "gemini": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "muse": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        }
+      },
+      "O3": {
+        "claude": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "chatgpt": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "gemini": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "muse": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        }
+      },
+      "O4": {
+        "claude": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "chatgpt": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "gemini": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "muse": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        }
+      },
+      "O5": {
+        "claude": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "chatgpt": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "gemini": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "muse": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        }
+      },
+      "O6": {
+        "claude": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "chatgpt": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "gemini": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "muse": {
+          "mark": "not_tried"
+        }
+      },
+      "O7": {
+        "claude": {
+          "mark": "not_tried"
+        },
+        "chatgpt": {
+          "mark": "not_tried"
+        },
+        "gemini": {
+          "mark": "not_tried"
+        },
+        "muse": {
+          "mark": "not_tried"
+        }
+      },
+      "O8": {
+        "claude": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "chatgpt": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "gemini": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        },
+        "muse": {
+          "mark": "bench",
+          "date": "2026-11-23",
+          "run": "node --test test/*.test.ts"
+        }
+      },
+      "O9": {
+        "claude": {
+          "mark": "not_tried"
+        },
+        "chatgpt": {
+          "mark": "not_tried"
+        },
+        "gemini": {
+          "mark": "not_tried"
+        },
+        "muse": {
+          "mark": "not_tried"
+        }
+      },
+      "O10": {
+        "claude": {
+          "mark": "not_tried"
+        },
+        "chatgpt": {
+          "mark": "not_tried"
+        },
+        "gemini": {
+          "mark": "not_tried"
+        },
+        "muse": {
+          "mark": "not_tried"
+        }
+      }
+    }
+  }
+}

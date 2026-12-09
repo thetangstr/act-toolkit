@@ -1,0 +1,33 @@
+{
+  "ChatGPT": {
+    "last_checked": "2026-11-22",
+    "steps": [
+      "On ChatGPT web, open Plugins and choose Add custom MCP server from the plus menu.",
+      "Give the plugin a name, paste the connection address as the Server URL, and choose OAuth authentication.",
+      "Review the prompt, create the plugin, and install it from your personal or workspace plugins."
+    ]
+  },
+  "Claude": {
+    "last_checked": "2026-11-22",
+    "steps": [
+      "Open the Connectors directory and choose Add, then Add custom connector.",
+      "Give the connector a name, paste the connection address, and continue.",
+      "Review the authentication settings and add the connector. If Connect appears, select it and sign in."
+    ]
+  },
+  "Gemini": {
+    "last_checked": "2026-11-22",
+    "steps": [
+      "In Gemini on the web, open Settings and then Connected Apps. Look under Personal Intelligence if needed.",
+      "In Custom apps, paste the connection address in the custom app link field and select Next.",
+      "Follow the connection prompts. In a conversation, type @ and choose the app to use it."
+    ]
+  },
+  "Muse": {
+    "last_checked": "2026-11-22",
+    "steps": [
+      "Ask Muse to create a Custom Connector and give it the connection address.",
+      "Follow the prompts Muse provides. OAuth setup for custom MCP connectors still needs an in-app test."
+    ]
+  }
+}
