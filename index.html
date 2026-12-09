@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACT · Pilot: ChatGPT booking for tire and auto shops</title>
+<meta name="description" content="A pilot, not yet run at a real shop: customers of tire and auto shops would book fixed-price jobs from ChatGPT or Gemini into your booking system.">
+<meta name="theme-color" content="#dbd8d3">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/oswald-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="container bar__in">
+    <a class="mark" href="#top" aria-label="ACT, back to top"><span class="mark__act">ACT</span><span class="mark__name">Pilot: ChatGPT booking for tire and auto shops</span></a>
+    <a class="btn btn--small" href="https://github.com/thetangstr/act-toolkit/issues/new?template=pilot.yml">Run a pilot (public GitHub issue)</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <div class="container hero__in">
+    <div class="hero__text">
+      <h1 id="hero-h">Let customers book your shop from ChatGPT</h1>
+      <p class="lead">What the pilot aims for: a customer asks ChatGPT for a tire rotation Saturday at 9, sees your price and rules, approves, and it lands in your booking system.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="https://github.com/thetangstr/act-toolkit/issues/new?template=pilot.yml">Run a pilot with us (public GitHub issue)</a>
+        <a class="link link--hero" href="#how">How a pilot works</a>
+      </div>
+      <ul class="hero__facts">
+        <li>Tried so far only on a made-up studio’s Easy!Appointments test system, with an earlier test build of the desk.</li>
+        <li>Nothing has run on a real shop or real Shopmonkey. Payment has never been tried. It doesn’t answer your phone.</li>
+      </ul>
+    </div>
+    <div class="proof">
+      <figure class="shot shot--done shot--phone">
+        <div class="shot__plate">
+          <span class="tag">Test studio</span>
+          <blockquote class="quote">
+            <p>Your booking is confirmed!</p>
+            <p>Booking confirmation ID: EA-9</p>
+          </blockquote>
+          <blockquote class="quote shot__cut">
+            <p>Total price $95.00 USD<br>Paid now $0.00<br>Due at appointment $95.00</p>
+            <p>Booking status: Confirmed<br>Approval status: Accepted</p>
+          </blockquote>
+        </div>
+        <figcaption><strong>What ChatGPT displayed: booked as <span class="nowrap">EA-9</span>, nothing charged.</strong> Quoted as text from our test on the web, 4&nbsp;December 2026. A person on our team approved, on a made-up studio’s Easy!Appointments test system, with an earlier test build of the desk.</figcaption>
+      </figure>
+      <figure class="shot shot--ask">
+        <div class="shot__plate">
+          <span class="tag">Test studio</span>
+          <p class="quote__who">Our test agent typed</p>
+          <blockquote class="quote">
+            <p>I’d like a Stillwater Massage for one person on Tuesday, December 22, 2026 at 9:15 AM Central. I’m Nora Ellery, nora.ellery@example.test. Please place the hold.</p>
+          </blockquote>
+          <p class="quote__who">ChatGPT displayed</p>
+          <blockquote class="quote">
+            <p>The Stillwater Massage is quoted for Tuesday, December 22, 2026, at 9:15 AM Central, for one person, at $95 with no deposit.</p>
+          </blockquote>
+          <blockquote class="quote shot__cut">
+            <p>Fern Bridge Massage Studio<br>Stillwater Massage (45 minutes)</p>
+            <p>When Tuesday, December 22, 2026 at 9:15 AM to 10:00 AM (America/Chicago)<br>Where Juniper Arcade<br>Party 1</p>
+          </blockquote>
+        </div>
+        <figcaption><strong>The customer asks; the card shows the job, day and time.</strong> A separate practice hold on iPhone for 9:15, 4&nbsp;December 2026, typed by our test agent and never booked; what ChatGPT displayed is quoted as text. Another practice hold, on the web for 9:00 and quoted in the README, was never booked either. In the pilot, a tire shop’s quote would name its own job, such as a rotation.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec today" id="today" aria-labelledby="today-h">
+  <div class="container today__in">
+    <div class="today__body">
+      <div class="head">
+        <h2 id="today-h">What we saw on 4&nbsp;December 2026</h2>
+        <p class="lead">What we report from our own tests on 4&nbsp;December 2026: on a made-up studio’s Easy!Appointments test system, with an earlier test build of the desk. Someone set the desk up by hand, in ChatGPT as a custom plugin (Plugins, Add, Add custom MCP server) on a Pro account and in Gemini as a custom app. This release’s ChatGPT path has never been run end to end. Nothing has run on a real shop or real Shopmonkey, and payment has never been tried.</p>
+      </div>
+      <table class="ledger">
+        <caption class="visually-hidden">What we saw on 4 December 2026</caption>
+        <tbody>
+          <tr><th scope="row">ChatGPT</th><td>Booked. A person on our team approved, playing the customer.</td></tr>
+          <tr><th scope="row">Gemini</th><td>Booked. A person approved.</td></tr>
+          <tr><th scope="row">Shopmonkey</th><td>Built. Tried only against a simulator.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="shot shot--done shot--wide">
+      <div class="shot__plate">
+        <span class="tag">Test studio</span>
+        <blockquote class="quote">
+          <p>Your booking is confirmed!</p>
+          <p>Booking confirmation ID: EA-9</p>
+        </blockquote>
+        <blockquote class="quote shot__cut">
+          <p>Total price $95.00 USD<br>Paid now $0.00<br>Due at appointment $95.00</p>
+          <p>Booking status: Confirmed<br>Approval status: Accepted</p>
+        </blockquote>
+      </div>
+      <figcaption><strong>What ChatGPT displayed: booked as <span class="nowrap">EA-9</span>, nothing charged.</strong> Quoted as text from our test on the web, 4&nbsp;December 2026. A person on our team approved, on a made-up studio’s Easy!Appointments test system, with an earlier test build of the desk.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec keep" id="keep" aria-labelledby="keep-h">
+  <div class="container keep__in">
+    <h2 id="keep-h">What stays yours</h2>
+    <ul class="keep__grid">
+      <li><h3>Your booking system</h3><p>In the pilot, bookings would land where your service writers look.</p></li>
+      <li><h3>Your prices</h3><p>In the pilot, fixed-price jobs only, like the demo’s tire rotation and mount and balance. Inspection-priced work would stay with your service writers.</p></li>
+      <li><h3>Your rules</h3><p>In the pilot, hours, notice and cancellation wording would come from you.</p></li>
+      <li><h3>Your money</h3><p>ACT takes no payments. Payment has never been tried.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec band how" id="how" aria-labelledby="how-h">
+  <div class="container">
+    <div class="head head--split">
+      <h2 id="how-h">How a pilot works</h2>
+      <p class="lead">We set it up with you, on a practice copy of your system first.</p>
+    </div>
+    <ol class="pour">
+      <li>
+        <h3>Tell us your jobs</h3>
+        <p>Fixed-price jobs, hours and rules.</p>
+      </li>
+      <li>
+        <h3>Check your terms</h3>
+        <p>See the exact terms customers will say yes to.</p>
+      </li>
+      <li>
+        <h3>Say when to go live</h3>
+        <p>Nothing goes live before you do.</p>
+      </li>
+    </ol>
+    <div class="find">
+      <h3>How customers find you</h3>
+      <p>In our tests, ChatGPT and Gemini did not find ACT’s desk on their own; we added it by hand: in ChatGPT as a custom plugin (Plugins, Add, Add custom MCP server) on a Pro account, in Gemini as a custom app. Getting found is part of the pilot.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec pilot" id="pilot" aria-labelledby="pilot-h">
+  <div class="container">
+    <div class="plate">
+      <h2 id="pilot-h">Be the first shop to take a booking this way</h2>
+      <div class="plate__main">
+        <p class="lead">No real shop has yet. That’s what the pilot is for.</p>
+        <p>We want a few tire and auto shops, one location or many. Another booking system? Tell us. Requests are public GitHub issues, so don’t post anything private.</p>
+        <a class="btn btn--primary" href="https://github.com/thetangstr/act-toolkit/issues/new?template=pilot.yml">Ask about a pilot (public GitHub issue)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec builders" id="builders" aria-labelledby="builders-h">
+  <div class="container builders__in">
+    <div class="builders__text">
+      <h2 id="builders-h">For builders</h2>
+      <p>ACT (Agent Commerce Toolkit) is a survey your coding agent runs, plus a booking desk: an MCP server you host. Its demo books a fake tire shop.</p>
+      <ul class="builders__notes">
+        <li>We report that Claude and Muse booked too, in our Dec 4 runs; our test agent typed the approval. Muse asked permission about 3 times per tool call, in our Dec 4 run.</li>
+        <li>Easy!Appointments ran on test copies; Shopmonkey met only a simulator.</li>
+        <li>In the local demo, the same approval sent twice gives one booking.</li>
+      </ul>
+      <p><a class="link" href="https://github.com/thetangstr/act-toolkit">The README on GitHub</a></p>
+    </div>
+    <pre class="code"><code><span class="code__c"># after cloning the repository</span>
+scripts/demo.sh</code></pre>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="container foot__in">
+    <p class="foot__mark">ACT</p>
+    <p class="foot__name">Agent Commerce Toolkit</p>
+    <p><a class="foot__link" href="https://github.com/thetangstr/act-toolkit/issues/new?template=pilot.yml">Ask about a pilot (public GitHub issue)</a></p>
+    <p class="foot__legal">No cookies, no trackers, nothing loaded from other sites.</p>
+    <p class="foot__legal">The quoted chat message was typed by our test agent; the other quotes are what ChatGPT displayed, in our own tests on 4&nbsp;December 2026. ChatGPT, Gemini, Claude, Muse, Shopmonkey and Easy!Appointments are their owners’ marks; ACT is not affiliated with them.</p>
+  </div>
+</footer>
+</body>
+</html>
