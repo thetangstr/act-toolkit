@@ -16,6 +16,12 @@
 <header class="bar">
   <div class="container bar__in">
     <a class="mark" href="#top" aria-label="ACT, back to top"><span class="mark__act">ACT</span><span class="mark__name">Pilot: ChatGPT booking for tire and auto shops</span></a>
+    <nav class="bar__nav" aria-label="On this page">
+      <a href="#status">Build status</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#how">How a pilot works</a>
+      <a href="#builders">For builders</a>
+    </nav>
     <a class="btn btn--small" href="https://github.com/thetangstr/act-toolkit/issues/new?template=pilot.yml">Run a pilot (public GitHub issue)</a>
   </div>
 </header>
@@ -29,11 +35,11 @@
       <p class="lead">What the pilot aims for: a customer asks ChatGPT for a tire rotation Saturday at 9, sees your price and rules, approves, and it lands in your booking system.</p>
       <div class="actions">
         <a class="btn btn--primary" href="https://github.com/thetangstr/act-toolkit/issues/new?template=pilot.yml">Run a pilot with us (public GitHub issue)</a>
-        <a class="link link--hero" href="#how">How a pilot works</a>
+        <a class="link link--hero" href="#status">Build status &amp; roadmap</a>
       </div>
       <ul class="hero__facts">
-        <li>Tried so far only on a made-up studio’s Easy!Appointments test system, with an earlier test build of the desk.</li>
-        <li>Nothing has run on a real shop or real Shopmonkey. Payment has never been tried. It doesn’t answer your phone.</li>
+        <li>Tried so far only on test systems: a made-up studio’s Easy!Appointments test system (4&nbsp;December 2026, with an earlier test build of the desk) and a synthetic tire shop in a Dec&nbsp;9–10 sandbox build not yet merged into <code>main</code>.</li>
+        <li>Nothing has run on a real shop or real Shopmonkey. Payment has never been tried. Formal ChatGPT platform pass is not yet achieved. It doesn’t answer your phone.</li>
       </ul>
     </div>
     <div class="proof">
@@ -103,6 +109,83 @@
       </div>
       <figcaption><strong>What ChatGPT displayed: booked as <span class="nowrap">EA-9</span>, nothing charged.</strong> Quoted as text from our test on the web, 4&nbsp;December 2026. A person on our team approved, on a made-up studio’s Easy!Appointments test system, with an earlier test build of the desk.</figcaption>
     </figure>
+  </div>
+</section>
+
+<section class="sec band status" id="status" aria-labelledby="status-h">
+  <div class="container">
+    <div class="head head--split">
+      <h2 id="status-h">Build status</h2>
+      <p class="lead">Updated 10&nbsp;December 2026. Published <code>main</code> ships the offline demo and self-hostable toolkit; newer Dec&nbsp;9–10 ChatGPT Pro sandbox fixes are verified only in sandbox and are not yet merged into <code>main</code>.</p>
+    </div>
+    <div class="status__grid">
+      <article class="status__card">
+        <span class="tag tag--ink">Published main · 0.6.0</span>
+        <h3>Ships and passes CI today</h3>
+        <ul class="status__list">
+          <li>Offline 60-second local demo (<code>scripts/demo.sh</code>) against a fake tire shop on <code>127.0.0.1</code>.</li>
+          <li>Bundled MIT booking desk with Easy!Appointments (tested on disposable test copies) and Shopmonkey (tested only against a simulator) adapters.</li>
+          <li>Toolkit export script with SHA-256 manifest, office-hours survey and guide, front-door OAuth MCP proxy, and passing GitHub Actions CI.</li>
+          <li>The Dec&nbsp;9–10 sandbox fixes below are <strong>not yet merged into <code>main</code></strong>; this release’s ChatGPT path has never been run end to end.</li>
+        </ul>
+      </article>
+      <article class="status__card">
+        <span class="tag">Dec 9–10 sandbox · working</span>
+        <h3>ChatGPT Pro on a fake tire shop (Easy!Appointments)</h3>
+        <ul class="status__list">
+          <li><strong>Live OAuth sign-in:</strong> ChatGPT Pro custom MCP sign-in worked through the ACT front door (with a sandbox OIDC grant/resume fix).</li>
+          <li><strong>Live read-only preview:</strong> Passed 6/6 rubric checks in 34&nbsp;s with 0 backend writes (with sandbox booking-system and shop-name metadata fixes).</li>
+          <li><strong>Human-approved end-to-end booking:</strong> Passed in 1/3 positive runs (115&nbsp;s, exact 1-row database and API readback match; all 3 positive runs wrote a matching appointment).</li>
+          <li><strong>4/4 negative safety scenarios passed:</strong> customer decline (0 writes), stale-price <code>$39&nbsp;→&nbsp;$49</code> refusal (0 stale writes, then clean re-approval), repeat-submit idempotency (0 duplicates), and write-blocked <code>503</code> honest pending reply (0 writes).</li>
+        </ul>
+      </article>
+      <article class="status__card status__card--accent">
+        <span class="tag tag--accent">Open blockers</span>
+        <h3>ChatGPT platform pass not yet achieved</h3>
+        <ul class="status__list">
+          <li><strong>Missing tax/fees disclosure in <code>quote</code>:</strong> The <code>quote</code> response omitted the unknown tax/fees line shown in <code>offerings</code>, causing 2 approval cards to fail the strict exact-terms safety gate.</li>
+          <li><strong>Ambiguous cancellation-notice wording:</strong> Wording in <code>quote</code> caused one positive run to mislabel the 2-hour cancellation window as a minimum booking lead time.</li>
+          <li><strong>Timing overrun:</strong> One positive run exceeded the 300&nbsp;s end-to-end limit due to human wait time (407.5&nbsp;s total; 53.4&nbsp;s assistant-active).</li>
+        </ul>
+      </article>
+      <article class="status__card">
+        <span class="tag">Blocked · on hold · untested</span>
+        <h3>What is not done yet</h3>
+        <ul class="status__list">
+          <li><strong>Gemini live test:</strong> Blocked because Gemini could not fetch the unindexed test shop page.</li>
+          <li><strong>Muse live test:</strong> On hold.</li>
+          <li><strong>Shopmonkey:</strong> Simulator only; no live Shopmonkey account has been tested.</li>
+          <li><strong>Real shops &amp; payments:</strong> No real merchant pilot has run yet, and payments are not part of ACT.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec roadmap" id="roadmap" aria-labelledby="roadmap-h">
+  <div class="container">
+    <div class="head head--split">
+      <h2 id="roadmap-h">Roadmap</h2>
+      <p class="lead">Sequenced by verification gates rather than fixed dates: close sandbox safety bugs first, then expand assistant and adapter coverage, then pilot on a real shop’s practice copy.</p>
+    </div>
+    <ol class="roadmap__list">
+      <li>
+        <h3>Close ChatGPT sandbox gate and merge to <code>main</code></h3>
+        <p>Fix both quote-card disclosure bugs (explicit tax/fees in <code>quote</code> and unambiguous cancellation-notice wording), pass an independently judged 3/3 timely positive and 4/4 negative rerun, and merge the verified Dec&nbsp;10 sandbox fixes (OAuth, metadata, cache refresh, quote disclosures) into <code>main</code> with a tagged release.</p>
+      </li>
+      <li>
+        <h3>Multi-assistant and adapter verification</h3>
+        <p>Unblock and evaluate Gemini and Muse against the same acceptance rubric, and test the Shopmonkey adapter against a real Shopmonkey test or sandbox account.</p>
+      </li>
+      <li>
+        <h3>First live shop pilot</h3>
+        <p>Run a tightly scoped fixed-price pilot (such as tire rotation or mount and balance) with an independent tire or auto shop on a practice copy first, validating intake fit and staff time saved before any live bookings.</p>
+      </li>
+      <li>
+        <h3>Commercial open-core path (later)</h3>
+        <p>Keep the MIT desk and front door self-hostable, and add hosted operations, onboarding, monitoring, and broader booking-system adapter coverage once pilots prove real-shop value.</p>
+      </li>
+    </ol>
   </div>
 </section>
 
