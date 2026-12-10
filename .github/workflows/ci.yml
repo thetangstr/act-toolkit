@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    # About 14 minutes in a clean Ubuntu container; the front door's reach-full test alone waits about 8.
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+
+      - name: Demo
+        run: scripts/demo.sh
+      - name: Kit check
+        run: node scripts/check-kit.mjs
+      - name: Kit and demo tests
+        run: node --test scripts/kit.test.mjs scripts/demo.test.mjs
+      - name: Desk tests
+        working-directory: desk
+        run: python3 -B -m unittest discover -s actdesk/tests -t .
+      - name: Survey tests
+        run: python3 -B -m unittest discover -s toolkit/survey/tests
+      - name: Office hours tests
+        working-directory: toolkit/office-hours
+        run: python3 -B -m unittest discover -s tests
+      # Not run: toolkit/check/reach/test_reach.py, which can hang.
+      - name: Reading budget on an export
+        run: |
+          out="$RUNNER_TEMP/export"
+          scripts/export-toolkit.sh "$out"
+          python3 scripts/reading-budget.py "$out/agents-welcomed"
+      - name: Front door install
+        working-directory: toolkit/front-door
+        run: npm ci
+      - name: Front door tests
+        working-directory: toolkit/front-door
+        run: npm test

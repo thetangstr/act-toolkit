@@ -4,6 +4,8 @@ ACT is a toolkit for a pilot in which a small business's customers would see
 openings and book from their own AI assistant. So far it has booked only in
 tests: the demo below books a fake tire shop.
 
+[![CI](https://github.com/thetangstr/act-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/thetangstr/act-toolkit/actions/workflows/ci.yml)
+
 *What ChatGPT displayed in one chat on the web, in our Dec 4, 2026 test,
 quoted here as text. First, the approval card of a separate practice hold on
 the web, for 9:00 in the same chat, that was never booked. Then the
@@ -33,10 +35,13 @@ never been run end to end.*
 
 For shop owners: [the ACT page](https://thetangstr.github.io/act-toolkit/).
 
+![The demo in a terminal: a test assistant asks a made-up tire shop's desk what it can book, the desk quotes the exact terms, the customer says yes, and the fake shop records one booking, even when the same yes arrives twice.](docs/demo.gif)
+
 ## Try it in 60 seconds
 
-You need Git, Bash and Python 3.11 or later. No keys, no accounts, no model,
-and no network after the clone.
+You need Git, Bash and Python 3.11 or later (on a minimal Linux install, also
+`tzdata`, the time-zone data). No keys, no accounts, no model, and no network
+after the clone.
 
 ```sh
 git clone https://github.com/thetangstr/act-toolkit.git && cd act-toolkit

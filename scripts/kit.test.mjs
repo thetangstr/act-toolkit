@@ -927,7 +927,12 @@ test('the README is written for the public repository', () => {
   assert.doesNotMatch(text, /developer mode/i, "the Dec 4 evidence shows no developer-mode switch");
   assert.match(text, /no live Shopmonkey/i);
   assert.match(text, /no payment/i);
-  assert.doesNotMatch(raw, /!\[[^\]]*\]\(/, 'no images: what ChatGPT displayed is quoted as text');
+  // The only images are the terminal demo (docs/demo.gif, rendered from scripts/demo.sh's output) and the CI badge.
+  const images = [...raw.matchAll(/!\[[^\]]*\]\(\s*<?([^)\s>]*)/g)].map(([, src]) => src);
+  const allowed = ['docs/demo.gif', 'https://github.com/thetangstr/act-toolkit/actions/workflows/ci.yml/badge.svg'];
+  assert.deepEqual(images.filter((src) => !allowed.includes(src)), [], 'no other images: what ChatGPT displayed is quoted as text');
+  for (const src of allowed) assert.ok(images.filter((image) => image === src).length <= 1, `${src} at most once`);
+  assert.doesNotMatch(raw, /<img\b|<picture\b/i, 'no HTML images');
   const quoted = raw.split('\n').filter((line) => line.startsWith('>')).join(' ');
   for (const words of ['Your booking is confirmed!', 'Booking confirmation ID: EA-9', 'Approve and book']) {
     assert.ok(quoted.includes(words), `the README quotes "${words}"`);

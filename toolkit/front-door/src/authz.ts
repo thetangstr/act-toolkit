@@ -147,6 +147,9 @@ export function createProvider({ config, spec, store }: { config: Config; spec: 
     routes: { revocation: '/revoke' },
     features: {
       devInteractions: { enabled: false },
+      // Neither endpoint is routed, so neither is advertised.
+      rpInitiatedLogout: { enabled: false },
+      pushedAuthorizationRequests: { enabled: false },
       userinfo: { enabled: false },
       registration: { enabled: dcr, issueRegistrationAccessToken: dcr },
       registrationManagement: { enabled: dcr },
@@ -217,6 +220,16 @@ export function createProvider({ config, spec, store }: { config: Config; spec: 
       ua_family: userAgentFamily(ctx.req.headers['user-agent']), client_id: ctx.oidc.client?.clientId ?? null,
       redirect_host: redirect ? describeRedirect(redirect).host || null : null, customer_hash: null,
     });
+  });
+  // The provider always lists `openid`, but the front door issues no ID tokens and Approve never grants it.
+  // ChatGPT requests every advertised OIDC scope, and an ungranted `openid` sends Approve back to sign-in.
+  provider.use(async (ctx, next) => {
+    await next();
+    const body = ctx.body as { scopes_supported?: unknown } | undefined;
+    if (ctx.method === 'GET' && ['/.well-known/oauth-authorization-server', '/.well-known/openid-configuration']
+      .includes(ctx.path) && Array.isArray(body?.scopes_supported)) {
+      body.scopes_supported = body.scopes_supported.filter((scope) => scope !== 'openid');
+    }
   });
   if (dcr) {
     const registrations = new Map<string, { count: number; until: number }>();
