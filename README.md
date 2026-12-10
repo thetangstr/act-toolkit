@@ -256,6 +256,59 @@ cd desk && python3 -B -m unittest discover -s actdesk/tests -t .
 Set `ACT_DESK_REPO` to a clone of the desk's own repository to also run the
 tests that read it.
 
+## Build status and roadmap
+
+Updated Dec 10, 2026. For the full public summary, see
+[Build status](https://thetangstr.github.io/act-toolkit/#status) and
+[Roadmap](https://thetangstr.github.io/act-toolkit/#roadmap) on the ACT page.
+
+- **Published `main` (`0.6.0`):** Ships and passes GitHub Actions CI today
+  (offline 60-second local demo `scripts/demo.sh`, bundled MIT desk with
+  Easy!Appointments test-copy adapter and Shopmonkey simulator adapter, export
+  script, office-hours guide, and front-door OAuth proxy). The Dec 9–10 sandbox
+  fixes below are **not yet merged into `main`**, so this release's ChatGPT
+  path has still never been run end to end.
+- **Working in Dec 9–10 sandbox (ChatGPT Pro on a synthetic tire shop running
+  Easy!Appointments):** Live ChatGPT Pro custom MCP OAuth sign-in via the ACT
+  front door (with a sandbox OIDC grant/resume fix); live read-only preview
+  (`offerings`) passing 6/6 rubric checks in 34 s with 0 backend writes (with
+  sandbox booking-system and shop-name metadata fixes); live human-approved
+  end-to-end booking passing in 1/3 positive runs (115 s, exact 1-row database
+  readback match; all 3 positive runs wrote a matching appointment); and 4/4
+  negative safety scenarios passing (customer decline with 0 writes, stale-price
+  `$39 -> $49` refusal with 0 stale writes followed by clean re-approval,
+  repeat-submit idempotency with 0 duplicates, and write-blocked `503` honest
+  pending reply with 0 writes).
+- **Open blockers before ChatGPT platform pass:** Two quote-card disclosure bugs
+  caught in the Dec 10 runs — `quote` omitted the unknown tax/fees line shown in
+  `offerings` (causing 2 approval cards to fail the strict exact-terms safety
+  gate), and ambiguous cancellation-notice wording in `quote` caused one run to
+  mislabel the 2-hour cancellation window as a minimum booking lead time (plus
+  one positive run exceeded the 300 s timer during human wait). Formal ChatGPT
+  platform pass is **not yet achieved**.
+- **Blocked, on hold, or untested:** Gemini live test (blocked on unindexed
+  test-site fetch), Muse live test (on hold), live Shopmonkey account (simulator
+  only), real shop pilot (none yet), and payments (not part of ACT).
+
+**Roadmap:**
+
+1. **Close ChatGPT sandbox gate and merge to `main`:** Fix both quote-card
+   disclosure bugs (explicit tax/fees in `quote` and unambiguous
+   cancellation-notice wording), pass an independently judged 3/3 timely
+   positive and 4/4 negative rerun, and merge the verified Dec 10 sandbox fixes
+   (OAuth, metadata, cache refresh, quote disclosures) into `main` with a tagged
+   release.
+2. **Multi-assistant and adapter verification:** Unblock and evaluate Gemini and
+   Muse on the same acceptance rubric; test the Shopmonkey adapter against a
+   real Shopmonkey test/sandbox account.
+3. **First live shop pilot:** Run a tightly scoped fixed-price pilot (such as
+   tire rotation or mount and balance) with an independent tire or auto shop on
+   a practice copy first, validating intake fit and staff time saved before any
+   live bookings.
+4. **Commercial open-core path (later):** Keep the MIT desk and front door
+   self-hostable, and add hosted operations, onboarding, monitoring, and broader
+   adapter coverage once pilots prove real-shop value.
+
 ## Contact
 
 To run a pilot with us, open a
