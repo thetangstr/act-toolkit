@@ -1,0 +1,179 @@
+{
+  "approvals_version": 1,
+  "merchant": {
+    "name": "Harbor Kayak",
+    "origin": "https://harbor-kayak.example",
+    "contact": {
+      "phone": "+1-555-0101",
+      "url": "https://harbor-kayak.example/contact",
+      "hours": "Daily 08:00-18:00 local time"
+    },
+    "desk_discovery": {
+      "has_act_desk": false
+    }
+  },
+  "journeys": {
+    "book": {
+      "action_ids": [
+        "A-01"
+      ],
+      "title": "Book a guided kayak tour",
+      "status": "supported",
+      "interfaces": [
+        {
+          "kind": "signed_out_web",
+          "url": "https://harbor-kayak.example/book",
+          "description": "Public online booking form for guided kayak tours.",
+          "auth_active": false,
+          "auth_mechanism": "none"
+        }
+      ],
+      "inspected_urls": [
+        "https://harbor-kayak.example/book"
+      ],
+      "inputs": [
+        "tour_name",
+        "date",
+        "time",
+        "party_size",
+        "customer_name",
+        "email_or_phone"
+      ],
+      "material_terms": {
+        "price": "$75.00 per paddler",
+        "tax_and_fees": "8.5% local tax calculated at checkout",
+        "deposit": "Full payment due at online checkout",
+        "cancellation_change_policy": "Free reschedule or cancellation up to 24 hours before launch by calling staff.",
+        "waivers_and_eligibility": "Standard paddling waiver signed before launch; minimum age 8."
+      },
+      "identity": {
+        "required": false,
+        "kind": "guest_contact",
+        "details": "No account required; guests enter name and email or phone at checkout."
+      },
+      "consent_write_approval": {
+        "required": true,
+        "mechanism": "web_checkout_confirmation",
+        "notes": "Customer reviews full total and policy on the website checkout page before paying."
+      },
+      "staff_fallback": {
+        "available": true,
+        "channel": "phone",
+        "target": "tel:+1-555-0101",
+        "notes": "Call the harbor desk during daily hours 08:00-18:00 local time."
+      },
+      "verification_level": "observed",
+      "public_visibility": {
+        "approved_for_public_disclosure": true,
+        "approved_by": "owner@example.test",
+        "approved_at": "2026-12-08T18:00:00Z",
+        "reason": "Public web booking page and terms approved for external discovery."
+      }
+    },
+    "change": {
+      "action_ids": [
+        "A-02"
+      ],
+      "title": "Reschedule a guided kayak tour",
+      "status": "intentional_human_handoff",
+      "interfaces": [
+        {
+          "kind": "staff_handoff",
+          "url": "tel:+1-555-0101",
+          "description": "Call Harbor Kayak staff with your reservation code to reschedule.",
+          "auth_active": false,
+          "auth_mechanism": "staff_channel"
+        }
+      ],
+      "inspected_urls": [
+        "https://harbor-kayak.example/contact"
+      ],
+      "inputs": [
+        "reservation_code",
+        "requested_new_date"
+      ],
+      "material_terms": {
+        "price": "$0.00 reschedule fee more than 24 hours before launch",
+        "tax_and_fees": "none",
+        "deposit": "Existing booking payment transfers to the new departure.",
+        "cancellation_change_policy": "One free reschedule up to 24 hours before launch; inside 24 hours subject to staff approval.",
+        "waivers_and_eligibility": "Original waiver remains valid for the rescheduled date."
+      },
+      "identity": {
+        "required": true,
+        "kind": "staff_verified",
+        "details": "Staff confirms reservation code and booking name by phone."
+      },
+      "consent_write_approval": {
+        "required": true,
+        "mechanism": "staff_confirmation",
+        "notes": "Staff confirms the new departure time directly with the customer."
+      },
+      "staff_fallback": {
+        "available": true,
+        "channel": "phone",
+        "target": "tel:+1-555-0101",
+        "notes": "Call +1-555-0101 daily 08:00-18:00 local time."
+      },
+      "verification_level": "observed",
+      "public_visibility": {
+        "approved_for_public_disclosure": true,
+        "approved_by": "owner@example.test",
+        "approved_at": "2026-12-08T18:00:00Z",
+        "reason": "Intentional phone handoff approved so assistants do not invent an online reschedule flow."
+      }
+    },
+    "cancel": {
+      "action_ids": [
+        "A-03"
+      ],
+      "title": "Cancel a guided kayak tour",
+      "status": "intentional_human_handoff",
+      "interfaces": [
+        {
+          "kind": "staff_handoff",
+          "url": "tel:+1-555-0101",
+          "description": "Call Harbor Kayak staff with your reservation code to cancel and request a refund.",
+          "auth_active": false,
+          "auth_mechanism": "staff_channel"
+        }
+      ],
+      "inspected_urls": [
+        "https://harbor-kayak.example/contact"
+      ],
+      "inputs": [
+        "reservation_code"
+      ],
+      "material_terms": {
+        "price": "Full refund up to 24 hours before launch; non-refundable inside 24 hours",
+        "tax_and_fees": "Original local tax refunded in full when eligible",
+        "deposit": "Refunded to original payment method within 5 business days",
+        "cancellation_change_policy": "Cancel by phone at least 24 hours before launch for a full refund.",
+        "waivers_and_eligibility": "Weather cancellations initiated by Harbor Kayak receive a full refund."
+      },
+      "identity": {
+        "required": true,
+        "kind": "staff_verified",
+        "details": "Staff confirms reservation code and booking name by phone."
+      },
+      "consent_write_approval": {
+        "required": true,
+        "mechanism": "staff_confirmation",
+        "notes": "Staff verifies refund eligibility and confirms cancellation on the call."
+      },
+      "staff_fallback": {
+        "available": true,
+        "channel": "phone",
+        "target": "tel:+1-555-0101",
+        "notes": "Call +1-555-0101 daily 08:00-18:00 local time."
+      },
+      "verification_level": "observed",
+      "public_visibility": {
+        "approved_for_public_disclosure": true,
+        "approved_by": "owner@example.test",
+        "approved_at": "2026-12-08T18:00:00Z",
+        "reason": "Intentional phone handoff approved for public disclosure."
+      }
+    }
+  }
+}

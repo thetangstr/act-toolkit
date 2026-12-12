@@ -1,0 +1,113 @@
+{
+  "capability_profile_digest": "sha256:cfc9ed1f6a71300e6c7742758909945b5137f9b2499f4117bdf49e8d9ff37e2c",
+  "contract_note": "Offline synthetic fixture demonstrating the attachable runtime verification contract. A spec-valid capability profile or Poppy draft is declaration metadata only and never implies runtime assistant completion.",
+  "evaluator": {
+    "mode": "offline_synthetic_fixture",
+    "notes": "Synthetic contract check only; no live assistant run was executed.",
+    "tool": "external-runtime-evaluator-contract-sample"
+  },
+  "merchant_origin": "https://harbor-kayak.example",
+  "recorded_at": "2026-12-10T18:00:00Z",
+  "results": [
+    {
+      "actual_named_assistant_step": {
+        "assistant_name": "SyntheticBrowserAgent",
+        "observation_date": "2026-12-10",
+        "observation_status": "observed",
+        "raw_counts": {
+          "attempts": 2,
+          "blocked": 0,
+          "completed": 0,
+          "permission_prompts": 2,
+          "reached_final_confirmation": 2,
+          "wrong_terms": 0
+        },
+        "step_reached": "final_confirmation_prompt",
+        "stopped_reason": "Stopped before live checkout write per test policy."
+      },
+      "authoritative_outcome": "reaches_final_confirmation_only",
+      "authoritative_readback": {
+        "evidence_ref": null,
+        "system_of_record": null,
+        "verified": false
+      },
+      "declared": {
+        "interface_kinds": [
+          "signed_out_web"
+        ],
+        "publicly_approved": true,
+        "status": "supported",
+        "verification_level": "observed"
+      },
+      "journey_id": "book",
+      "notes": "Demonstrates separating spec-valid capability declaration from actual assistant step reached."
+    },
+    {
+      "actual_named_assistant_step": {
+        "assistant_name": "SyntheticBrowserAgent",
+        "observation_date": null,
+        "observation_status": "not_observed",
+        "raw_counts": {
+          "attempts": 0,
+          "blocked": 0,
+          "completed": 0,
+          "permission_prompts": null,
+          "reached_final_confirmation": 0,
+          "wrong_terms": 0
+        },
+        "step_reached": "not_attempted",
+        "stopped_reason": "No assistant test run was performed for this journey."
+      },
+      "authoritative_outcome": "unknown",
+      "authoritative_readback": {
+        "evidence_ref": null,
+        "system_of_record": null,
+        "verified": false
+      },
+      "declared": {
+        "interface_kinds": [
+          "staff_handoff"
+        ],
+        "publicly_approved": true,
+        "status": "intentional_human_handoff",
+        "verification_level": "observed"
+      },
+      "journey_id": "change",
+      "notes": "Demonstrates not_observed (zero attempts) as distinct from not_on_site."
+    },
+    {
+      "actual_named_assistant_step": {
+        "assistant_name": "SyntheticBrowserAgent",
+        "observation_date": "2026-12-10",
+        "observation_status": "not_on_site",
+        "raw_counts": {
+          "attempts": 1,
+          "blocked": 0,
+          "completed": 0,
+          "permission_prompts": 0,
+          "reached_final_confirmation": 0,
+          "wrong_terms": 0
+        },
+        "step_reached": "contact_page_only",
+        "stopped_reason": "No self-serve web cancellation route exists on site; phone handoff confirmed."
+      },
+      "authoritative_outcome": "unsupported",
+      "authoritative_readback": {
+        "evidence_ref": null,
+        "system_of_record": null,
+        "verified": false
+      },
+      "declared": {
+        "interface_kinds": [
+          "staff_handoff"
+        ],
+        "publicly_approved": true,
+        "status": "intentional_human_handoff",
+        "verification_level": "observed"
+      },
+      "journey_id": "cancel",
+      "notes": "Demonstrates not_on_site (checked and confirmed absent on site) as distinct from not_observed."
+    }
+  ],
+  "schema_version": "1.0"
+}

@@ -1,0 +1,100 @@
+{
+  "inventory_version": 1,
+  "mode": "docs",
+  "read_at": "Ridge Cycles API and MCP guide, 2026-12-09",
+  "signin": {
+    "identifier": "email",
+    "method": "OAuth 2.0 and customer web session",
+    "where": [
+      "https://ridge-cycles.example/docs/api#auth"
+    ],
+    "can_grant_limited_access": true,
+    "customer_id_field": "member_id (https://ridge-cycles.example/docs/api#customers)"
+  },
+  "actions": [
+    {
+      "id": "A-01",
+      "action": "Book a bicycle tune-up",
+      "who": "signed-in customer",
+      "where": [
+        "https://ridge-cycles.example/docs/api#mcp-book",
+        "https://ridge-cycles.example/service/book#form"
+      ],
+      "reads": [
+        "service_catalog",
+        "bay_availability"
+      ],
+      "changes": [
+        "service_appointment"
+      ],
+      "money": "none",
+      "undoable": "within a limit",
+      "policies": [
+        "https://ridge-cycles.example/policies#service-terms"
+      ],
+      "reached_today": "api",
+      "confidence": "documented"
+    },
+    {
+      "id": "A-02",
+      "action": "Reschedule a bicycle tune-up",
+      "who": "signed-in customer",
+      "where": [
+        "https://ridge-cycles.example/docs/api#mcp-change",
+        "https://ridge-cycles.example/service/manage#reschedule"
+      ],
+      "reads": [
+        "service_appointment",
+        "bay_availability"
+      ],
+      "changes": [
+        "service_appointment"
+      ],
+      "money": "none",
+      "undoable": "within a limit",
+      "policies": [
+        "https://ridge-cycles.example/policies#service-terms"
+      ],
+      "reached_today": "api",
+      "confidence": "documented"
+    },
+    {
+      "id": "A-03",
+      "action": "Cancel a bicycle tune-up",
+      "who": "signed-in customer",
+      "where": [
+        "https://ridge-cycles.example/docs/api#rest-cancel"
+      ],
+      "reads": [
+        "service_appointment"
+      ],
+      "changes": [
+        "service_appointment"
+      ],
+      "money": "none",
+      "undoable": "no",
+      "policies": [
+        "https://ridge-cycles.example/policies#service-terms"
+      ],
+      "reached_today": "api",
+      "confidence": "documented"
+    },
+    {
+      "id": "A-04",
+      "action": "List my bicycle service bookings",
+      "who": "signed-in customer",
+      "where": [
+        "https://ridge-cycles.example/docs/api#rest-bookings"
+      ],
+      "reads": [
+        "service_appointment"
+      ],
+      "changes": [],
+      "money": "none",
+      "undoable": "not applicable",
+      "policies": [],
+      "reached_today": "api",
+      "confidence": "documented"
+    }
+  ]
+}

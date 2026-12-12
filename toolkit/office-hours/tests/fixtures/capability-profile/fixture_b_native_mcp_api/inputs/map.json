@@ -1,0 +1,54 @@
+{
+  "map_version": 1,
+  "mode": "docs",
+  "intent": {
+    "statement": "Expose verified MCP and REST booking, change, and cancel endpoints with explicit customer approval.",
+    "assistants": [
+      "claude",
+      "chatgpt",
+      "gemini",
+      "muse"
+    ],
+    "confirmed_by": "ops@example.test"
+  },
+  "actions": [
+    {
+      "id": "A-01",
+      "mark": "needs_approval",
+      "reason": "Creates a tune-up booking through MCP or web portal after customer confirms terms.",
+      "decisions": [
+        "OH-09"
+      ]
+    },
+    {
+      "id": "A-02",
+      "mark": "needs_approval",
+      "reason": "Reschedules an existing tune-up through MCP or web portal after customer confirms new time.",
+      "decisions": [
+        "OH-09"
+      ]
+    },
+    {
+      "id": "A-03",
+      "mark": "needs_approval",
+      "reason": "Cancels an existing tune-up via REST API after customer confirms cancellation terms.",
+      "decisions": [
+        "OH-09"
+      ]
+    },
+    {
+      "id": "A-04",
+      "mark": "open_read",
+      "reason": "Reads only the signed-in customer's own service bookings.",
+      "decisions": [
+        "OH-08"
+      ]
+    }
+  ],
+  "first_workflow": {
+    "action": "A-04",
+    "why": "Read existing service appointments before preparing any change or cancellation."
+  },
+  "blockers": [],
+  "open_decisions": []
+}

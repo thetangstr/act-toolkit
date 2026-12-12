@@ -1,0 +1,201 @@
+{
+  "after_summary": {
+    "excluded_journey_count": 0,
+    "exported_journey_count": 3,
+    "poppy_status": "draft_generated",
+    "redaction_count": 0,
+    "rejected_interface_count": 0
+  },
+  "before_summary": {
+    "candidate_interface_count": 5,
+    "candidate_journey_count": 3
+  },
+  "journey_traces": [
+    {
+      "approved_for_public_disclosure": true,
+      "decision": "exported",
+      "exclusion_reasons": [],
+      "interface_traces": [
+        {
+          "decision": "exported",
+          "kind": "existing_mcp",
+          "reason": "validated_public_https_url",
+          "url": "https://ridge-cycles.example/mcp"
+        },
+        {
+          "decision": "exported",
+          "kind": "authenticated_web",
+          "reason": "validated_public_https_url",
+          "url": "https://ridge-cycles.example/service/book"
+        }
+      ],
+      "internal_status": "supported",
+      "internal_verification_level": "observed",
+      "journey_id": "book",
+      "source_evidence_ids": [
+        "EV-A-01-INV",
+        "EV-A-01-MAP",
+        "EV-DEC-OH-09",
+        "EV-BRIDGE-NB-A-01",
+        "EV-URL-BOOK-1"
+      ]
+    },
+    {
+      "approved_for_public_disclosure": true,
+      "decision": "exported",
+      "exclusion_reasons": [],
+      "interface_traces": [
+        {
+          "decision": "exported",
+          "kind": "existing_mcp",
+          "reason": "validated_public_https_url",
+          "url": "https://ridge-cycles.example/mcp"
+        },
+        {
+          "decision": "exported",
+          "kind": "authenticated_web",
+          "reason": "validated_public_https_url",
+          "url": "https://ridge-cycles.example/service/manage"
+        }
+      ],
+      "internal_status": "supported",
+      "internal_verification_level": "observed",
+      "journey_id": "change",
+      "source_evidence_ids": [
+        "EV-A-02-INV",
+        "EV-A-02-MAP",
+        "EV-DEC-OH-09",
+        "EV-BRIDGE-NB-A-02",
+        "EV-URL-CHANGE-1"
+      ]
+    },
+    {
+      "approved_for_public_disclosure": true,
+      "decision": "exported",
+      "exclusion_reasons": [],
+      "interface_traces": [
+        {
+          "decision": "exported",
+          "kind": "existing_api",
+          "reason": "validated_public_https_url",
+          "url": "https://api.ridge-cycles.example/v1/appointments/cancel"
+        }
+      ],
+      "internal_status": "supported",
+      "internal_verification_level": "observed",
+      "journey_id": "cancel",
+      "source_evidence_ids": [
+        "EV-A-03-INV",
+        "EV-A-03-MAP",
+        "EV-DEC-OH-09",
+        "EV-BRIDGE-NB-A-03",
+        "EV-URL-CANCEL-1"
+      ]
+    }
+  ],
+  "merchant_origin": "https://ridge-cycles.example",
+  "poppy_adapter": {
+    "adapter_name": "poppy",
+    "auto_published": false,
+    "field_mappings": [
+      {
+        "source_field": "merchant.name",
+        "target_field": "organization.name"
+      },
+      {
+        "source_field": "merchant.origin",
+        "target_field": "organization.domain"
+      },
+      {
+        "api_type": "mcp",
+        "auth_active_in_profile": true,
+        "auth_mechanism_in_profile": "oauth2",
+        "note": "Poppy 1.0 discovery entry; auth metadata is not fabricated in poppy.json.",
+        "source_evidence_ids": [
+          "EV-A-01-INV",
+          "EV-A-01-MAP",
+          "EV-DEC-OH-09",
+          "EV-BRIDGE-NB-A-01",
+          "EV-URL-BOOK-1",
+          "EV-A-02-INV",
+          "EV-A-02-MAP",
+          "EV-BRIDGE-NB-A-02",
+          "EV-URL-CHANGE-1"
+        ],
+        "source_journeys": [
+          "book",
+          "change"
+        ],
+        "target_field": "apis[0]",
+        "url": "https://ridge-cycles.example/mcp"
+      },
+      {
+        "api_type": "rest",
+        "auth_active_in_profile": true,
+        "auth_mechanism_in_profile": "oauth2",
+        "note": "Poppy 1.0 discovery entry; auth metadata is not fabricated in poppy.json.",
+        "source_evidence_ids": [
+          "EV-A-03-INV",
+          "EV-A-03-MAP",
+          "EV-DEC-OH-09",
+          "EV-BRIDGE-NB-A-03",
+          "EV-URL-CANCEL-1"
+        ],
+        "source_journeys": [
+          "cancel"
+        ],
+        "target_field": "apis[1]",
+        "url": "https://api.ridge-cycles.example/v1/appointments/cancel"
+      }
+    ],
+    "omitted_claims": [
+      {
+        "interface_kind": "authenticated_web",
+        "journey_id": "book",
+        "reason": "non_api_channel_omitted_from_poppy_apis_to_avoid_inventing_routes_or_fields"
+      },
+      {
+        "interface_kind": "authenticated_web",
+        "journey_id": "change",
+        "reason": "non_api_channel_omitted_from_poppy_apis_to_avoid_inventing_routes_or_fields"
+      }
+    ],
+    "output_file": "poppy.draft.json",
+    "protocol_version": "1.0",
+    "reconciliation": {
+      "conflicts": [],
+      "desk_origin": "https://desk.ridge-cycles.example",
+      "draft_origin": "https://ridge-cycles.example",
+      "guidance": "ACT desk runs on a separate origin (https://desk.ridge-cycles.example) from the main site (https://ridge-cycles.example). Both origins may serve non-overlapping /.well-known/poppy.json files after owner review.",
+      "status": "reconciled_with_act_desk"
+    },
+    "refusal_reasons": [],
+    "status": "draft_generated"
+  },
+  "profile_digest": "sha256:08a36af80fc314759ab1aeb2c6f297a492c2b627ab41f28bc26eb770b41eaf41",
+  "public_profile_digest": "sha256:75c23d647280f1e664649ac9b88fa454e85b0818627400b1bdba9f7a9fb2fe07",
+  "redactions": [],
+  "source_inputs": {
+    "bridge.json": {
+      "present": true,
+      "sha256": "sha256:3b9abe141316d907b4346d08252756617dfcb55f8d5564dcf35478ceaeed8d3d"
+    },
+    "decisions.json": {
+      "present": true,
+      "sha256": "sha256:6c832591c16a1ac36e6c8b4a4857fcf3c0c281f769f6edc29a8276bf4133f328"
+    },
+    "disclosure-approvals.json": {
+      "present": true,
+      "sha256": "sha256:dc12ce31030ea6f5d20ccd73369521d4ac08d182d3ca36745742e50565d78a9c"
+    },
+    "inventory.json": {
+      "present": true,
+      "sha256": "sha256:484e1179c9189abdcbeedf3d4cbfdd26467aa9b592cfc26886728eb3cf4c973b"
+    },
+    "map.json": {
+      "present": true,
+      "sha256": "sha256:0e104e67b4a65c3dcd372f6a9f579e602a335f9233e9874a94a2ee9b59e91174"
+    }
+  },
+  "trace_version": "1.0"
+}

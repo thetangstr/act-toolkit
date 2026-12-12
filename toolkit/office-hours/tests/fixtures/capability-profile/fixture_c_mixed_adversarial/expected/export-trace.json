@@ -1,0 +1,202 @@
+{
+  "after_summary": {
+    "excluded_journey_count": 2,
+    "exported_journey_count": 3,
+    "poppy_status": "minimal_draft_no_api_or_mcp",
+    "redaction_count": 4,
+    "rejected_interface_count": 1
+  },
+  "before_summary": {
+    "candidate_interface_count": 4,
+    "candidate_journey_count": 5
+  },
+  "journey_traces": [
+    {
+      "approved_for_public_disclosure": true,
+      "decision": "exported",
+      "exclusion_reasons": [],
+      "interface_traces": [
+        {
+          "decision": "exported",
+          "kind": "authenticated_web",
+          "reason": "validated_public_https_url",
+          "url": "https://cedar-spa.example/book"
+        },
+        {
+          "decision": "rejected",
+          "kind": "existing_api",
+          "reason": "rejected_private_or_admin_path",
+          "redacted_url": "https://cedar-spa.example/[REDACTED_REJECTED_PATH]"
+        }
+      ],
+      "internal_status": "supported",
+      "internal_verification_level": "declared",
+      "journey_id": "book",
+      "source_evidence_ids": [
+        "EV-A-01-INV",
+        "EV-A-01-MAP",
+        "EV-DEC-OH-09"
+      ]
+    },
+    {
+      "approved_for_public_disclosure": true,
+      "decision": "exported",
+      "exclusion_reasons": [],
+      "interface_traces": [],
+      "internal_status": "unknown",
+      "internal_verification_level": "declared",
+      "journey_id": "change",
+      "source_evidence_ids": [
+        "EV-A-02-INV",
+        "EV-A-02-MAP",
+        "EV-DEC-OH-09"
+      ]
+    },
+    {
+      "approved_for_public_disclosure": true,
+      "decision": "exported",
+      "exclusion_reasons": [],
+      "interface_traces": [
+        {
+          "decision": "exported",
+          "kind": "staff_handoff",
+          "reason": "validated_tel_target",
+          "url": "tel:+1-555-0199"
+        }
+      ],
+      "internal_status": "intentional_human_handoff",
+      "internal_verification_level": "declared",
+      "journey_id": "cancel",
+      "source_evidence_ids": [
+        "EV-A-03-INV",
+        "EV-A-03-MAP",
+        "EV-DEC-OH-09"
+      ]
+    },
+    {
+      "approved_for_public_disclosure": true,
+      "decision": "excluded",
+      "exclusion_reasons": [
+        "missing_source_evidence"
+      ],
+      "interface_traces": [
+        {
+          "decision": "excluded_with_journey",
+          "kind": "signed_out_web",
+          "reason": "validated_public_https_url",
+          "url": "https://cedar-spa.example/vip"
+        }
+      ],
+      "internal_status": "supported",
+      "internal_verification_level": "declared",
+      "journey_id": "instant_vip_upgrade",
+      "source_evidence_ids": []
+    },
+    {
+      "approved_for_public_disclosure": false,
+      "decision": "excluded",
+      "exclusion_reasons": [
+        "not_approved_for_public_disclosure"
+      ],
+      "interface_traces": [],
+      "internal_status": "unsupported",
+      "internal_verification_level": "declared",
+      "journey_id": "member_ledger",
+      "source_evidence_ids": [
+        "EV-A-04-INV",
+        "EV-A-04-MAP",
+        "EV-DEC-OH-08"
+      ]
+    }
+  ],
+  "merchant_origin": "https://cedar-spa.example",
+  "poppy_adapter": {
+    "adapter_name": "poppy",
+    "auto_published": false,
+    "field_mappings": [
+      {
+        "source_field": "merchant.name",
+        "target_field": "organization.name"
+      },
+      {
+        "source_field": "merchant.origin",
+        "target_field": "organization.domain"
+      }
+    ],
+    "omitted_claims": [
+      {
+        "interface_kind": "authenticated_web",
+        "journey_id": "book",
+        "reason": "non_api_channel_omitted_from_poppy_apis_to_avoid_inventing_routes_or_fields"
+      },
+      {
+        "journey_id": "change",
+        "reason": "journey_status_unknown_not_exposed_as_poppy_api",
+        "status": "unknown"
+      },
+      {
+        "journey_id": "cancel",
+        "reason": "journey_status_intentional_human_handoff_not_exposed_as_poppy_api",
+        "status": "intentional_human_handoff"
+      }
+    ],
+    "output_file": "poppy.draft.json",
+    "protocol_version": "1.0",
+    "reconciliation": {
+      "conflicts": [],
+      "desk_origin": null,
+      "draft_origin": "https://cedar-spa.example",
+      "guidance": "Merchant does not run an ACT desk. Publish poppy.draft.json manually at /.well-known/poppy.json only after owner review.",
+      "status": "standalone_no_desk"
+    },
+    "refusal_reasons": [],
+    "status": "minimal_draft_no_api_or_mcp"
+  },
+  "profile_digest": "sha256:24e6ec4624379c27f48e83c92c2869fb46e5ef42197b5b5b4c1ecb66abc850ba",
+  "public_profile_digest": "sha256:37ee8e079b88b5bd36fd7b64b4e6bbf5690b3e91d5bb027982c0cb6598642ac8",
+  "redactions": [
+    {
+      "action": "redacted_before_export",
+      "rule": "bearer_token",
+      "source_field": "journeys.book.source_evidence[2].summary"
+    },
+    {
+      "action": "redacted_before_export",
+      "rule": "bearer_token",
+      "source_field": "journeys.change.source_evidence[2].summary"
+    },
+    {
+      "action": "redacted_before_export",
+      "rule": "bearer_token",
+      "source_field": "journeys.cancel.requirements.staff_fallback.notes"
+    },
+    {
+      "action": "redacted_before_export",
+      "rule": "bearer_token",
+      "source_field": "journeys.cancel.source_evidence[2].summary"
+    }
+  ],
+  "source_inputs": {
+    "bridge.json": {
+      "present": false,
+      "sha256": null
+    },
+    "decisions.json": {
+      "present": true,
+      "sha256": "sha256:7459fc97da0fd2b9bb971751ee8834d483b4b71bb8f5a78b6aa5dba8e6344284"
+    },
+    "disclosure-approvals.json": {
+      "present": true,
+      "sha256": "sha256:3dde0743cf9a8bcacb228e8880b9219a29b9f69920d84128cade6eb31ab11ca8"
+    },
+    "inventory.json": {
+      "present": true,
+      "sha256": "sha256:46335546d1897110d1f2907290590b03a061b60698f1a7be03b364a4ff6064da"
+    },
+    "map.json": {
+      "present": true,
+      "sha256": "sha256:0ab836a09b0e5cff70ef34e566a9aaac9ee4d834620096755c6e45a46753597e"
+    }
+  },
+  "trace_version": "1.0"
+}

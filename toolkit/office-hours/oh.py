@@ -1108,19 +1108,106 @@ def parse_args():
             command.add_argument("--by", required=True)
             command.add_argument("--note")
             command.add_argument("--action", action="append", default=[], metavar="ID=MARK")
+    build_cmd = commands.add_parser("build-profile")
+    build_cmd.add_argument("directory", type=Path, metavar="DIR")
+    build_cmd.add_argument("--approvals", type=Path, metavar="PATH",
+                           help="explicit merchant disclosure-approvals.json (default: DIR/disclosure-approvals.json)")
+    build_cmd.add_argument("--out", type=Path, metavar="PATH",
+                           help="output capability-profile.json path (default: DIR/capability-profile.json)")
+    build_cmd.add_argument("--business-root", type=Path, metavar="PATH",
+                           help="code citation root (default: the parent directory of DIR)")
+
+    val_profile_cmd = commands.add_parser("validate-profile")
+    val_profile_cmd.add_argument("path", type=Path, metavar="PATH")
+    val_profile_cmd.add_argument("--public", action="store_true",
+                                 help="enforce strict fail-closed public capability profile rules")
+
+    export_cmd = commands.add_parser("export-profile")
+    export_cmd.add_argument("directory", type=Path, metavar="DIR")
+    export_cmd.add_argument("--profile", type=Path, metavar="PATH",
+                            help="existing capability-profile.json (default: build fresh from DIR)")
+    export_cmd.add_argument("--approvals", type=Path, metavar="PATH",
+                            help="explicit merchant disclosure-approvals.json (default: DIR/disclosure-approvals.json)")
+    export_cmd.add_argument("--desk-poppy", type=Path, metavar="PATH",
+                            help="optional ACT desk /.well-known/poppy.json snapshot for reconciliation")
+    export_cmd.add_argument("--out-dir", type=Path, metavar="DIR",
+                            help="directory for exported files (default: DIR/exports)")
+    export_cmd.add_argument("--business-root", type=Path, metavar="PATH",
+                            help="code citation root (default: the parent directory of DIR)")
+
+    val_ver_cmd = commands.add_parser("validate-verification")
+    val_ver_cmd.add_argument("path", type=Path, metavar="PATH")
     return parser.parse_args()
+
+
+def _load_profile_module():
+    import importlib.util
+    if str(HERE) not in sys.path:
+        sys.path.insert(0, str(HERE))
+    cached = sys.modules.get("act_capability_profile")
+    if cached is not None:
+        return cached
+    spec = importlib.util.spec_from_file_location("act_capability_profile", HERE / "profile.py")
+    if spec is None or spec.loader is None:
+        raise ImportError(f"cannot load capability profile module from {HERE / 'profile.py'}")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules["act_capability_profile"] = module
+    spec.loader.exec_module(module)
+    return module
 
 
 def main():
     args = parse_args()
-    directory = args.directory
     checks = Checks()
     try:
-        if args.command == "init":
-            init(directory, args.mode, checks)
+        if args.command == "build-profile":
+            cp = _load_profile_module()
+            directory = args.directory
+            bank = {row["id"]: row for row in read_json(HERE / "questions.json")}
+            root = (args.business_root or directory.absolute().parent).resolve()
+            validate(directory, "map", bank, root, checks)
+            if not checks.errors:
+                profile_doc, _notes = cp.build_capability_profile(directory, approvals_path=args.approvals)
+                for err in cp.validate_capability_profile(profile_doc, public=False):
+                    checks.fault("capability-profile.json", "", err)
+                if not checks.errors:
+                    out_path = args.out or (directory / "capability-profile.json")
+                    cp.atomic_write_text(out_path, cp.canonical_json(profile_doc))
+        elif args.command == "validate-profile":
+            cp = _load_profile_module()
+            data = cp.read_json_strict(args.path)
+            for err in cp.validate_capability_profile(data, public=args.public):
+                checks.fault(args.path.name, "", err)
+        elif args.command == "export-profile":
+            cp = _load_profile_module()
+            directory = args.directory
+            if args.profile is not None:
+                internal_profile = cp.read_json_strict(args.profile)
+                for err in cp.validate_capability_profile(internal_profile, public=False):
+                    checks.fault(args.profile.name, "", err)
+            else:
+                bank = {row["id"]: row for row in read_json(HERE / "questions.json")}
+                root = (args.business_root or directory.absolute().parent).resolve()
+                validate(directory, "map", bank, root, checks)
+                internal_profile = None
+                if not checks.errors:
+                    internal_profile, _notes = cp.build_capability_profile(directory, approvals_path=args.approvals)
+            if not checks.errors and internal_profile is not None:
+                desk_poppy = cp.read_json_strict(args.desk_poppy) if args.desk_poppy is not None else None
+                bundle = cp.export_capability_profile(internal_profile, desk_poppy=desk_poppy)
+                out_dir = args.out_dir or (directory / "exports")
+                cp.write_export_bundle(out_dir, bundle)
+        elif args.command == "validate-verification":
+            cp = _load_profile_module()
+            data = cp.read_json_strict(args.path)
+            for err in cp.validate_verification_result(data):
+                checks.fault(args.path.name, "", err)
+        elif args.command == "init":
+            init(args.directory, args.mode, checks)
         elif args.command == "render":
-            render(directory, checks)
+            render(args.directory, checks)
         else:
+            directory = args.directory
             bank = {row["id"]: row for row in read_json(HERE / "questions.json")}
             root = (args.business_root or directory.absolute().parent).resolve()
             if args.command == "validate":

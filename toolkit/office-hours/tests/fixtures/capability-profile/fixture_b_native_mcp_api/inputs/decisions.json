@@ -1,0 +1,107 @@
+{
+  "decisions": [
+    {
+      "id": "OH-01",
+      "status": "decided",
+      "found": "Ridge Cycles owns its service portal, public MCP server, and REST API.",
+      "citations": [
+        "https://ridge-cycles.example/docs/api#auth"
+      ],
+      "asked": "Who runs the application and its records: you, or a platform you rent?",
+      "options": [
+        {
+          "key": "a",
+          "label": "We can change the application or use a customer-scoped interface.",
+          "cost": "We maintain the connection and enforce the customer's access."
+        },
+        {
+          "key": "b",
+          "label": "A platform owns the app and gives us no usable interface.",
+          "cost": "Only the platform can build the connection. Record platform-owned and stop."
+        }
+      ],
+      "recommended": "a",
+      "changes": [
+        "map.blockers"
+      ],
+      "answer": "a",
+      "answered_by": "ops@example.test",
+      "at": "2026-12-09T14:00:00Z",
+      "note": "In-house API and MCP server maintained by Ridge Cycles engineering."
+    },
+    {
+      "id": "OH-08",
+      "status": "decided",
+      "found": "Booking list endpoint returns only the signed-in member's service appointments.",
+      "citations": [
+        "https://ridge-cycles.example/docs/api#rest-bookings"
+      ],
+      "asked": "For each listed signed-in read, may an assistant read these records for this customer without an approval each time?",
+      "options": [
+        {
+          "key": "a",
+          "label": "Allow reads of the signed-in customer's own records.",
+          "cost": "Check scope and review the fields returned by each read."
+        },
+        {
+          "key": "b",
+          "label": "Keep some or all reads on the site.",
+          "cost": "Customers switch to the site to see those records."
+        }
+      ],
+      "recommended": "a",
+      "changes": [
+        "map.actions[].mark",
+        "bridge.operations"
+      ],
+      "answer": "a",
+      "answered_by": "ops@example.test",
+      "at": "2026-12-09T14:05:00Z",
+      "note": "Confirmed A-04 is strictly read-only and scoped to member_id.",
+      "action_decisions": {
+        "A-04": "open_read"
+      }
+    },
+    {
+      "id": "OH-09",
+      "status": "decided",
+      "found": "Booking, rescheduling, and cancellation mutate service_appointment records; payment is collected in-shop at pickup.",
+      "citations": [
+        "https://ridge-cycles.example/docs/api#mcp-book",
+        "https://ridge-cycles.example/docs/api#mcp-change",
+        "https://ridge-cycles.example/docs/api#rest-cancel"
+      ],
+      "asked": "For each listed change or charge, should the assistant prepare it for human approval, hand it off, or omit it?",
+      "options": [
+        {
+          "key": "a",
+          "label": "Prepare selected actions for the customer's approval and mark the rest for hand-off or omission.",
+          "cost": "Build a human approval step in a later version."
+        },
+        {
+          "key": "b",
+          "label": "Keep these actions on the site or with staff.",
+          "cost": "Customers leave the conversation to complete them."
+        },
+        {
+          "key": "c",
+          "label": "Keep selected actions out of the assistant entirely.",
+          "cost": "Customers must find another way to complete those actions."
+        }
+      ],
+      "recommended": "a",
+      "changes": [
+        "map.actions[].mark"
+      ],
+      "answer": "a",
+      "answered_by": "ops@example.test",
+      "at": "2026-12-09T14:10:00Z",
+      "note": "A-01 creates a tune-up booking, A-02 moves an existing booking, and A-03 cancels an existing booking; each requires explicit customer confirmation of exact terms.",
+      "action_decisions": {
+        "A-01": "needs_approval",
+        "A-02": "needs_approval",
+        "A-03": "needs_approval"
+      }
+    }
+  ]
+}
