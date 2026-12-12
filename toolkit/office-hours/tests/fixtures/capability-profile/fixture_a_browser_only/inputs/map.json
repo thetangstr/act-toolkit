@@ -1,0 +1,47 @@
+{
+  "map_version": 1,
+  "mode": "docs",
+  "intent": {
+    "statement": "Help customers find the real booking form and staff reschedule or cancellation phone line.",
+    "assistants": [
+      "claude",
+      "chatgpt",
+      "gemini",
+      "muse"
+    ],
+    "confirmed_by": "owner@example.test"
+  },
+  "actions": [
+    {
+      "id": "A-01",
+      "mark": "hand_off",
+      "reason": "Direct customers to the signed-out public booking page.",
+      "decisions": [
+        "OH-04",
+        "OH-10"
+      ]
+    },
+    {
+      "id": "A-02",
+      "mark": "hand_off",
+      "reason": "Rescheduling is intentionally handled by phone staff to check tide and gear availability.",
+      "decisions": [
+        "OH-10"
+      ]
+    },
+    {
+      "id": "A-03",
+      "mark": "hand_off",
+      "reason": "Cancellations and refunds are intentionally handled by phone staff.",
+      "decisions": [
+        "OH-10"
+      ]
+    }
+  ],
+  "first_workflow": {
+    "action": "A-01",
+    "why": "Provide accurate public tour booking link and terms without building a desk."
+  },
+  "blockers": [],
+  "open_decisions": []
+}

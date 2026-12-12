@@ -1,0 +1,80 @@
+{
+  "inventory_version": 1,
+  "mode": "docs",
+  "read_at": "Harbor Kayak public booking pages, 2026-12-08",
+  "signin": {
+    "identifier": "none (guest booking form)",
+    "method": "signed-out web checkout",
+    "where": [
+      "https://harbor-kayak.example/book#tour-form"
+    ],
+    "can_grant_limited_access": false,
+    "customer_id_field": "reservation_code (https://harbor-kayak.example/policies#confirmation)"
+  },
+  "actions": [
+    {
+      "id": "A-01",
+      "action": "Book a guided kayak tour",
+      "who": "anyone",
+      "where": [
+        "https://harbor-kayak.example/book#tour-form"
+      ],
+      "reads": [
+        "tour_availability",
+        "tour_pricing"
+      ],
+      "changes": [
+        "tour_reservation"
+      ],
+      "money": "takes",
+      "undoable": "within a limit",
+      "policies": [
+        "https://harbor-kayak.example/policies#cancellation"
+      ],
+      "reached_today": "page",
+      "confidence": "documented"
+    },
+    {
+      "id": "A-02",
+      "action": "Reschedule a guided kayak tour",
+      "who": "anyone",
+      "where": [
+        "https://harbor-kayak.example/contact#reschedule"
+      ],
+      "reads": [
+        "tour_reservation"
+      ],
+      "changes": [
+        "tour_reservation"
+      ],
+      "money": "none",
+      "undoable": "within a limit",
+      "policies": [
+        "https://harbor-kayak.example/policies#cancellation"
+      ],
+      "reached_today": "staff only",
+      "confidence": "documented"
+    },
+    {
+      "id": "A-03",
+      "action": "Cancel a guided kayak tour",
+      "who": "anyone",
+      "where": [
+        "https://harbor-kayak.example/contact#cancel"
+      ],
+      "reads": [
+        "tour_reservation"
+      ],
+      "changes": [
+        "tour_reservation"
+      ],
+      "money": "returns",
+      "undoable": "no",
+      "policies": [
+        "https://harbor-kayak.example/policies#cancellation"
+      ],
+      "reached_today": "staff only",
+      "confidence": "documented"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "organization": {
+    "domain": "harbor-kayak.example",
+    "name": "Harbor Kayak"
+  },
+  "protocol_version": "1.0"
+}

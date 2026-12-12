@@ -1,0 +1,194 @@
+{
+  "approvals_version": 1,
+  "merchant": {
+    "name": "Ridge Cycles",
+    "origin": "https://ridge-cycles.example",
+    "contact": {
+      "phone": "+1-555-0142",
+      "url": "https://ridge-cycles.example/contact",
+      "hours": "Tue-Sat 09:00-18:00 local time"
+    },
+    "desk_discovery": {
+      "has_act_desk": true,
+      "desk_origin": "https://desk.ridge-cycles.example",
+      "desk_mcp_url": "https://desk.ridge-cycles.example/mcp"
+    }
+  },
+  "journeys": {
+    "book": {
+      "action_ids": [
+        "A-01"
+      ],
+      "title": "Book a bicycle tune-up",
+      "status": "supported",
+      "interfaces": [
+        {
+          "kind": "existing_mcp",
+          "url": "https://ridge-cycles.example/mcp",
+          "description": "Book or reschedule bicycle tune-ups with Ridge Cycles.",
+          "auth_active": true,
+          "auth_mechanism": "oauth2"
+        },
+        {
+          "kind": "authenticated_web",
+          "url": "https://ridge-cycles.example/service/book",
+          "description": "Signed-in web service booking form.",
+          "auth_active": true,
+          "auth_mechanism": "session_cookie"
+        }
+      ],
+      "inspected_urls": [
+        "https://ridge-cycles.example/service/book"
+      ],
+      "inputs": [
+        "service_package",
+        "date",
+        "time",
+        "bike_type"
+      ],
+      "material_terms": {
+        "price": "$85.00 basic tune-up; $165.00 full overhaul",
+        "tax_and_fees": "Parts tax applied at shop pickup if extra parts are approved",
+        "deposit": "$0.00 due now; pay at shop pickup",
+        "cancellation_change_policy": "Free reschedule or cancel up to 12 hours before drop-off.",
+        "waivers_and_eligibility": "Standard repair estimate approval signed at drop-off for parts over $25."
+      },
+      "identity": {
+        "required": true,
+        "kind": "customer_account",
+        "details": "Customer signs in with their Ridge Cycles account via OAuth 2.0 or web session."
+      },
+      "consent_write_approval": {
+        "required": true,
+        "mechanism": "explicit_human_approval",
+        "notes": "Show exact package price, drop-off time, and 12-hour policy and obtain customer confirmation before booking."
+      },
+      "staff_fallback": {
+        "available": true,
+        "channel": "phone",
+        "target": "tel:+1-555-0142",
+        "notes": "Call the service counter Tue-Sat 09:00-18:00 local time."
+      },
+      "verification_level": "observed",
+      "public_visibility": {
+        "approved_for_public_disclosure": true,
+        "approved_by": "ops@example.test",
+        "approved_at": "2026-12-09T15:00:00Z",
+        "reason": "Native MCP and signed-in web booking paths approved for public capability profile."
+      }
+    },
+    "change": {
+      "action_ids": [
+        "A-02"
+      ],
+      "title": "Reschedule a bicycle tune-up",
+      "status": "supported",
+      "interfaces": [
+        {
+          "kind": "existing_mcp",
+          "url": "https://ridge-cycles.example/mcp",
+          "description": "Book or reschedule bicycle tune-ups with Ridge Cycles.",
+          "auth_active": true,
+          "auth_mechanism": "oauth2"
+        },
+        {
+          "kind": "authenticated_web",
+          "url": "https://ridge-cycles.example/service/manage",
+          "description": "Signed-in web appointment management page.",
+          "auth_active": true,
+          "auth_mechanism": "session_cookie"
+        }
+      ],
+      "inspected_urls": [
+        "https://ridge-cycles.example/service/manage"
+      ],
+      "inputs": [
+        "booking_reference",
+        "new_date",
+        "new_time"
+      ],
+      "material_terms": {
+        "price": "$0.00 reschedule fee",
+        "tax_and_fees": "none",
+        "deposit": "$0.00 due now",
+        "cancellation_change_policy": "Free reschedule up to 12 hours before drop-off.",
+        "waivers_and_eligibility": "Applies only to unstarted service appointments."
+      },
+      "identity": {
+        "required": true,
+        "kind": "customer_account",
+        "details": "Signed-in account must own the appointment."
+      },
+      "consent_write_approval": {
+        "required": true,
+        "mechanism": "explicit_human_approval",
+        "notes": "Confirm old and new drop-off times with the customer before committing the change."
+      },
+      "staff_fallback": {
+        "available": true,
+        "channel": "phone",
+        "target": "tel:+1-555-0142",
+        "notes": "Call the service counter for same-day changes."
+      },
+      "verification_level": "observed",
+      "public_visibility": {
+        "approved_for_public_disclosure": true,
+        "approved_by": "ops@example.test",
+        "approved_at": "2026-12-09T15:00:00Z",
+        "reason": "Native MCP and web reschedule endpoints approved for public disclosure."
+      }
+    },
+    "cancel": {
+      "action_ids": [
+        "A-03"
+      ],
+      "title": "Cancel a bicycle tune-up",
+      "status": "supported",
+      "interfaces": [
+        {
+          "kind": "existing_api",
+          "url": "https://api.ridge-cycles.example/v1/appointments/cancel",
+          "description": "REST endpoint to cancel a signed-in customer's bicycle tune-up.",
+          "auth_active": true,
+          "auth_mechanism": "oauth2"
+        }
+      ],
+      "inspected_urls": [
+        "https://ridge-cycles.example/docs/api"
+      ],
+      "inputs": [
+        "booking_reference"
+      ],
+      "material_terms": {
+        "price": "$0.00 cancellation fee up to 12 hours before drop-off",
+        "tax_and_fees": "none",
+        "deposit": "No deposit was collected.",
+        "cancellation_change_policy": "Free cancellation up to 12 hours before drop-off; late cancellations require calling staff.",
+        "waivers_and_eligibility": "Irreversible once cancelled; customer must book a new slot."
+      },
+      "identity": {
+        "required": true,
+        "kind": "customer_account",
+        "details": "OAuth 2.0 customer token scoped to appointments:write."
+      },
+      "consent_write_approval": {
+        "required": true,
+        "mechanism": "explicit_human_approval",
+        "notes": "Cancellation is irreversible; confirm reference and policy with customer first."
+      },
+      "staff_fallback": {
+        "available": true,
+        "channel": "phone",
+        "target": "tel:+1-555-0142",
+        "notes": "Call the service counter for cancellations inside 12 hours."
+      },
+      "verification_level": "observed",
+      "public_visibility": {
+        "approved_for_public_disclosure": true,
+        "approved_by": "ops@example.test",
+        "approved_at": "2026-12-09T15:00:00Z",
+        "reason": "Customer-scoped REST cancel endpoint approved for public disclosure."
+      }
+    }
+  }
+}

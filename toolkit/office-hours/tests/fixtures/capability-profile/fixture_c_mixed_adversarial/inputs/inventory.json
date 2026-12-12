@@ -1,0 +1,97 @@
+{
+  "inventory_version": 1,
+  "mode": "docs",
+  "read_at": "Cedar Spa booking portal notes, 2026-12-09",
+  "signin": {
+    "identifier": "email",
+    "method": "web account password",
+    "where": [
+      "https://cedar-spa.example/login#form"
+    ],
+    "can_grant_limited_access": false,
+    "customer_id_field": "client_id (https://cedar-spa.example/help#accounts)"
+  },
+  "actions": [
+    {
+      "id": "A-01",
+      "action": "Book a massage session",
+      "who": "signed-in customer",
+      "where": [
+        "https://cedar-spa.example/book#session-form"
+      ],
+      "reads": [
+        "therapist_schedule",
+        "service_menu"
+      ],
+      "changes": [
+        "spa_appointment"
+      ],
+      "money": "takes",
+      "undoable": "within a limit",
+      "policies": [
+        "https://cedar-spa.example/policies#booking"
+      ],
+      "reached_today": "page",
+      "confidence": "documented"
+    },
+    {
+      "id": "A-02",
+      "action": "Reschedule a massage session",
+      "who": "signed-in customer",
+      "where": [
+        "https://cedar-spa.example/help#reschedule"
+      ],
+      "reads": [
+        "spa_appointment"
+      ],
+      "changes": [
+        "spa_appointment"
+      ],
+      "money": "none",
+      "undoable": "within a limit",
+      "policies": [
+        "https://cedar-spa.example/policies#booking"
+      ],
+      "reached_today": "page",
+      "confidence": "unknown"
+    },
+    {
+      "id": "A-03",
+      "action": "Cancel a massage session",
+      "who": "signed-in customer",
+      "where": [
+        "https://cedar-spa.example/policies#cancellations"
+      ],
+      "reads": [
+        "spa_appointment"
+      ],
+      "changes": [
+        "spa_appointment"
+      ],
+      "money": "returns",
+      "undoable": "no",
+      "policies": [
+        "https://cedar-spa.example/policies#cancellations"
+      ],
+      "reached_today": "staff only",
+      "confidence": "documented"
+    },
+    {
+      "id": "A-04",
+      "action": "View internal member balance ledger",
+      "who": "signed-in customer",
+      "where": [
+        "https://cedar-spa.example/help#ledger"
+      ],
+      "reads": [
+        "member_ledger"
+      ],
+      "changes": [],
+      "money": "none",
+      "undoable": "not applicable",
+      "policies": [],
+      "reached_today": "page",
+      "confidence": "documented"
+    }
+  ]
+}

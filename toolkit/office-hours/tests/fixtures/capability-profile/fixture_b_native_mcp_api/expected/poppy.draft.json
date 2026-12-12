@@ -1,0 +1,19 @@
+{
+  "apis": [
+    {
+      "description": "Book or reschedule bicycle tune-ups with Ridge Cycles.",
+      "type": "mcp",
+      "url": "https://ridge-cycles.example/mcp"
+    },
+    {
+      "description": "REST endpoint to cancel a signed-in customer's bicycle tune-up.",
+      "type": "rest",
+      "url": "https://api.ridge-cycles.example/v1/appointments/cancel"
+    }
+  ],
+  "organization": {
+    "domain": "ridge-cycles.example",
+    "name": "Ridge Cycles"
+  },
+  "protocol_version": "1.0"
+}

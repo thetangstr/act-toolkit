@@ -49,3 +49,7 @@ Existing interview gaps remain available for later work:
 `refund-policy-missing`, `replay-handling-undefined`,
 `paid-not-accepted-undefined`, and `hosts-undefined`. Name any uncovered gap
 and say which work must wait for an answer.
+
+After map validation and separate merchant public disclosure approval, you can
+export a capability profile declaration and optional Poppy 1.0 draft from these
+files via [capability-profile.md](capability-profile.md).

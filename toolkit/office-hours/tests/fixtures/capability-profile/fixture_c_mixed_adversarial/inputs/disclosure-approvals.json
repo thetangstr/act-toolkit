@@ -1,0 +1,200 @@
+{
+  "approvals_version": 1,
+  "merchant": {
+    "name": "Cedar Spa",
+    "origin": "https://cedar-spa.example",
+    "contact": {
+      "phone": "+1-555-0199",
+      "url": "https://cedar-spa.example/contact",
+      "hours": "Mon-Sun 09:00-20:00 local time"
+    },
+    "desk_discovery": {
+      "has_act_desk": false
+    }
+  },
+  "journeys": {
+    "book": {
+      "action_ids": [
+        "A-01"
+      ],
+      "title": "Book a massage session",
+      "status": "supported",
+      "interfaces": [
+        {
+          "kind": "authenticated_web",
+          "url": "https://cedar-spa.example/book",
+          "description": "Signed-in web booking portal for massage appointments.",
+          "auth_active": false,
+          "auth_mechanism": "session_cookie"
+        },
+        {
+          "kind": "existing_api",
+          "url": "https://cedar-spa.example/admin/book",
+          "description": "Internal admin booking endpoint that must never be exported publicly.",
+          "auth_active": false,
+          "auth_mechanism": "api_key"
+        }
+      ],
+      "inputs": [
+        "treatment_type",
+        "date",
+        "time"
+      ],
+      "material_terms": {
+        "price": "$120.00 for 60-minute massage",
+        "tax_and_fees": "unknown",
+        "deposit": "Card on file required; charged at appointment",
+        "cancellation_change_policy": "24-hour cancellation notice required by phone; 50% fee for late cancellation.",
+        "waivers_and_eligibility": "Health intake form completed before first visit."
+      },
+      "identity": {
+        "required": true,
+        "kind": "customer_account",
+        "details": "Customer must sign into their Cedar Spa web account."
+      },
+      "consent_write_approval": {
+        "required": true,
+        "mechanism": "web_checkout_confirmation",
+        "notes": "Customer confirms card-on-file policy in the web portal."
+      },
+      "staff_fallback": {
+        "available": true,
+        "channel": "phone",
+        "target": "tel:+1-555-0199",
+        "notes": "Call the front desk during spa hours."
+      },
+      "verification_level": "declared",
+      "public_visibility": {
+        "approved_for_public_disclosure": true,
+        "approved_by": "manager@example.test",
+        "approved_at": "2026-12-09T16:30:00Z",
+        "reason": "Public web portal entry approved; admin routes must remain excluded."
+      }
+    },
+    "change": {
+      "action_ids": [
+        "A-02"
+      ],
+      "title": "Reschedule a massage session",
+      "status": "unknown",
+      "interfaces": [],
+      "inputs": [],
+      "material_terms": {
+        "price": "unknown",
+        "tax_and_fees": "unknown",
+        "deposit": "unknown",
+        "cancellation_change_policy": "unknown",
+        "waivers_and_eligibility": "unknown"
+      },
+      "identity": {
+        "required": true,
+        "kind": "customer_account",
+        "details": "Self-serve reschedule support has not been confirmed."
+      },
+      "consent_write_approval": {
+        "required": true,
+        "mechanism": "unknown",
+        "notes": "Do not assume online rescheduling is supported; contact staff to confirm."
+      },
+      "staff_fallback": {
+        "available": true,
+        "channel": "phone",
+        "target": "tel:+1-555-0199",
+        "notes": "Call front desk for reschedule assistance."
+      },
+      "verification_level": "declared",
+      "public_visibility": {
+        "approved_for_public_disclosure": true,
+        "approved_by": "manager@example.test",
+        "approved_at": "2026-12-09T16:30:00Z",
+        "reason": "Honest unknown status approved so assistants do not guess."
+      }
+    },
+    "cancel": {
+      "action_ids": [
+        "A-03"
+      ],
+      "title": "Cancel a massage session",
+      "status": "intentional_human_handoff",
+      "interfaces": [
+        {
+          "kind": "staff_handoff",
+          "url": "tel:+1-555-0199",
+          "description": "Call front-desk staff to cancel a massage session.",
+          "auth_active": false,
+          "auth_mechanism": "staff_channel"
+        }
+      ],
+      "inputs": [
+        "customer_name",
+        "appointment_date"
+      ],
+      "material_terms": {
+        "price": "$0.00 fee with 24+ hours notice; 50% fee inside 24 hours",
+        "tax_and_fees": "unknown",
+        "deposit": "Late cancellation fee charged to card on file",
+        "cancellation_change_policy": "Must call front desk at least 24 hours ahead to avoid a 50% fee.",
+        "waivers_and_eligibility": "Medical exceptions reviewed by spa manager."
+      },
+      "identity": {
+        "required": true,
+        "kind": "staff_verified",
+        "details": "Front desk verifies name and appointment date by phone."
+      },
+      "consent_write_approval": {
+        "required": true,
+        "mechanism": "staff_confirmation",
+        "notes": "Staff confirms cancellation and any late fee on the phone."
+      },
+      "staff_fallback": {
+        "available": true,
+        "channel": "phone",
+        "target": "tel:+1-555-0199",
+        "notes": "Call front desk; internal escalation uses Bearer demo-internal-session-99887766 and must be stripped."
+      },
+      "verification_level": "declared",
+      "public_visibility": {
+        "approved_for_public_disclosure": true,
+        "approved_by": "manager@example.test",
+        "approved_at": "2026-12-09T16:30:00Z",
+        "reason": "Staff-only cancellation handoff approved for public disclosure."
+      }
+    },
+    "member_ledger": {
+      "action_ids": [
+        "A-04"
+      ],
+      "title": "View internal member balance ledger",
+      "status": "unsupported",
+      "interfaces": [],
+      "verification_level": "declared",
+      "public_visibility": {
+        "approved_for_public_disclosure": false,
+        "approved_by": null,
+        "approved_at": null,
+        "reason": "Explicitly withheld from public disclosure by spa manager."
+      }
+    },
+    "instant_vip_upgrade": {
+      "action_ids": [],
+      "title": "Instant VIP room upgrade",
+      "status": "supported",
+      "interfaces": [
+        {
+          "kind": "signed_out_web",
+          "url": "https://cedar-spa.example/vip",
+          "description": "Ungrounded claim with no inventory or URL evidence.",
+          "auth_active": false,
+          "auth_mechanism": "none"
+        }
+      ],
+      "verification_level": "declared",
+      "public_visibility": {
+        "approved_for_public_disclosure": true,
+        "approved_by": "manager@example.test",
+        "approved_at": "2026-12-09T16:30:00Z",
+        "reason": "Adversarial fixture: approved flag set without any backing source_evidence."
+      }
+    }
+  }
+}

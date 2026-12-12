@@ -1,0 +1,14 @@
+{
+  "protocol_version": "1.0",
+  "organization": {
+    "name": "Ridge Cycles",
+    "domain": "desk.ridge-cycles.example"
+  },
+  "apis": [
+    {
+      "type": "mcp",
+      "url": "https://desk.ridge-cycles.example/mcp",
+      "description": "Book, change, or cancel appointments with Ridge Cycles."
+    }
+  ]
+}

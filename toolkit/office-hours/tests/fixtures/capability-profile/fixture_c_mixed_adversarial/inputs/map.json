@@ -1,0 +1,54 @@
+{
+  "map_version": 1,
+  "mode": "docs",
+  "intent": {
+    "statement": "Publish verified booking portal link and honest status for unknown reschedule and staff-only cancellations.",
+    "assistants": [
+      "claude",
+      "chatgpt",
+      "gemini",
+      "muse"
+    ],
+    "confirmed_by": "manager@example.test"
+  },
+  "actions": [
+    {
+      "id": "A-01",
+      "mark": "hand_off",
+      "reason": "Direct customers to the authenticated web booking portal.",
+      "decisions": [
+        "OH-09"
+      ]
+    },
+    {
+      "id": "A-02",
+      "mark": "hand_off",
+      "reason": "Online reschedule behavior is unconfirmed and remains unknown.",
+      "decisions": [
+        "OH-09"
+      ]
+    },
+    {
+      "id": "A-03",
+      "mark": "hand_off",
+      "reason": "Cancellations are handled exclusively by front-desk staff.",
+      "decisions": [
+        "OH-09"
+      ]
+    },
+    {
+      "id": "A-04",
+      "mark": "not_offered",
+      "reason": "Member balance ledger is not approved for public assistant disclosure.",
+      "decisions": [
+        "OH-08"
+      ]
+    }
+  ],
+  "first_workflow": {
+    "action": "A-01",
+    "why": "Link customers to the real booking page while keeping unverified or private surfaces closed."
+  },
+  "blockers": [],
+  "open_decisions": []
+}

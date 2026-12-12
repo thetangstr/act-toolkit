@@ -1,0 +1,105 @@
+{
+  "decisions": [
+    {
+      "id": "OH-01",
+      "status": "decided",
+      "found": "Harbor Kayak runs its own static site with a public web booking page and no booking API.",
+      "citations": [
+        "https://harbor-kayak.example/book#tour-form"
+      ],
+      "asked": "Who runs the application and its records: you, or a platform you rent?",
+      "options": [
+        {
+          "key": "a",
+          "label": "We can change the application or use a customer-scoped interface.",
+          "cost": "We maintain the connection and enforce the customer's access."
+        },
+        {
+          "key": "b",
+          "label": "A platform owns the app and gives us no usable interface.",
+          "cost": "Only the platform can build the connection. Record platform-owned and stop."
+        }
+      ],
+      "recommended": "a",
+      "changes": [
+        "map.blockers"
+      ],
+      "answer": "a",
+      "answered_by": "owner@example.test",
+      "at": "2026-12-08T17:30:00Z",
+      "note": "We control the website but are not installing an ACT booking desk right now."
+    },
+    {
+      "id": "OH-04",
+      "status": "decided",
+      "found": "No customer accounts exist; guests book on the public web page and call staff for changes or cancellations.",
+      "citations": [
+        "https://harbor-kayak.example/book#tour-form"
+      ],
+      "asked": "Your sign-in cannot give an outside application limited access. Which way forward? (a) the front door, (b) a sign-in service you already pay for, (c) public information only",
+      "options": [
+        {
+          "key": "a",
+          "label": "Use the front door with our current sign-in.",
+          "cost": "Add the fixed private bridge calls."
+        },
+        {
+          "key": "b",
+          "label": "Use a sign-in service we already pay for.",
+          "cost": "Verify every requirement in the authorization needs table.",
+          "requires_note": true
+        },
+        {
+          "key": "c",
+          "label": "Offer only public information.",
+          "cost": "No signed-in account or booking reads."
+        }
+      ],
+      "recommended": "c",
+      "changes": [
+        "bridge.signin",
+        "map.blockers"
+      ],
+      "answer": "c",
+      "answered_by": "owner@example.test",
+      "at": "2026-12-08T17:35:00Z",
+      "note": "Publish verified public booking links and staff handoff rules only."
+    },
+    {
+      "id": "OH-10",
+      "status": "decided",
+      "found": "Booking uses the public website form; rescheduling and cancellations are handled intentionally by phone staff.",
+      "citations": [
+        "https://harbor-kayak.example/book#tour-form",
+        "https://harbor-kayak.example/contact#reschedule",
+        "https://harbor-kayak.example/contact#cancel"
+      ],
+      "asked": "For each listed action, which site or staff hand-offs must the assistant respect, and which actions should it omit?",
+      "options": [
+        {
+          "key": "a",
+          "label": "Hand account closure, identity checks and staff work back to the site or staff.",
+          "cost": "Customers leave the conversation for those steps."
+        },
+        {
+          "key": "b",
+          "label": "Keep selected unsupported actions out of the assistant entirely.",
+          "cost": "Customers receive no assisted route for those actions."
+        }
+      ],
+      "recommended": "a",
+      "changes": [
+        "map.actions[].mark"
+      ],
+      "answer": "a",
+      "answered_by": "owner@example.test",
+      "at": "2026-12-08T17:40:00Z",
+      "note": "Send new bookings to the public web form; hand reschedules and cancellations to phone staff.",
+      "action_decisions": {
+        "A-01": "hand_off",
+        "A-02": "hand_off",
+        "A-03": "hand_off"
+      }
+    }
+  ]
+}
