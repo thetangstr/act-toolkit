@@ -267,6 +267,97 @@
                   "properties": {
                     "verified": {
                       "const": true
+                    },
+                    "system_of_record": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "evidence_ref": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actual_named_assistant_step": {
+                  "properties": {
+                    "raw_counts": {
+                      "properties": {
+                        "completed": {
+                          "minimum": 1
+                        }
+                      },
+                      "required": [
+                        "completed"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "raw_counts"
+                  ]
+                }
+              },
+              "required": [
+                "actual_named_assistant_step"
+              ]
+            },
+            "then": {
+              "properties": {
+                "authoritative_readback": {
+                  "properties": {
+                    "system_of_record": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "evidence_ref": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "authoritative_readback": {
+                  "properties": {
+                    "verified": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "verified"
+                  ]
+                }
+              },
+              "required": [
+                "authoritative_readback"
+              ]
+            },
+            "then": {
+              "properties": {
+                "authoritative_readback": {
+                  "properties": {
+                    "system_of_record": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "evidence_ref": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
                     }
                   }
                 }

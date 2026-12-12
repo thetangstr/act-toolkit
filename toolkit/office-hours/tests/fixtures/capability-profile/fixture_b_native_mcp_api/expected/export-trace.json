@@ -17,13 +17,17 @@
       "exclusion_reasons": [],
       "interface_traces": [
         {
+          "candidate_index": 0,
           "decision": "exported",
+          "interface_id": "book:iface:0",
           "kind": "existing_mcp",
           "reason": "validated_public_https_url",
           "url": "https://ridge-cycles.example/mcp"
         },
         {
+          "candidate_index": 1,
           "decision": "exported",
+          "interface_id": "book:iface:1",
           "kind": "authenticated_web",
           "reason": "validated_public_https_url",
           "url": "https://ridge-cycles.example/service/book"
@@ -46,13 +50,17 @@
       "exclusion_reasons": [],
       "interface_traces": [
         {
+          "candidate_index": 0,
           "decision": "exported",
+          "interface_id": "change:iface:0",
           "kind": "existing_mcp",
           "reason": "validated_public_https_url",
           "url": "https://ridge-cycles.example/mcp"
         },
         {
+          "candidate_index": 1,
           "decision": "exported",
+          "interface_id": "change:iface:1",
           "kind": "authenticated_web",
           "reason": "validated_public_https_url",
           "url": "https://ridge-cycles.example/service/manage"
@@ -75,7 +83,9 @@
       "exclusion_reasons": [],
       "interface_traces": [
         {
+          "candidate_index": 0,
           "decision": "exported",
+          "interface_id": "cancel:iface:0",
           "kind": "existing_api",
           "reason": "validated_public_https_url",
           "url": "https://api.ridge-cycles.example/v1/appointments/cancel"
@@ -97,6 +107,8 @@
   "poppy_adapter": {
     "adapter_name": "poppy",
     "auto_published": false,
+    "desk_poppy_sha256": "sha256:d2ee763994ffa44406ddd83b3aad39b2aa7ceb72685a56252925a62e1011a0b5",
+    "draft_generated": true,
     "field_mappings": [
       {
         "source_field": "merchant.name",
@@ -166,14 +178,14 @@
       "conflicts": [],
       "desk_origin": "https://desk.ridge-cycles.example",
       "draft_origin": "https://ridge-cycles.example",
-      "guidance": "ACT desk runs on a separate origin (https://desk.ridge-cycles.example) from the main site (https://ridge-cycles.example). Both origins may serve non-overlapping /.well-known/poppy.json files after owner review.",
+      "guidance": "ACT desk runs on a separate verified origin (https://desk.ridge-cycles.example) from the main site (https://ridge-cycles.example). Both origins may serve non-overlapping /.well-known/poppy.json files after owner review.",
       "status": "reconciled_with_act_desk"
     },
     "refusal_reasons": [],
     "status": "draft_generated"
   },
-  "profile_digest": "sha256:08a36af80fc314759ab1aeb2c6f297a492c2b627ab41f28bc26eb770b41eaf41",
-  "public_profile_digest": "sha256:75c23d647280f1e664649ac9b88fa454e85b0818627400b1bdba9f7a9fb2fe07",
+  "profile_digest": "sha256:4d5723b189f4f8641204f9c21a6870c7866fba592974bdf626eace17f50f87f8",
+  "public_profile_digest": "sha256:2325531f9e8cdc391d7d0b2ca517418de0d92f84bdd298d6ebd64e9886695fe3",
   "redactions": [],
   "source_inputs": {
     "bridge.json": {
@@ -182,7 +194,7 @@
     },
     "decisions.json": {
       "present": true,
-      "sha256": "sha256:6c832591c16a1ac36e6c8b4a4857fcf3c0c281f769f6edc29a8276bf4133f328"
+      "sha256": "sha256:bee072748ef947c222bcedd91d1aaa052c9d55683aca4b17471385f3e7a98d77"
     },
     "disclosure-approvals.json": {
       "present": true,
@@ -190,7 +202,7 @@
     },
     "inventory.json": {
       "present": true,
-      "sha256": "sha256:484e1179c9189abdcbeedf3d4cbfdd26467aa9b592cfc26886728eb3cf4c973b"
+      "sha256": "sha256:6051c36e26d3d6187eb9302957f7147755c7e1f5a773cc5068f1d39189a1ac52"
     },
     "map.json": {
       "present": true,

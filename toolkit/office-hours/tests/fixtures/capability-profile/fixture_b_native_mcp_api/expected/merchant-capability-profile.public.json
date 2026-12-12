@@ -1,6 +1,7 @@
 {
   "artifact_guarantee": "spec_valid_declaration_only_not_runtime_proof",
   "artifact_kind": "public_capability_profile",
+  "artifact_sensitivity": "public_approved_projection",
   "journeys": [
     {
       "interfaces": [
@@ -66,8 +67,8 @@
       "source_evidence": [
         {
           "evidence_id": "EV-A-01-INV",
-          "ref": "A-01 (https://ridge-cycles.example/docs/api#mcp-book, https://ridge-cycles.example/service/book#form)",
-          "source_digest": "sha256:484e1179c9189abdcbeedf3d4cbfdd26467aa9b592cfc26886728eb3cf4c973b",
+          "ref": "A-01 (https://ridge-cycles.example/mcp#book, https://ridge-cycles.example/docs/api#mcp-book, https://ridge-cycles.example/service/book#form)",
+          "source_digest": "sha256:6051c36e26d3d6187eb9302957f7147755c7e1f5a773cc5068f1d39189a1ac52",
           "source_file": "inventory.json",
           "summary": "Book a bicycle tune-up (who=signed-in customer, reached_today=api, confidence=documented)."
         },
@@ -81,9 +82,9 @@
         {
           "evidence_id": "EV-DEC-OH-09",
           "ref": "OH-09 (status=decided)",
-          "source_digest": "sha256:6c832591c16a1ac36e6c8b4a4857fcf3c0c281f769f6edc29a8276bf4133f328",
+          "source_digest": "sha256:bee072748ef947c222bcedd91d1aaa052c9d55683aca4b17471385f3e7a98d77",
           "source_file": "decisions.json",
-          "summary": "Booking, rescheduling, and cancellation mutate service_appointment records; payment is collected in-shop at pickup. Note: A-01 creates a tune-up booking, A-02 moves an existing booking, and A-03 cancels an existing booking; each requires explicit customer confirmation of exact terms."
+          "summary": "Booking, rescheduling, and cancellation mutate service_appointment records; payment is collected in-shop at pickup."
         },
         {
           "evidence_id": "EV-BRIDGE-NB-A-01",
@@ -167,8 +168,8 @@
       "source_evidence": [
         {
           "evidence_id": "EV-A-02-INV",
-          "ref": "A-02 (https://ridge-cycles.example/docs/api#mcp-change, https://ridge-cycles.example/service/manage#reschedule)",
-          "source_digest": "sha256:484e1179c9189abdcbeedf3d4cbfdd26467aa9b592cfc26886728eb3cf4c973b",
+          "ref": "A-02 (https://ridge-cycles.example/mcp#change, https://ridge-cycles.example/docs/api#mcp-change, https://ridge-cycles.example/service/manage#reschedule)",
+          "source_digest": "sha256:6051c36e26d3d6187eb9302957f7147755c7e1f5a773cc5068f1d39189a1ac52",
           "source_file": "inventory.json",
           "summary": "Reschedule a bicycle tune-up (who=signed-in customer, reached_today=api, confidence=documented)."
         },
@@ -182,9 +183,9 @@
         {
           "evidence_id": "EV-DEC-OH-09",
           "ref": "OH-09 (status=decided)",
-          "source_digest": "sha256:6c832591c16a1ac36e6c8b4a4857fcf3c0c281f769f6edc29a8276bf4133f328",
+          "source_digest": "sha256:bee072748ef947c222bcedd91d1aaa052c9d55683aca4b17471385f3e7a98d77",
           "source_file": "decisions.json",
-          "summary": "Booking, rescheduling, and cancellation mutate service_appointment records; payment is collected in-shop at pickup. Note: A-01 creates a tune-up booking, A-02 moves an existing booking, and A-03 cancels an existing booking; each requires explicit customer confirmation of exact terms."
+          "summary": "Booking, rescheduling, and cancellation mutate service_appointment records; payment is collected in-shop at pickup."
         },
         {
           "evidence_id": "EV-BRIDGE-NB-A-02",
@@ -256,8 +257,8 @@
       "source_evidence": [
         {
           "evidence_id": "EV-A-03-INV",
-          "ref": "A-03 (https://ridge-cycles.example/docs/api#rest-cancel)",
-          "source_digest": "sha256:484e1179c9189abdcbeedf3d4cbfdd26467aa9b592cfc26886728eb3cf4c973b",
+          "ref": "A-03 (https://api.ridge-cycles.example/v1/appointments/cancel#cancel, https://ridge-cycles.example/docs/api#rest-cancel)",
+          "source_digest": "sha256:6051c36e26d3d6187eb9302957f7147755c7e1f5a773cc5068f1d39189a1ac52",
           "source_file": "inventory.json",
           "summary": "Cancel a bicycle tune-up (who=signed-in customer, reached_today=api, confidence=documented)."
         },
@@ -271,9 +272,9 @@
         {
           "evidence_id": "EV-DEC-OH-09",
           "ref": "OH-09 (status=decided)",
-          "source_digest": "sha256:6c832591c16a1ac36e6c8b4a4857fcf3c0c281f769f6edc29a8276bf4133f328",
+          "source_digest": "sha256:bee072748ef947c222bcedd91d1aaa052c9d55683aca4b17471385f3e7a98d77",
           "source_file": "decisions.json",
-          "summary": "Booking, rescheduling, and cancellation mutate service_appointment records; payment is collected in-shop at pickup. Note: A-01 creates a tune-up booking, A-02 moves an existing booking, and A-03 cancels an existing booking; each requires explicit customer confirmation of exact terms."
+          "summary": "Booking, rescheduling, and cancellation mutate service_appointment records; payment is collected in-shop at pickup."
         },
         {
           "evidence_id": "EV-BRIDGE-NB-A-03",
@@ -301,13 +302,6 @@
       "phone": "+1-555-0142",
       "url": "https://ridge-cycles.example/contact"
     },
-    "desk_discovery": {
-      "bridge_open_blocking": [],
-      "bridge_present": true,
-      "desk_mcp_url": "https://desk.ridge-cycles.example/mcp",
-      "desk_origin": "https://desk.ridge-cycles.example",
-      "has_act_desk": true
-    },
     "name": "Ridge Cycles",
     "origin": "https://ridge-cycles.example",
     "read_at": "Ridge Cycles API and MCP guide, 2026-12-09",
@@ -321,7 +315,7 @@
     },
     "decisions.json": {
       "present": true,
-      "sha256": "sha256:6c832591c16a1ac36e6c8b4a4857fcf3c0c281f769f6edc29a8276bf4133f328"
+      "sha256": "sha256:bee072748ef947c222bcedd91d1aaa052c9d55683aca4b17471385f3e7a98d77"
     },
     "disclosure-approvals.json": {
       "present": true,
@@ -329,7 +323,7 @@
     },
     "inventory.json": {
       "present": true,
-      "sha256": "sha256:484e1179c9189abdcbeedf3d4cbfdd26467aa9b592cfc26886728eb3cf4c973b"
+      "sha256": "sha256:6051c36e26d3d6187eb9302957f7147755c7e1f5a773cc5068f1d39189a1ac52"
     },
     "map.json": {
       "present": true,

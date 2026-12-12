@@ -17,6 +17,7 @@
       "action": "Book a bicycle tune-up",
       "who": "signed-in customer",
       "where": [
+        "https://ridge-cycles.example/mcp#book",
         "https://ridge-cycles.example/docs/api#mcp-book",
         "https://ridge-cycles.example/service/book#form"
       ],
@@ -40,6 +41,7 @@
       "action": "Reschedule a bicycle tune-up",
       "who": "signed-in customer",
       "where": [
+        "https://ridge-cycles.example/mcp#change",
         "https://ridge-cycles.example/docs/api#mcp-change",
         "https://ridge-cycles.example/service/manage#reschedule"
       ],
@@ -63,6 +65,7 @@
       "action": "Cancel a bicycle tune-up",
       "who": "signed-in customer",
       "where": [
+        "https://api.ridge-cycles.example/v1/appointments/cancel#cancel",
         "https://ridge-cycles.example/docs/api#rest-cancel"
       ],
       "reads": [

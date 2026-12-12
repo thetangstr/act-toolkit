@@ -1,6 +1,7 @@
 {
   "artifact_guarantee": "spec_valid_declaration_only_not_runtime_proof",
   "artifact_kind": "public_capability_profile",
+  "artifact_sensitivity": "public_approved_projection",
   "journeys": [
     {
       "interfaces": [
@@ -72,7 +73,7 @@
           "ref": "OH-09 (status=decided)",
           "source_digest": "sha256:7459fc97da0fd2b9bb971751ee8834d483b4b71bb8f5a78b6aa5dba8e6344284",
           "source_file": "decisions.json",
-          "summary": "Booking happens on the signed-in web portal; reschedule behavior is unconfirmed; cancellations are staff-only. Note: Booking stays on the signed-in web portal, reschedule rules are still unknown, and cancellations go to front-desk staff (internal audit note: never reuse header Authorization: [REDACTED_SECRET])."
+          "summary": "Booking happens on the signed-in web portal; reschedule behavior is unconfirmed; cancellations are staff-only."
         }
       ],
       "status": "supported",
@@ -134,7 +135,7 @@
           "ref": "OH-09 (status=decided)",
           "source_digest": "sha256:7459fc97da0fd2b9bb971751ee8834d483b4b71bb8f5a78b6aa5dba8e6344284",
           "source_file": "decisions.json",
-          "summary": "Booking happens on the signed-in web portal; reschedule behavior is unconfirmed; cancellations are staff-only. Note: Booking stays on the signed-in web portal, reschedule rules are still unknown, and cancellations go to front-desk staff (internal audit note: never reuse header Authorization: [REDACTED_SECRET])."
+          "summary": "Booking happens on the signed-in web portal; reschedule behavior is unconfirmed; cancellations are staff-only."
         }
       ],
       "status": "unknown",
@@ -210,7 +211,7 @@
           "ref": "OH-09 (status=decided)",
           "source_digest": "sha256:7459fc97da0fd2b9bb971751ee8834d483b4b71bb8f5a78b6aa5dba8e6344284",
           "source_file": "decisions.json",
-          "summary": "Booking happens on the signed-in web portal; reschedule behavior is unconfirmed; cancellations are staff-only. Note: Booking stays on the signed-in web portal, reschedule rules are still unknown, and cancellations go to front-desk staff (internal audit note: never reuse header Authorization: [REDACTED_SECRET])."
+          "summary": "Booking happens on the signed-in web portal; reschedule behavior is unconfirmed; cancellations are staff-only."
         }
       ],
       "status": "intentional_human_handoff",
@@ -223,13 +224,6 @@
       "hours": "Mon-Sun 09:00-20:00 local time",
       "phone": "+1-555-0199",
       "url": "https://cedar-spa.example/contact"
-    },
-    "desk_discovery": {
-      "bridge_open_blocking": [],
-      "bridge_present": false,
-      "desk_mcp_url": null,
-      "desk_origin": null,
-      "has_act_desk": false
     },
     "name": "Cedar Spa",
     "origin": "https://cedar-spa.example",

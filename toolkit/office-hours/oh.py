@@ -1121,15 +1121,19 @@ def parse_args():
     val_profile_cmd.add_argument("path", type=Path, metavar="PATH")
     val_profile_cmd.add_argument("--public", action="store_true",
                                  help="enforce strict fail-closed public capability profile rules")
+    val_profile_cmd.add_argument("--verification-result", type=Path, metavar="PATH",
+                                 help="optional external verification-result.json bound to this profile")
 
     export_cmd = commands.add_parser("export-profile")
     export_cmd.add_argument("directory", type=Path, metavar="DIR")
     export_cmd.add_argument("--profile", type=Path, metavar="PATH",
-                            help="existing capability-profile.json (default: build fresh from DIR)")
+                            help="optional cached capability-profile.json (verified for exact agreement with rebuilt profile)")
     export_cmd.add_argument("--approvals", type=Path, metavar="PATH",
                             help="explicit merchant disclosure-approvals.json (default: DIR/disclosure-approvals.json)")
     export_cmd.add_argument("--desk-poppy", type=Path, metavar="PATH",
                             help="optional ACT desk /.well-known/poppy.json snapshot for reconciliation")
+    export_cmd.add_argument("--verification-result", type=Path, metavar="PATH",
+                            help="optional external verification-result.json bound to this profile")
     export_cmd.add_argument("--out-dir", type=Path, metavar="DIR",
                             help="directory for exported files (default: DIR/exports)")
     export_cmd.add_argument("--business-root", type=Path, metavar="PATH",
@@ -1176,25 +1180,62 @@ def main():
         elif args.command == "validate-profile":
             cp = _load_profile_module()
             data = cp.read_json_strict(args.path)
-            for err in cp.validate_capability_profile(data, public=args.public):
+            verification_result = (
+                cp.read_json_strict(args.verification_result)
+                if args.verification_result is not None
+                else None
+            )
+            for err in cp.validate_capability_profile(
+                data, public=args.public, verification_result=verification_result
+            ):
                 checks.fault(args.path.name, "", err)
         elif args.command == "export-profile":
             cp = _load_profile_module()
             directory = args.directory
-            if args.profile is not None:
-                internal_profile = cp.read_json_strict(args.profile)
-                for err in cp.validate_capability_profile(internal_profile, public=False):
+            bank = {row["id"]: row for row in read_json(HERE / "questions.json")}
+            root = (args.business_root or directory.absolute().parent).resolve()
+            validate(directory, "map", bank, root, checks)
+            verification_result = (
+                cp.read_json_strict(args.verification_result)
+                if args.verification_result is not None
+                else None
+            )
+            fresh_profile = None
+            build_audit = None
+            if not checks.errors:
+                fresh_profile, _notes, build_audit = cp.build_capability_profile_with_audit(
+                    directory, approvals_path=args.approvals
+                )
+                for err in cp.validate_capability_profile(
+                    fresh_profile, public=False, verification_result=verification_result
+                ):
+                    checks.fault("capability-profile.json", "", err)
+            if not checks.errors and args.profile is not None:
+                cached_profile = cp.read_json_strict(args.profile)
+                for err in cp.validate_capability_profile(
+                    cached_profile, public=False, verification_result=verification_result
+                ):
                     checks.fault(args.profile.name, "", err)
-            else:
-                bank = {row["id"]: row for row in read_json(HERE / "questions.json")}
-                root = (args.business_root or directory.absolute().parent).resolve()
-                validate(directory, "map", bank, root, checks)
-                internal_profile = None
-                if not checks.errors:
-                    internal_profile, _notes = cp.build_capability_profile(directory, approvals_path=args.approvals)
-            if not checks.errors and internal_profile is not None:
-                desk_poppy = cp.read_json_strict(args.desk_poppy) if args.desk_poppy is not None else None
-                bundle = cp.export_capability_profile(internal_profile, desk_poppy=desk_poppy)
+                if not checks.errors and cp.canonical_json(cached_profile) != cp.canonical_json(fresh_profile):
+                    checks.fault(
+                        args.profile.name,
+                        "",
+                        "cached profile does not match current validated inputs and disclosure approvals; "
+                        "rebuild the profile before exporting",
+                    )
+            if not checks.errors and fresh_profile is not None:
+                desk_poppy = None
+                desk_poppy_sha256 = None
+                if args.desk_poppy is not None:
+                    desk_poppy_sha256 = cp.sha256_bytes(args.desk_poppy.read_bytes())
+                    desk_poppy = cp.read_json_strict(args.desk_poppy)
+                bundle = cp.export_capability_profile(
+                    fresh_profile,
+                    desk_poppy=desk_poppy,
+                    desk_poppy_sha256=desk_poppy_sha256,
+                    build_audit=build_audit,
+                    verification_result=verification_result,
+                )
                 out_dir = args.out_dir or (directory / "exports")
                 cp.write_export_bundle(out_dir, bundle)
         elif args.command == "validate-verification":

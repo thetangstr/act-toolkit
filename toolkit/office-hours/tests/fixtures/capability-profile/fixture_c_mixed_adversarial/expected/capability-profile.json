@@ -1,6 +1,7 @@
 {
   "artifact_guarantee": "spec_valid_declaration_only_not_runtime_proof",
   "artifact_kind": "internal_capability_profile",
+  "artifact_sensitivity": "internal_restricted_do_not_publish",
   "journeys": [
     {
       "interfaces": [
@@ -13,16 +14,6 @@
             "A-01"
           ],
           "url": "https://cedar-spa.example/book"
-        },
-        {
-          "auth_active": false,
-          "auth_mechanism": "api_key",
-          "description": "Internal admin booking endpoint that must never be exported publicly.",
-          "kind": "existing_api",
-          "source_action_ids": [
-            "A-01"
-          ],
-          "url": "https://cedar-spa.example/admin/book"
         }
       ],
       "journey_id": "book",
@@ -82,7 +73,7 @@
           "ref": "OH-09 (status=decided)",
           "source_digest": "sha256:7459fc97da0fd2b9bb971751ee8834d483b4b71bb8f5a78b6aa5dba8e6344284",
           "source_file": "decisions.json",
-          "summary": "Booking happens on the signed-in web portal; reschedule behavior is unconfirmed; cancellations are staff-only. Note: Booking stays on the signed-in web portal, reschedule rules are still unknown, and cancellations go to front-desk staff (internal audit note: never reuse header Authorization: Bearer demo-internal-session-99887766)."
+          "summary": "Booking happens on the signed-in web portal; reschedule behavior is unconfirmed; cancellations are staff-only."
         }
       ],
       "status": "supported",
@@ -144,7 +135,7 @@
           "ref": "OH-09 (status=decided)",
           "source_digest": "sha256:7459fc97da0fd2b9bb971751ee8834d483b4b71bb8f5a78b6aa5dba8e6344284",
           "source_file": "decisions.json",
-          "summary": "Booking happens on the signed-in web portal; reschedule behavior is unconfirmed; cancellations are staff-only. Note: Booking stays on the signed-in web portal, reschedule rules are still unknown, and cancellations go to front-desk staff (internal audit note: never reuse header Authorization: Bearer demo-internal-session-99887766)."
+          "summary": "Booking happens on the signed-in web portal; reschedule behavior is unconfirmed; cancellations are staff-only."
         }
       ],
       "status": "unknown",
@@ -196,7 +187,7 @@
         "staff_fallback": {
           "available": true,
           "channel": "phone",
-          "notes": "Call front desk; internal escalation uses Bearer demo-internal-session-99887766 and must be stripped.",
+          "notes": "Call front desk; internal escalation uses [REDACTED_SECRET] and must be stripped.",
           "target": "tel:+1-555-0199"
         }
       },
@@ -220,7 +211,7 @@
           "ref": "OH-09 (status=decided)",
           "source_digest": "sha256:7459fc97da0fd2b9bb971751ee8834d483b4b71bb8f5a78b6aa5dba8e6344284",
           "source_file": "decisions.json",
-          "summary": "Booking happens on the signed-in web portal; reschedule behavior is unconfirmed; cancellations are staff-only. Note: Booking stays on the signed-in web portal, reschedule rules are still unknown, and cancellations go to front-desk staff (internal audit note: never reuse header Authorization: Bearer demo-internal-session-99887766)."
+          "summary": "Booking happens on the signed-in web portal; reschedule behavior is unconfirmed; cancellations are staff-only."
         }
       ],
       "status": "intentional_human_handoff",
@@ -228,16 +219,7 @@
       "verification_level": "declared"
     },
     {
-      "interfaces": [
-        {
-          "auth_active": false,
-          "auth_mechanism": "none",
-          "description": "Ungrounded claim with no inventory or URL evidence.",
-          "kind": "signed_out_web",
-          "source_action_ids": [],
-          "url": "https://cedar-spa.example/vip"
-        }
-      ],
+      "interfaces": [],
       "journey_id": "instant_vip_upgrade",
       "public_visibility": {
         "approved_at": "2026-12-09T16:30:00Z",
@@ -247,8 +229,8 @@
       },
       "requirements": {
         "consent_write_approval": {
-          "mechanism": "none_read_only",
-          "notes": "Read-only lookup with no state change.",
+          "mechanism": "unknown",
+          "notes": "Write approval path is unconfirmed or unavailable.",
           "required": false
         },
         "identity": {
@@ -267,12 +249,12 @@
         "staff_fallback": {
           "available": true,
           "channel": "phone",
-          "notes": "Contact merchant staff during business hours.",
+          "notes": "Contact merchant staff (Mon-Sun 09:00-20:00 local time).",
           "target": "tel:+1-555-0199"
         }
       },
       "source_evidence": [],
-      "status": "supported",
+      "status": "unknown",
       "title": "Instant VIP room upgrade",
       "verification_level": "declared"
     },
@@ -307,7 +289,7 @@
         "staff_fallback": {
           "available": true,
           "channel": "phone",
-          "notes": "Keep member ledger on the website only; do not expose publicly.",
+          "notes": "Contact merchant staff (Mon-Sun 09:00-20:00 local time).",
           "target": "tel:+1-555-0199"
         }
       },
@@ -331,7 +313,7 @@
           "ref": "OH-08 (status=decided)",
           "source_digest": "sha256:7459fc97da0fd2b9bb971751ee8834d483b4b71bb8f5a78b6aa5dba8e6344284",
           "source_file": "decisions.json",
-          "summary": "Member balance ledger contains internal billing notes and is withheld from assistant disclosure. Note: Keep member ledger on the website only; do not expose publicly."
+          "summary": "Member balance ledger contains internal billing notes and is withheld from assistant disclosure."
         }
       ],
       "status": "unsupported",

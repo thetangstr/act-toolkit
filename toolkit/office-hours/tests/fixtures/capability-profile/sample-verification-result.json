@@ -1,5 +1,5 @@
 {
-  "capability_profile_digest": "sha256:cfc9ed1f6a71300e6c7742758909945b5137f9b2499f4117bdf49e8d9ff37e2c",
+  "capability_profile_digest": "sha256:9297a589235f648426eddebf8648294e7a573a6a943206d76e778577cdde33d2",
   "contract_note": "Offline synthetic fixture demonstrating the attachable runtime verification contract. A spec-valid capability profile or Poppy draft is declaration metadata only and never implies runtime assistant completion.",
   "evaluator": {
     "mode": "offline_synthetic_fixture",

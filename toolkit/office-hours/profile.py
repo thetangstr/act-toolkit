@@ -9,26 +9,38 @@ from __future__ import annotations
 from copy import deepcopy
 from datetime import datetime
 import hashlib
-import ipaddress
 import json
 from pathlib import Path
 import re
 from tempfile import NamedTemporaryFile
 from typing import Any
-from urllib.parse import urlsplit
 
 from adapters import AdapterResult
-from adapters.poppy import (
+from adapters.poppy import PoppyAdapter
+from adapters.url_safety import (
     CREDENTIAL_QUERY_KEYS,
+    EMAIL_RE,
     PRIVATE_HOST_SUFFIXES,
     PRIVATE_PATH_SEGMENTS,
-    PoppyAdapter,
+    SAFE_EMAIL_DOMAINS,
+    SECRET_PATTERNS,
+    TEL_RE,
+    canonical_host_and_path,
+    find_disallowed_emails,
+    find_text_secrets,
+    find_unsafe_embedded_urls,
     normalize_public_origin,
+    normalize_public_url,
+    redact_unsafe_embedded_urls,
+    validate_public_url,
 )
 
 SCHEMA_VERSION = "1.0"
 ARTIFACT_GUARANTEE = "spec_valid_declaration_only_not_runtime_proof"
 ARTIFACT_KINDS = ("internal_capability_profile", "public_capability_profile")
+INTERNAL_SENSITIVITY = "internal_restricted_do_not_publish"
+PUBLIC_SENSITIVITY = "public_approved_projection"
+ARTIFACT_SENSITIVITIES = (INTERNAL_SENSITIVITY, PUBLIC_SENSITIVITY)
 JOURNEY_STATUSES = ("supported", "unsupported", "unknown", "intentional_human_handoff")
 INTERFACE_KINDS = (
     "signed_out_web",
@@ -84,34 +96,25 @@ MATERIAL_TERM_KEYS = (
 JOURNEY_ID_RE = re.compile(r"^[a-z][a-z0-9_-]*$")
 SHA256_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-TEL_RE = re.compile(r"^tel:\+?[0-9][0-9\-() ]{5,24}$")
-EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+)")
-SAFE_EMAIL_DOMAINS = frozenset({"example.com", "example.test"})
 
-# Patterns constructed without literal provider secrets or PEM headers so static
-# repository hygiene checks never false-positive on this source file.
-SECRET_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
-    ("pem_block", re.compile(r"-{5}BEGIN [A-Z0-9][A-Z0-9 -]*-{5}[\s\S]*?-{5}END [A-Z0-9][A-Z0-9 -]*-{5}")),
-    ("pem_header", re.compile(r"-{5}BEGIN [A-Z0-9][A-Z0-9 -]*-{5}")),
-    ("jwt_token", re.compile(r"\b" + "ey" + r"J[A-Za-z0-9_-]{4,}\.[A-Za-z0-9_-]{4,}\.[A-Za-z0-9_-]*")),
-    (
-        "provider_secret",
-        re.compile(
-            r"\b(?:(?:[srp]k_(?:live|test)_|sk-(?:proj-|ant-|svcacct-)?|gh[pousr]_|"
-            r"github_pat_|glpat-|xox[baprs]-|xapp-|npm_|hf_|AIza)[A-Za-z0-9_-]{8,}|"
-            r"(?:AKIA|ASIA)[A-Z0-9]{16})\b"
-        ),
-    ),
-    ("bearer_token", re.compile(r"\bBearer\s+[A-Za-z0-9._~+/=-]{8,}\b", re.IGNORECASE)),
-    (
-        "credential_assignment",
-        re.compile(
-            r"\b(?:api_key|apikey|access_token|auth_token|client_secret|secret_key|password|token)"
-            r"\s*[:=]\s*['\"]?[A-Za-z0-9._~+/=-]{6,}['\"]?",
-            re.IGNORECASE,
-        ),
-    ),
-)
+_STATUS_LABELS = {
+    "supported": "Available",
+    "intentional_human_handoff": "Handled by staff",
+    "unsupported": "Not available",
+    "unknown": "Unconfirmed (unknown)",
+}
+_VERIFICATION_LABELS = {
+    "declared": "merchant declaration",
+    "observed": "observed in merchant documentation or site",
+    "independently_completed": "independently verified",
+}
+_INTERFACE_KIND_LABELS = {
+    "signed_out_web": "Public web page",
+    "authenticated_web": "Signed-in web page",
+    "existing_api": "REST API",
+    "existing_mcp": "MCP server",
+    "staff_handoff": "Staff contact",
+}
 
 
 def canonical_json(data: Any) -> str:
@@ -125,6 +128,12 @@ def sha256_bytes(payload: bytes) -> str:
 
 def sha256_json(data: Any) -> str:
     return sha256_bytes(canonical_json(data).encode("utf-8"))
+
+
+def opaque_url_digest(url: Any) -> str:
+    """Return a short opaque SHA-256 prefix without disclosing host, path, or query."""
+    text = url if isinstance(url, str) else ""
+    return "sha256:" + hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]
 
 
 def read_json_strict(path: Path) -> Any:
@@ -151,6 +160,15 @@ def _nonempty_str(value: Any) -> bool:
     return isinstance(value, str) and bool(value.strip())
 
 
+def _require_bool(value: Any, field: str, *, default: bool | None = None) -> bool:
+    """Enforce strict Python boolean type (rejecting strings like 'false' or ints 0/1)."""
+    if value is None and default is not None:
+        return default
+    if type(value) is not bool:
+        raise ValueError(f"{field}: expected boolean (true or false), got {type(value).__name__}")
+    return value
+
+
 def _is_iso_datetime(value: Any) -> bool:
     if not _nonempty_str(value):
         return False
@@ -161,96 +179,12 @@ def _is_iso_datetime(value: Any) -> bool:
     return parsed.utcoffset() is not None
 
 
-def _is_private_or_local_host(host: str) -> bool:
-    lowered = host.rstrip(".").lower()
-    if lowered in ("localhost", "0.0.0.0", "::", "::1"):
-        return True
-    if any(lowered.endswith(suffix) for suffix in PRIVATE_HOST_SUFFIXES):
-        return True
-    try:
-        addr = ipaddress.ip_address(lowered)
-    except ValueError:
-        return "." not in lowered
-    return (
-        addr.is_loopback
-        or addr.is_private
-        or addr.is_link_local
-        or addr.is_multicast
-        or addr.is_reserved
-        or addr.is_unspecified
-    )
-
-
-def validate_public_url(url: Any, *, allow_tel: bool = False) -> tuple[bool, str]:
-    """Validate that a public interface URL is safe for external publication."""
-    if not _nonempty_str(url) or re.search(r"\s", url):
-        return False, "invalid_or_blank_url"
-    if allow_tel and url.startswith("tel:"):
-        return (True, "validated_tel_target") if TEL_RE.fullmatch(url) else (False, "invalid_tel_target")
-    parts = urlsplit(url)
-    if parts.scheme.lower() != "https":
-        return False, "rejected_non_https_url"
-    if parts.username or parts.password:
-        return False, "rejected_url_userinfo"
-    host = (parts.hostname or "").lower()
-    if not host or _is_private_or_local_host(host):
-        return False, "rejected_private_or_local_host"
-    try:
-        _ = parts.port
-    except ValueError:
-        return False, "rejected_invalid_port"
-    segments = [seg.lower() for seg in parts.path.split("/") if seg]
-    if any(seg in PRIVATE_PATH_SEGMENTS for seg in segments):
-        return False, "rejected_private_or_admin_path"
-    if parts.query:
-        for pair in parts.query.split("&"):
-            key = pair.split("=", 1)[0].strip().lower()
-            if key in CREDENTIAL_QUERY_KEYS:
-                return False, "rejected_credential_query_param"
-    if find_text_secrets(url):
-        return False, "rejected_secret_in_url"
-    return True, "validated_public_https_url"
-
-
-def redact_url_for_trace(url: Any) -> str:
-    """Return a safe, redacted representation of a rejected URL for audit traces."""
-    if not isinstance(url, str) or not url.strip():
-        return "[REDACTED_EMPTY_URL]"
-    parts = urlsplit(url)
-    host = (parts.hostname or "").lower()
-    if not host or _is_private_or_local_host(host) or parts.scheme.lower() != "https":
-        return "[REDACTED_PRIVATE_OR_NON_HTTPS_URL]"
-    return f"https://{host}/[REDACTED_REJECTED_PATH]"
-
-
-def find_text_secrets(text: str) -> list[str]:
-    """Return secret rule names matched inside text."""
-    if not isinstance(text, str):
-        return []
-    matched: list[str] = []
-    for name, pattern in SECRET_PATTERNS:
-        if pattern.search(text):
-            matched.append(name)
-    return matched
-
-
-def find_disallowed_emails(text: str) -> list[str]:
-    if not isinstance(text, str):
-        return []
-    found: list[str] = []
-    for match in EMAIL_RE.finditer(text):
-        domain = match.group(1).lower()
-        if domain not in SAFE_EMAIL_DOMAINS:
-            found.append(match.group(0))
-    return found
-
-
 def scan_and_redact_text(
     text: str,
     field_path: str,
     redactions: list[dict[str, str]],
 ) -> str:
-    """Strip secrets/tokens and unapproved emails before public export."""
+    """Strip secrets/tokens, unapproved emails, and embedded unsafe URLs."""
     result = text
     for name, pattern in SECRET_PATTERNS:
         if pattern.search(result):
@@ -273,7 +207,72 @@ def scan_and_redact_text(
         return "[REDACTED_EMAIL]"
 
     result = EMAIL_RE.sub(_replace_email, result)
+    result = redact_unsafe_embedded_urls(result, field_path, redactions)
     return result
+
+
+def _validate_consumed_bridge(bridge: dict[str, Any]) -> None:
+    """Strictly validate bridge.json fields consumed by capability profile and reconciliation."""
+    if bridge.get("bridge_version") != 1:
+        raise ValueError("bridge.json: /bridge_version must be 1")
+    business = bridge.get("business")
+    if not isinstance(business, dict) or not _nonempty_str(business.get("name")):
+        raise ValueError("bridge.json: /business.name must be a non-empty string")
+    if type(business.get("test_business")) is not bool:
+        raise ValueError("bridge.json: /business.test_business must be a boolean")
+    if bridge.get("implementation") not in ("in_app", "adapter"):
+        raise ValueError("bridge.json: /implementation must be 'in_app' or 'adapter'")
+    if not isinstance(bridge.get("signin"), dict):
+        raise ValueError("bridge.json: /signin must be an object")
+    ops = bridge.get("operations")
+    if not isinstance(ops, list):
+        raise ValueError("bridge.json: /operations must be an array")
+    for idx, op in enumerate(ops):
+        if not isinstance(op, dict) or not _nonempty_str(op.get("name")) or not _nonempty_str(op.get("status")):
+            raise ValueError(f"bridge.json: /operations/{idx} must be an object with name and status")
+        if not isinstance(op.get("from_actions"), list):
+            raise ValueError(f"bridge.json: /operations/{idx}/from_actions must be an array")
+        if "existing_code" in op and not isinstance(op.get("existing_code"), list):
+            raise ValueError(f"bridge.json: /operations/{idx}/existing_code must be an array")
+    not_built = bridge.get("not_built")
+    if not isinstance(not_built, list):
+        raise ValueError("bridge.json: /not_built must be an array")
+    for idx, nb in enumerate(not_built):
+        if not isinstance(nb, dict) or not _nonempty_str(nb.get("action")) or not _nonempty_str(nb.get("mark")):
+            raise ValueError(f"bridge.json: /not_built/{idx} must be an object with action and mark")
+    open_blocking = bridge.get("open_blocking")
+    if not isinstance(open_blocking, list) or not all(_nonempty_str(item) for item in open_blocking):
+        raise ValueError("bridge.json: /open_blocking must be an array of non-empty strings")
+
+
+def _load_survey_endpoints(directory: Path) -> set[tuple[str, str]]:
+    """Extract canonical (domain, path) endpoints grounded in survey/findings.jsonl if present."""
+    endpoints: set[tuple[str, str]] = set()
+    findings_path = directory / "survey" / "findings.jsonl"
+    if not findings_path.is_file():
+        return endpoints
+    for line in findings_path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            row = json.loads(line)
+        except ValueError:
+            continue
+        if not isinstance(row, dict):
+            continue
+        candidates: list[str] = []
+        for key in ("url", "endpoint", "source", "where"):
+            val = row.get(key)
+            if isinstance(val, str):
+                candidates.append(val)
+            elif isinstance(val, list):
+                candidates.extend(item for item in val if isinstance(item, str))
+        for item in candidates:
+            hp = canonical_host_and_path(item.strip())
+            if hp is not None:
+                endpoints.add(hp)
+    return endpoints
 
 
 def _journey_sort_key(journey_id: str) -> tuple[int, str]:
@@ -306,6 +305,196 @@ def _default_interface_kind(action_row: dict[str, Any]) -> str:
     return "authenticated_web"
 
 
+def _is_auth_active_grounded(
+    kind: str,
+    auth_mechanism: str,
+    matched_actions: list[dict[str, Any]],
+    inventory_signin: dict[str, Any],
+    bridge: dict[str, Any] | None,
+) -> bool:
+    """Verify whether an auth_active=true claim is backed by inventory/bridge evidence."""
+    if kind in ("signed_out_web", "staff_handoff") or auth_mechanism in ("none", "staff_channel"):
+        return False
+    if not matched_actions:
+        return False
+    has_signed_in_action = any(a.get("who") == "signed-in customer" for a in matched_actions)
+    if not has_signed_in_action:
+        return False
+
+    method_text = str(inventory_signin.get("method") or "").lower()
+    signin_where = [w for w in (inventory_signin.get("where") or []) if _nonempty_str(w)]
+    can_grant_limited = inventory_signin.get("can_grant_limited_access") is True
+
+    if auth_mechanism == "oauth2":
+        return can_grant_limited and bool(signin_where) and ("oauth" in method_text)
+    if auth_mechanism == "api_key":
+        return (
+            can_grant_limited
+            and bool(signin_where)
+            and any(tok in method_text for tok in ("api key", "api_key", "token", "bearer"))
+        )
+    if auth_mechanism == "poppy_session":
+        return (
+            bridge is not None
+            and can_grant_limited
+            and not (bridge.get("open_blocking") or [])
+        )
+    if auth_mechanism == "session_cookie":
+        return (
+            kind == "authenticated_web"
+            and bool(signin_where)
+            and any(tok in method_text for tok in ("session", "cookie", "password", "login", "web", "email"))
+        )
+    return False
+
+
+def _collect_grounded_endpoints(
+    matched_actions: list[dict[str, Any]],
+    bridge: dict[str, Any] | None,
+    survey_endpoints: set[tuple[str, str]],
+) -> set[tuple[str, str]]:
+    """Collect canonical (domain, path) pairs grounded in inventory, bridge, or survey."""
+    grounded = set(survey_endpoints)
+    matched_ids = {a["id"] for a in matched_actions}
+    for action in matched_actions:
+        for ref in action.get("where") or []:
+            if isinstance(ref, str):
+                hp = canonical_host_and_path(ref.strip())
+                if hp is not None:
+                    grounded.add(hp)
+    if bridge is not None and matched_ids:
+        for op in bridge.get("operations") or []:
+            if isinstance(op, dict) and matched_ids & set(op.get("from_actions") or []):
+                for ref in op.get("existing_code") or []:
+                    if isinstance(ref, str):
+                        hp = canonical_host_and_path(ref.strip())
+                        if hp is not None:
+                            grounded.add(hp)
+    return grounded
+
+
+def _ground_interface(
+    raw_iface: dict[str, Any],
+    jid: str,
+    idx: int,
+    matched_actions: list[dict[str, Any]],
+    matched_marks: list[dict[str, Any]],
+    bridge: dict[str, Any] | None,
+    survey_endpoints: set[tuple[str, str]],
+    merchant_contact: dict[str, str],
+    inventory_signin: dict[str, Any],
+    redactions: list[dict[str, str]],
+    notes: list[str],
+) -> tuple[dict[str, Any] | None, dict[str, Any] | None]:
+    """Validate and ground one candidate interface -> (clean_interface, opaque_rejection_trace)."""
+    iface_id = f"{jid}:iface:{idx}"
+    kind = raw_iface.get("kind")
+    if kind not in INTERFACE_KINDS:
+        return None, {
+            "candidate_index": idx,
+            "interface_id": iface_id,
+            "kind": str(kind),
+            "decision": "rejected",
+            "reason": "invalid_interface_kind",
+        }
+
+    # Strict Python boolean validation (rejects "false", "true", 0, 1).
+    auth_active = _require_bool(
+        raw_iface.get("auth_active"),
+        f"journeys.{jid}.interfaces[{idx}].auth_active",
+        default=False,
+    )
+    auth_mech = raw_iface.get("auth_mechanism", "none")
+    if auth_mech not in AUTH_MECHANISMS:
+        raise ValueError(f"journeys.{jid}.interfaces[{idx}].auth_mechanism: invalid value {auth_mech!r}")
+
+    raw_url = raw_iface.get("url")
+    url_str = raw_url.strip() if _nonempty_str(raw_url) else None
+
+    def _reject(reason: str) -> tuple[None, dict[str, Any]]:
+        trace: dict[str, Any] = {
+            "candidate_index": idx,
+            "interface_id": iface_id,
+            "kind": kind,
+            "decision": "rejected",
+            "reason": reason,
+        }
+        if url_str is not None:
+            trace["url_sha256_prefix"] = opaque_url_digest(url_str)
+        return None, trace
+
+    # First check URL safety so admin/private/unsafe URLs are always flagged cleanly.
+    canon_url: str | None = None
+    if url_str is not None:
+        canon_url, url_reason = normalize_public_url(
+            url_str,
+            allow_tel=(kind == "staff_handoff"),
+            allow_fragment=False,
+        )
+        if canon_url is None:
+            return _reject(url_reason)
+    elif kind != "staff_handoff":
+        return _reject("missing_public_url_for_non_staff_interface")
+
+    # Interface must be grounded in at least one inventory action and allowed by map.json.
+    if not matched_actions:
+        return _reject("ungrounded_interface_no_inventory_action")
+    marks = {row.get("mark") for row in matched_marks}
+    if not marks or marks == {"not_offered"}:
+        return _reject("rejected_map_not_offered")
+
+    # Kind compatibility with inventory action channel/audience.
+    if kind in ("existing_mcp", "existing_api"):
+        if not any(a.get("reached_today") == "api" for a in matched_actions):
+            return _reject("ungrounded_interface_kind_mismatch")
+    elif kind == "signed_out_web":
+        if not any(a.get("reached_today") in ("page", "api") and a.get("who") == "anyone" for a in matched_actions):
+            return _reject("ungrounded_interface_kind_mismatch")
+    elif kind == "authenticated_web":
+        if not any(a.get("reached_today") in ("page", "api") and a.get("who") != "staff" for a in matched_actions):
+            return _reject("ungrounded_interface_kind_mismatch")
+    elif kind == "staff_handoff":
+        if not (any(a.get("reached_today") == "staff only" for a in matched_actions) or "hand_off" in marks):
+            return _reject("ungrounded_interface_kind_mismatch")
+
+    # Endpoint URL grounding per interface.
+    grounded_endpoints = _collect_grounded_endpoints(matched_actions, bridge, survey_endpoints)
+    if canon_url is not None:
+        if kind == "staff_handoff":
+            if canon_url.startswith("tel:"):
+                approved_phone = merchant_contact.get("phone")
+                if not approved_phone or canon_url != f"tel:{approved_phone}":
+                    return _reject("ungrounded_staff_contact_target")
+            else:
+                hp = canonical_host_and_path(canon_url)
+                contact_hp = canonical_host_and_path(merchant_contact["url"]) if merchant_contact.get("url") else None
+                if hp is None or (hp not in grounded_endpoints and hp != contact_hp):
+                    return _reject("ungrounded_interface_endpoint")
+        else:
+            hp = canonical_host_and_path(canon_url)
+            if hp is None or hp not in grounded_endpoints:
+                return _reject("ungrounded_interface_endpoint")
+
+    # Ground auth_active=true claim; fail closed / downgrade if ungrounded.
+    if auth_active and not _is_auth_active_grounded(kind, auth_mech, matched_actions, inventory_signin, bridge):
+        auth_active = False
+        notes.append(
+            f"auth_active_downgraded:{jid}:iface:{idx}: ungrounded {auth_mech} auth claim downgraded to false."
+        )
+
+    raw_desc = str(raw_iface.get("description") or f"{kind} interface for {jid}.").strip()
+    clean_desc = scan_and_redact_text(raw_desc, f"journeys.{jid}.interfaces[{idx}].description", redactions)
+
+    return {
+        "kind": kind,
+        "url": canon_url,
+        "description": clean_desc,
+        "auth_active": auth_active,
+        "auth_mechanism": auth_mech,
+        "source_action_ids": [a["id"] for a in matched_actions],
+    }, None
+
+
 def _derive_status(
     requested_status: str | None,
     matched_actions: list[dict[str, Any]],
@@ -318,17 +507,31 @@ def _derive_status(
         return "unknown"
     if any(dec.get("status") in ("open", "pending") for dec in referenced_decisions):
         return "unknown"
+
+    # Enforce map.json restrictions BEFORE requested_status so approvals cannot upgrade restricted journeys.
+    marks = {row.get("mark") for row in matched_marks}
+    if matched_actions:
+        if not marks:
+            return "unknown"
+        if marks == {"not_offered"}:
+            return "unsupported"
+        if "not_offered" in marks and requested_status == "supported":
+            return "unsupported"
+        if all(action.get("reached_today") == "staff only" or action.get("who") == "staff" for action in matched_actions):
+            if requested_status in ("intentional_human_handoff", "unsupported", "unknown"):
+                return requested_status
+            return "intentional_human_handoff"
+    else:
+        # No inventory actions: cannot claim supported or intentional_human_handoff.
+        if requested_status in ("unsupported", "unknown"):
+            return requested_status
+        return "unknown"
+
     if requested_status in JOURNEY_STATUSES:
-        if requested_status == "supported" and not matched_actions and not interfaces:
+        if requested_status == "supported" and not interfaces:
             return "unknown"
         return requested_status
-    if not matched_actions:
-        return "unknown"
-    marks = {row.get("mark") for row in matched_marks}
-    if marks == {"not_offered"}:
-        return "unsupported"
-    if all(action.get("reached_today") == "staff only" for action in matched_actions):
-        return "intentional_human_handoff"
+
     if interfaces and all(iface.get("kind") == "staff_handoff" for iface in interfaces):
         return "intentional_human_handoff"
     if any(iface.get("kind") in ("signed_out_web", "authenticated_web", "existing_api", "existing_mcp")
@@ -343,14 +546,16 @@ def _derive_verification_level(
     matched_actions: list[dict[str, Any]],
     inspected_urls: list[str],
     downgrade_notes: list[str],
+    *,
+    jid: str = "",
 ) -> str:
-    # Component 1 alone NEVER grants independently_completed.
+    # Component 1 alone NEVER accepts self-asserted independently_completed.
     if requested_level == "independently_completed":
-        downgrade_notes.append(
-            "verification_level_capped: Component 1 cannot grant independently_completed without "
-            "an attached authoritative runtime verification result."
+        label = f"journey '{jid}'" if jid else "journey"
+        raise ValueError(
+            f"{label}: verification_level 'independently_completed' cannot be self-asserted without "
+            "a validated external verification_result bound to this profile."
         )
-        requested_level = "observed"
 
     has_observed_evidence = (
         (mode == "code" and bool(matched_actions) and all(a.get("confidence") == "read" for a in matched_actions))
@@ -365,30 +570,50 @@ def _derive_verification_level(
         return "declared"
     if requested_level == "declared":
         return "declared"
+    if requested_level is not None:
+        raise ValueError(f"invalid verification_level {requested_level!r}")
     return "observed" if has_observed_evidence else "declared"
 
 
 def _build_requirements(
     spec: dict[str, Any],
+    jid: str,
     matched_actions: list[dict[str, Any]],
-    referenced_decisions: list[dict[str, Any]],
-    merchant_contact: dict[str, Any],
+    merchant_contact: dict[str, str],
     status: str,
+    redactions: list[dict[str, str]],
 ) -> dict[str, Any]:
     raw_terms = spec.get("material_terms") if isinstance(spec.get("material_terms"), dict) else {}
     material_terms = {
-        key: str(raw_terms[key]).strip() if _nonempty_str(raw_terms.get(key)) else "unknown"
+        key: scan_and_redact_text(
+            str(raw_terms[key]).strip() if _nonempty_str(raw_terms.get(key)) else "unknown",
+            f"journeys.{jid}.requirements.material_terms.{key}",
+            redactions,
+        )
         for key in MATERIAL_TERM_KEYS
     }
 
-    inputs = [str(item).strip() for item in (spec.get("inputs") or []) if _nonempty_str(item)]
+    inputs = [
+        scan_and_redact_text(str(item).strip(), f"journeys.{jid}.requirements.inputs[{i}]", redactions)
+        for i, item in enumerate(spec.get("inputs") or [])
+        if _nonempty_str(item)
+    ]
 
     raw_identity = spec.get("identity") if isinstance(spec.get("identity"), dict) else {}
     if raw_identity:
+        ident_req = _require_bool(
+            raw_identity.get("required"),
+            f"journeys.{jid}.identity.required",
+            default=False,
+        )
         identity = {
-            "required": bool(raw_identity.get("required", False)),
+            "required": ident_req,
             "kind": raw_identity.get("kind") if raw_identity.get("kind") in IDENTITY_KINDS else "none",
-            "details": str(raw_identity.get("details") or "See merchant requirements.").strip(),
+            "details": scan_and_redact_text(
+                str(raw_identity.get("details") or "See merchant requirements.").strip(),
+                f"journeys.{jid}.requirements.identity.details",
+                redactions,
+            ),
         }
     else:
         signed_in = any(a.get("who") == "signed-in customer" for a in matched_actions)
@@ -413,57 +638,93 @@ def _build_requirements(
         else {}
     )
     if raw_consent:
+        consent_req = _require_bool(
+            raw_consent.get("required"),
+            f"journeys.{jid}.consent_write_approval.required",
+            default=True,
+        )
         consent = {
-            "required": bool(raw_consent.get("required", True)),
+            "required": consent_req,
             "mechanism": (
                 raw_consent.get("mechanism")
                 if raw_consent.get("mechanism") in CONSENT_MECHANISMS
                 else "unknown"
             ),
-            "notes": str(raw_consent.get("notes") or "Confirm exact terms before committing.").strip(),
+            "notes": scan_and_redact_text(
+                str(raw_consent.get("notes") or "Confirm exact terms before committing.").strip(),
+                f"journeys.{jid}.requirements.consent_write_approval.notes",
+                redactions,
+            ),
         }
     else:
         writes = any(bool(a.get("changes")) or a.get("money") != "none" for a in matched_actions)
         if status == "intentional_human_handoff":
             mechanism = "staff_confirmation"
-            notes = "Handled directly by staff; assistant hands off without writing."
+            notes_text = "Handled directly by staff; assistant hands off without writing."
         elif status in ("unsupported", "unknown"):
             mechanism = "unknown"
-            notes = "Write approval path is unconfirmed or unavailable."
+            notes_text = "Write approval path is unconfirmed or unavailable."
         elif writes:
             mechanism = "explicit_human_approval"
-            notes = "Requires explicit human confirmation of exact material terms before committing."
+            notes_text = "Requires explicit human confirmation of exact material terms before committing."
         else:
             mechanism = "none_read_only"
-            notes = "Read-only lookup with no state change."
-        consent = {"required": writes or status == "intentional_human_handoff", "mechanism": mechanism, "notes": notes}
+            notes_text = "Read-only lookup with no state change."
+        consent = {
+            "required": writes or status == "intentional_human_handoff",
+            "mechanism": mechanism,
+            "notes": notes_text,
+        }
 
+    # Require explicitly merchant-approved public contact text for staff fallback;
+    # NEVER promote internal decisions.json notes to customer-facing staff instructions.
     raw_fallback = spec.get("staff_fallback") if isinstance(spec.get("staff_fallback"), dict) else {}
     if raw_fallback:
-        fallback_notes = str(raw_fallback.get("notes") or "Contact merchant staff.").strip()
+        fb_avail = _require_bool(
+            raw_fallback.get("available"),
+            f"journeys.{jid}.staff_fallback.available",
+            default=False,
+        )
+        raw_target = raw_fallback.get("target") if _nonempty_str(raw_fallback.get("target")) else None
+        clean_target: str | None = None
+        if raw_target is not None:
+            canon_t, reason = normalize_public_url(raw_target.strip(), allow_tel=True, allow_fragment=False)
+            if canon_t is not None:
+                clean_target = canon_t
+            else:
+                redactions.append({
+                    "source_field": f"journeys.{jid}.requirements.staff_fallback.target",
+                    "rule": reason,
+                    "action": "dropped_unsafe_url",
+                })
+        fallback_notes = scan_and_redact_text(
+            str(raw_fallback.get("notes") or "Contact merchant staff.").strip(),
+            f"journeys.{jid}.requirements.staff_fallback.notes",
+            redactions,
+        )
         fallback = {
-            "available": bool(raw_fallback.get("available", False)),
+            "available": fb_avail,
             "channel": str(raw_fallback.get("channel") or "none").strip(),
-            "target": raw_fallback.get("target") if _nonempty_str(raw_fallback.get("target")) else None,
+            "target": clean_target,
             "notes": fallback_notes,
         }
     else:
         phone = merchant_contact.get("phone")
         contact_url = merchant_contact.get("url")
+        hours = merchant_contact.get("hours")
         target = f"tel:{phone}" if _nonempty_str(phone) else (contact_url if _nonempty_str(contact_url) else None)
         channel = "phone" if _nonempty_str(phone) else ("contact_page" if _nonempty_str(contact_url) else "none")
-        decision_notes = [
-            str(dec["note"]).strip()
-            for dec in referenced_decisions
-            if _nonempty_str(dec.get("note"))
-        ]
+        if target and hours:
+            default_notes = f"Contact merchant staff ({hours})."
+        elif target:
+            default_notes = "Contact merchant staff during business hours."
+        else:
+            default_notes = "No merchant-approved public staff contact recorded."
         fallback = {
             "available": target is not None,
             "channel": channel,
             "target": target,
-            "notes": decision_notes[0] if decision_notes else (
-                "Contact merchant staff during business hours." if target else "No staff fallback recorded."
-            ),
+            "notes": default_notes,
         }
 
     return {
@@ -475,7 +736,7 @@ def _build_requirements(
     }
 
 
-def _build_public_visibility(raw_vis: Any) -> dict[str, Any]:
+def _build_public_visibility(raw_vis: Any, jid: str, redactions: list[dict[str, str]]) -> dict[str, Any]:
     if not isinstance(raw_vis, dict):
         return {
             "approved_for_public_disclosure": False,
@@ -483,16 +744,21 @@ def _build_public_visibility(raw_vis: Any) -> dict[str, Any]:
             "approved_at": None,
             "reason": "Awaiting explicit merchant public disclosure approval.",
         }
-    approved = raw_vis.get("approved_for_public_disclosure") is True
+    approved = _require_bool(
+        raw_vis.get("approved_for_public_disclosure"),
+        f"journeys.{jid}.public_visibility.approved_for_public_disclosure",
+        default=False,
+    )
     approved_by = raw_vis.get("approved_by").strip() if _nonempty_str(raw_vis.get("approved_by")) else None
     approved_at = raw_vis.get("approved_at").strip() if _nonempty_str(raw_vis.get("approved_at")) else None
-    reason = (
+    reason = scan_and_redact_text(
         raw_vis.get("reason").strip()
         if _nonempty_str(raw_vis.get("reason"))
-        else ("Approved by merchant." if approved else "Withheld from public disclosure.")
+        else ("Approved by merchant." if approved else "Withheld from public disclosure."),
+        f"journeys.{jid}.public_visibility.reason",
+        redactions,
     )
     if approved and (not approved_by or not _is_iso_datetime(approved_at)):
-        # Fail-closed if approval metadata is incomplete.
         return {
             "approved_for_public_disclosure": False,
             "approved_by": None,
@@ -507,13 +773,16 @@ def _build_public_visibility(raw_vis: Any) -> dict[str, Any]:
     }
 
 
-def build_capability_profile(
+def build_capability_profile_with_audit(
     directory: Path,
     *,
     approvals_path: Path | None = None,
-) -> tuple[dict[str, Any], list[str]]:
-    """Build a deterministic internal capability-profile.json from Component 1 files."""
+) -> tuple[dict[str, Any], list[str], dict[str, Any]]:
+    """Build deterministic internal capability profile + sanitized build audit."""
     notes: list[str] = []
+    build_redactions: list[dict[str, str]] = []
+    build_rejected_interfaces: dict[str, list[dict[str, Any]]] = {}
+    candidate_interface_count = 0
     source_inputs: dict[str, dict[str, Any]] = {}
 
     def _load_required(name: str) -> dict[str, Any]:
@@ -540,6 +809,9 @@ def build_capability_profile(
     decisions_doc = _load_required("decisions.json")
     enablement = _load_required("map.json")
     bridge = _load_optional(directory / "bridge.json", "bridge.json")
+    if bridge is not None:
+        _validate_consumed_bridge(bridge)
+
     resolved_approvals_path = approvals_path or (directory / "disclosure-approvals.json")
     approvals = _load_optional(resolved_approvals_path, "disclosure-approvals.json")
 
@@ -549,6 +821,7 @@ def build_capability_profile(
             "present": True,
             "sha256": sha256_bytes(survey_findings_path.read_bytes()),
         }
+    survey_endpoints = _load_survey_endpoints(directory)
 
     actions_by_id = {
         row["id"]: row
@@ -565,51 +838,117 @@ def build_capability_profile(
         for row in (decisions_doc.get("decisions") or [])
         if isinstance(row, dict) and _nonempty_str(row.get("id"))
     }
+    inventory_signin = inventory.get("signin") if isinstance(inventory.get("signin"), dict) else {}
 
     approvals_merchant = (approvals or {}).get("merchant") or {}
-    merchant_name = (
+    if not isinstance(approvals_merchant, dict):
+        raise ValueError("disclosure-approvals.json: /merchant must be an object")
+
+    raw_merchant_name = (
         approvals_merchant.get("name")
         or ((bridge or {}).get("business") or {}).get("name")
         or "Unnamed Merchant"
     )
-    raw_origin = approvals_merchant.get("origin") or ""
-    norm_origin, _, origin_err = normalize_public_origin(raw_origin)
-    merchant_origin = norm_origin if norm_origin and not origin_err else (
-        raw_origin.strip() if isinstance(raw_origin, str) and raw_origin.strip() else "https://unconfigured.invalid"
-    )
+    merchant_name = scan_and_redact_text(str(raw_merchant_name).strip(), "merchant.name", build_redactions)
+
+    # Never fabricate unconfigured.invalid! Leave origin null when missing or rejected.
+    raw_origin = approvals_merchant.get("origin")
+    merchant_origin: str | None = None
+    origin_error_code: str | None = None
+    if raw_origin is None or (isinstance(raw_origin, str) and not raw_origin.strip()):
+        origin_error_code = "missing_serving_origin"
+    else:
+        norm_origin, _, origin_err = normalize_public_origin(raw_origin)
+        if norm_origin and not origin_err:
+            merchant_origin = norm_origin
+        else:
+            origin_error_code = "invalid_serving_origin"
+            build_redactions.append({
+                "source_field": "merchant.origin",
+                "rule": "invalid_serving_origin",
+                "action": "dropped_unsafe_url",
+            })
 
     merchant_contact: dict[str, str] = {}
     if isinstance(approvals_merchant.get("contact"), dict):
-        for key in ("phone", "url", "hours"):
+        for key in ("phone", "hours"):
             val = approvals_merchant["contact"].get(key)
             if _nonempty_str(val):
-                merchant_contact[key] = val.strip()
+                merchant_contact[key] = scan_and_redact_text(
+                    val.strip(), f"merchant.contact.{key}", build_redactions
+                )
+        raw_contact_url = approvals_merchant["contact"].get("url")
+        if _nonempty_str(raw_contact_url):
+            canon_contact_url, reason = normalize_public_url(
+                raw_contact_url.strip(), allow_tel=False, allow_fragment=False
+            )
+            if canon_contact_url is not None:
+                merchant_contact["url"] = canon_contact_url
+            else:
+                build_redactions.append({
+                    "source_field": "merchant.contact.url",
+                    "rule": reason,
+                    "action": "dropped_unsafe_url",
+                })
 
     raw_desk = approvals_merchant.get("desk_discovery") if isinstance(approvals_merchant.get("desk_discovery"), dict) else {}
+    has_act_desk = _require_bool(
+        raw_desk.get("has_act_desk"),
+        "merchant.desk_discovery.has_act_desk",
+        default=False,
+    )
+    desk_origin: str | None = None
+    if _nonempty_str(raw_desk.get("desk_origin")):
+        norm_do, _, do_err = normalize_public_origin(raw_desk["desk_origin"].strip())
+        if norm_do and not do_err:
+            desk_origin = norm_do
+        else:
+            build_redactions.append({
+                "source_field": "merchant.desk_discovery.desk_origin",
+                "rule": "rejected_unsafe_desk_origin",
+                "action": "dropped_unsafe_url",
+            })
+    desk_mcp_url: str | None = None
+    if _nonempty_str(raw_desk.get("desk_mcp_url")):
+        canon_dm, dm_reason = normalize_public_url(
+            raw_desk["desk_mcp_url"].strip(), allow_tel=False, allow_fragment=False
+        )
+        if canon_dm is not None:
+            desk_mcp_url = canon_dm
+        else:
+            build_redactions.append({
+                "source_field": "merchant.desk_discovery.desk_mcp_url",
+                "rule": dm_reason,
+                "action": "dropped_unsafe_url",
+            })
+
     bridge_open_blocking = [
         str(item).strip()
         for item in ((bridge or {}).get("open_blocking") or [])
         if _nonempty_str(item)
     ]
     desk_discovery = {
-        "has_act_desk": bool(raw_desk.get("has_act_desk", False)),
-        "desk_origin": raw_desk.get("desk_origin").strip() if _nonempty_str(raw_desk.get("desk_origin")) else None,
-        "desk_mcp_url": raw_desk.get("desk_mcp_url").strip() if _nonempty_str(raw_desk.get("desk_mcp_url")) else None,
+        "has_act_desk": has_act_desk,
+        "desk_origin": desk_origin,
+        "desk_mcp_url": desk_mcp_url,
         "bridge_present": bridge is not None,
         "bridge_open_blocking": bridge_open_blocking,
     }
 
     merchant: dict[str, Any] = {
-        "name": str(merchant_name).strip(),
+        "name": merchant_name,
         "origin": merchant_origin,
         "source_mode": inventory.get("mode", "docs"),
-        "read_at": str(inventory.get("read_at", "")).strip() or "unspecified",
+        "read_at": scan_and_redact_text(
+            str(inventory.get("read_at", "")).strip() or "unspecified",
+            "merchant.read_at",
+            build_redactions,
+        ),
         "desk_discovery": desk_discovery,
     }
     if merchant_contact:
         merchant["contact"] = merchant_contact
 
-    # Assemble candidate journey specifications from disclosure-approvals.json or Component 1 actions.
     approval_journeys = (approvals or {}).get("journeys")
     journey_specs: dict[str, dict[str, Any]] = {}
     if isinstance(approval_journeys, dict) and approval_journeys:
@@ -631,32 +970,50 @@ def build_capability_profile(
         spec = journey_specs[jid]
         requested_action_ids = [str(aid).strip() for aid in (spec.get("action_ids") or []) if _nonempty_str(aid)]
         matched_actions = [actions_by_id[aid] for aid in requested_action_ids if aid in actions_by_id]
+        matched_action_ids = {a["id"] for a in matched_actions}
         matched_marks = [marks_by_id[aid] for aid in requested_action_ids if aid in marks_by_id]
 
-        # Collect decisions linked from map marks or explicitly cited on the journey spec.
+        # Only attach decisions that genuinely govern matched_actions (never let an
+        # unrelated decision ID like OH-09 authorize an actionless journey).
         decision_ids: list[str] = []
         for mark_row in matched_marks:
             for ref in mark_row.get("decisions") or []:
                 if ref != "scan" and ref in decisions_by_id and ref not in decision_ids:
                     decision_ids.append(ref)
-        for ref in spec.get("decision_ids") or []:
-            if ref in decisions_by_id and ref not in decision_ids:
-                decision_ids.append(ref)
+        if matched_action_ids:
+            for ref in spec.get("decision_ids") or []:
+                if ref in decisions_by_id and ref not in decision_ids:
+                    dec = decisions_by_id[ref]
+                    act_decs = dec.get("action_decisions")
+                    if isinstance(act_decs, dict) and act_decs:
+                        if matched_action_ids & set(act_decs):
+                            decision_ids.append(ref)
+                    else:
+                        decision_ids.append(ref)
         referenced_decisions = [decisions_by_id[did] for did in decision_ids]
 
-        # Build concrete source_evidence[] linking back to Component 1 artifacts.
+        # Build concrete source_evidence[] without copying internal decision notes.
         source_evidence: list[dict[str, Any]] = []
         for action in matched_actions:
             aid = action["id"]
-            where = ", ".join(action.get("where") or [])
+            safe_where: list[str] = []
+            for ref in action.get("where") or []:
+                if isinstance(ref, str) and ref.strip():
+                    ref_clean = scan_and_redact_text(
+                        ref.strip(), f"journeys.{jid}.source_evidence.{aid}.where", build_redactions
+                    )
+                    safe_where.append(ref_clean)
+            where_str = ", ".join(safe_where)
             source_evidence.append({
                 "evidence_id": f"EV-{aid}-INV",
                 "source_file": "inventory.json",
-                "ref": f"{aid} ({where})" if where else aid,
+                "ref": f"{aid} ({where_str})" if where_str else aid,
                 "source_digest": source_inputs["inventory.json"]["sha256"],
-                "summary": (
+                "summary": scan_and_redact_text(
                     f"{action['action']} (who={action['who']}, reached_today={action['reached_today']}, "
-                    f"confidence={action['confidence']})."
+                    f"confidence={action['confidence']}).",
+                    f"journeys.{jid}.source_evidence.{aid}.summary",
+                    build_redactions,
                 ),
             })
         for mark_row in matched_marks:
@@ -666,84 +1023,121 @@ def build_capability_profile(
                 "source_file": "map.json",
                 "ref": f"{aid} (mark={mark_row['mark']})",
                 "source_digest": source_inputs["map.json"]["sha256"],
-                "summary": str(mark_row.get("reason") or f"Marked {mark_row['mark']} in enablement map.").strip(),
+                "summary": scan_and_redact_text(
+                    str(mark_row.get("reason") or f"Marked {mark_row['mark']} in enablement map.").strip(),
+                    f"journeys.{jid}.source_evidence.{aid}.map_summary",
+                    build_redactions,
+                ),
             })
         for dec in referenced_decisions:
             did = dec["id"]
-            dec_note = f" Note: {dec['note'].strip()}" if _nonempty_str(dec.get("note")) else ""
+            # Keep internal decision notes local; never copy dec["note"] into profile evidence.
+            found_text = str(dec.get("found") or "").strip()
+            summary = f"{found_text}" if found_text else f"Decision {did} recorded ({dec['status']})."
             source_evidence.append({
                 "evidence_id": f"EV-DEC-{did}",
                 "source_file": "decisions.json",
                 "ref": f"{did} (status={dec['status']})",
                 "source_digest": source_inputs["decisions.json"]["sha256"],
-                "summary": f"{dec.get('found', '').strip()}{dec_note}".strip() or f"Decision {did}.",
+                "summary": scan_and_redact_text(
+                    summary, f"journeys.{jid}.source_evidence.{did}.summary", build_redactions
+                ),
             })
         if bridge is not None and matched_actions:
-            matched_ids = {a["id"] for a in matched_actions}
             for op in bridge.get("operations") or []:
-                if isinstance(op, dict) and matched_ids & set(op.get("from_actions") or []):
+                if isinstance(op, dict) and matched_action_ids & set(op.get("from_actions") or []):
                     source_evidence.append({
                         "evidence_id": f"EV-BRIDGE-OP-{op['name']}",
                         "source_file": "bridge.json",
                         "ref": f"operations.{op['name']} (status={op['status']})",
                         "source_digest": source_inputs["bridge.json"]["sha256"],
-                        "summary": str(op.get("description") or op["name"]).strip(),
+                        "summary": scan_and_redact_text(
+                            str(op.get("description") or op["name"]).strip(),
+                            f"journeys.{jid}.source_evidence.bridge_op.{op['name']}",
+                            build_redactions,
+                        ),
                     })
             for nb in bridge.get("not_built") or []:
-                if isinstance(nb, dict) and nb.get("action") in matched_ids:
+                if isinstance(nb, dict) and nb.get("action") in matched_action_ids:
                     source_evidence.append({
                         "evidence_id": f"EV-BRIDGE-NB-{nb['action']}",
                         "source_file": "bridge.json",
                         "ref": f"not_built.{nb['action']} (mark={nb['mark']})",
                         "source_digest": source_inputs["bridge.json"]["sha256"],
-                        "summary": str(nb.get("why") or "Deferred to approval chapter.").strip(),
+                        "summary": scan_and_redact_text(
+                            str(nb.get("why") or "Deferred to approval chapter.").strip(),
+                            f"journeys.{jid}.source_evidence.bridge_nb.{nb['action']}",
+                            build_redactions,
+                        ),
                     })
 
+        # Validate inspected_urls strictly before adding to evidence.
         inspected_urls: list[str] = []
         for idx, raw_url in enumerate(spec.get("inspected_urls") or [], start=1):
             if _nonempty_str(raw_url):
-                url_clean = raw_url.strip()
-                inspected_urls.append(url_clean)
+                canon_inspected, reason = normalize_public_url(
+                    raw_url.strip(), allow_tel=False, allow_fragment=True
+                )
+                if canon_inspected is None:
+                    build_redactions.append({
+                        "source_field": f"journeys.{jid}.inspected_urls[{idx - 1}]",
+                        "rule": reason,
+                        "action": "dropped_unsafe_url",
+                    })
+                    continue
+                inspected_urls.append(canon_inspected)
                 source_evidence.append({
                     "evidence_id": f"EV-URL-{jid.upper()}-{idx}",
                     "source_file": "inspected_url",
-                    "ref": url_clean,
-                    "source_digest": sha256_bytes(url_clean.encode("utf-8")),
+                    "ref": canon_inspected,
+                    "source_digest": sha256_bytes(canon_inspected.encode("utf-8")),
                     "summary": f"Observed public URL for journey '{jid}'.",
                 })
 
-        # Build candidate interfaces (preserved in internal profile so export-trace
-        # can audit rejected admin/private URLs fail-closed).
+        # Ground, validate, and redact candidate interfaces BEFORE persisting internal profile.
         interfaces: list[dict[str, Any]] = []
+        rejected_for_journey: list[dict[str, Any]] = []
         if isinstance(spec.get("interfaces"), list):
-            for raw_iface in spec["interfaces"]:
+            for idx, raw_iface in enumerate(spec["interfaces"]):
                 if not isinstance(raw_iface, dict):
                     continue
-                kind = raw_iface.get("kind")
-                if kind not in INTERFACE_KINDS:
-                    continue
-                auth_mech = raw_iface.get("auth_mechanism", "none")
-                if auth_mech not in AUTH_MECHANISMS:
-                    auth_mech = "none"
-                interfaces.append({
-                    "kind": kind,
-                    "url": raw_iface.get("url").strip() if _nonempty_str(raw_iface.get("url")) else None,
-                    "description": str(raw_iface.get("description") or f"{kind} interface for {jid}.").strip(),
-                    "auth_active": bool(raw_iface.get("auth_active", False)),
-                    "auth_mechanism": auth_mech,
-                    "source_action_ids": [a["id"] for a in matched_actions],
-                })
+                candidate_interface_count += 1
+                clean_iface, rejection = _ground_interface(
+                    raw_iface,
+                    jid,
+                    idx,
+                    matched_actions,
+                    matched_marks,
+                    bridge,
+                    survey_endpoints,
+                    merchant_contact,
+                    inventory_signin,
+                    build_redactions,
+                    notes,
+                )
+                if clean_iface is not None:
+                    interfaces.append(clean_iface)
+                elif rejection is not None:
+                    rejected_for_journey.append(rejection)
         elif matched_actions:
             for action in matched_actions:
+                candidate_interface_count += 1
                 kind = _default_interface_kind(action)
                 interfaces.append({
                     "kind": kind,
                     "url": None,
-                    "description": str(action.get("action") or f"{jid} action").strip(),
+                    "description": scan_and_redact_text(
+                        str(action.get("action") or f"{jid} action").strip(),
+                        f"journeys.{jid}.interfaces.default.description",
+                        build_redactions,
+                    ),
                     "auth_active": False,
                     "auth_mechanism": "staff_channel" if kind == "staff_handoff" else "none",
                     "source_action_ids": [action["id"]],
                 })
+
+        if rejected_for_journey:
+            build_rejected_interfaces[jid] = rejected_for_journey
 
         status = _derive_status(
             spec.get("status"),
@@ -758,15 +1152,21 @@ def build_capability_profile(
             matched_actions,
             inspected_urls,
             notes,
+            jid=jid,
         )
-        requirements = _build_requirements(spec, matched_actions, referenced_decisions, merchant_contact, status)
-        public_visibility = _build_public_visibility(spec.get("public_visibility"))
+        requirements = _build_requirements(
+            spec, jid, matched_actions, merchant_contact, status, build_redactions
+        )
+        public_visibility = _build_public_visibility(
+            spec.get("public_visibility"), jid, build_redactions
+        )
 
-        title = (
+        raw_title = (
             spec.get("title").strip()
             if _nonempty_str(spec.get("title"))
             else (matched_actions[0]["action"].strip() if matched_actions else f"Journey: {jid}")
         )
+        title = scan_and_redact_text(raw_title, f"journeys.{jid}.title", build_redactions)
 
         journeys.append({
             "journey_id": jid,
@@ -782,26 +1182,43 @@ def build_capability_profile(
     profile = {
         "schema_version": SCHEMA_VERSION,
         "artifact_kind": "internal_capability_profile",
+        "artifact_sensitivity": INTERNAL_SENSITIVITY,
         "artifact_guarantee": ARTIFACT_GUARANTEE,
         "merchant": merchant,
         "source_inputs": source_inputs,
         "journeys": journeys,
     }
+    build_audit = {
+        "candidate_interface_count": candidate_interface_count,
+        "rejected_interfaces": build_rejected_interfaces,
+        "redactions": build_redactions,
+        "origin_error_code": origin_error_code,
+    }
+    return profile, notes, build_audit
+
+
+def build_capability_profile(
+    directory: Path,
+    *,
+    approvals_path: Path | None = None,
+) -> tuple[dict[str, Any], list[str]]:
+    """Build a deterministic internal capability-profile.json from Component 1 files."""
+    profile, notes, _audit = build_capability_profile_with_audit(directory, approvals_path=approvals_path)
     return profile, notes
 
 
 def render_agent_instructions(public_profile: dict[str, Any]) -> str:
-    """Render concise, protocol-free plain-language instructions from a public profile."""
+    """Render concise, customer- and assistant-facing plain-language instructions."""
     merchant = public_profile["merchant"]
+    origin_text = merchant["origin"] or "Not configured"
     lines = [
-        f"# Agent instructions: {merchant['name']}",
+        f"# Customer and assistant guide: {merchant['name']}",
         "",
-        f"- **Serving origin:** `{merchant['origin']}`",
-        "- **Artifact guarantee:** Spec-valid merchant capability declaration only; "
-        "not proof that any assistant discovered it or completed a live transaction.",
+        f"- **Website:** {origin_text}",
+        "- **Important notice:** This summary is a merchant declaration only. "
+        "It does not prove that any assistant discovered it or completed a live transaction.",
         "- **Discovery note:** Do not assume any assistant auto-discovers this file. "
-        "Merchants may link or paste it in public help pages or developer docs without "
-        "installing a booking desk or supporting a discovery protocol.",
+        "Publish or link it in public help pages or developer docs as needed.",
         "",
     ]
 
@@ -814,13 +1231,13 @@ def render_agent_instructions(public_profile: dict[str, Any]) -> str:
             parts.append(f"Contact page: {contact['url']}")
         if contact.get("hours"):
             parts.append(f"Hours: {contact['hours']}")
-        lines.extend(("## Merchant contact", "", "- " + " | ".join(parts), ""))
+        lines.extend(("## Contact", "", "- " + " | ".join(parts), ""))
 
     journeys = public_profile.get("journeys") or []
-    lines.extend(("## Journeys", ""))
+    lines.extend(("## Available actions", ""))
     if not journeys:
         lines.extend((
-            "No publicly approved, evidence-grounded journeys are available for external disclosure.",
+            "No publicly approved, evidence-grounded customer actions are currently listed.",
             "",
         ))
         return "\n".join(lines)
@@ -829,83 +1246,132 @@ def render_agent_instructions(public_profile: dict[str, Any]) -> str:
         jid = journey["journey_id"]
         status = journey["status"]
         vlevel = journey["verification_level"]
-        lines.append(f"### {jid}: {journey['title']}")
+        status_label = _STATUS_LABELS.get(status, status)
+        ver_label = _VERIFICATION_LABELS.get(vlevel, vlevel)
+        lines.append(f"### {journey['title']} ({jid})")
         lines.append("")
-        lines.append(f"- **Status:** `{status}` (verification level: `{vlevel}`)")
+        lines.append(f"- **Availability:** {status_label} ({ver_label})")
 
         if status == "supported":
-            lines.append("- **Interfaces:**")
+            lines.append("- **How to complete:**")
             for iface in journey["interfaces"]:
+                kind_label = _INTERFACE_KIND_LABELS.get(iface["kind"], iface["kind"])
                 url_part = f" — {iface['url']}" if iface.get("url") else ""
-                auth_part = (
-                    f"auth active ({iface['auth_mechanism']})"
-                    if iface.get("auth_active")
-                    else "no active OAuth/API auth claimed"
-                )
-                lines.append(f"  - `{iface['kind']}`{url_part}: {iface['description']} ({auth_part})")
+                if iface.get("auth_active"):
+                    auth_part = "customer sign-in required"
+                else:
+                    auth_part = "no active sign-in claimed"
+                lines.append(f"  - {kind_label}{url_part}: {iface['description']} ({auth_part})")
         elif status == "intentional_human_handoff":
             fb = journey["requirements"]["staff_fallback"]
             target_text = f" ({fb['target']})" if fb.get("target") else ""
             lines.append(
-                f"- **Human handoff:** Intentionally handled by staff via `{fb['channel']}`{target_text}. "
+                f"- **Staff handoff:** Handled directly by staff via {fb['channel']}{target_text}. "
                 f"{fb['notes']}"
             )
         elif status == "unsupported":
-            lines.append("- **Availability:** Explicitly unsupported. Do not invent a workflow or route.")
+            lines.append("- **Notice:** This action is not offered here. Do not invent a workflow or route.")
         else:
-            lines.append("- **Availability:** Unknown. Do not guess, fabricate routes, or assume support.")
+            lines.append("- **Notice:** Availability is unconfirmed. Do not guess or assume support.")
 
         req = journey["requirements"]
         if req["inputs"]:
-            lines.append("- **Required inputs:** " + ", ".join(f"`{item}`" for item in req["inputs"]))
+            lines.append("- **Information needed:** " + ", ".join(req["inputs"]))
         terms = req["material_terms"]
         lines.append(
-            "- **Material terms:** "
+            "- **Pricing and terms:** "
             f"Price: {terms['price']}; "
-            f"Tax & fees: {terms['tax_and_fees']}; "
+            f"Tax and fees: {terms['tax_and_fees']}; "
             f"Deposit: {terms['deposit']}; "
-            f"Cancellation/change: {terms['cancellation_change_policy']}; "
-            f"Waivers/eligibility: {terms['waivers_and_eligibility']}"
+            f"Cancellation and changes: {terms['cancellation_change_policy']}; "
+            f"Waivers and eligibility: {terms['waivers_and_eligibility']}"
         )
         ident = req["identity"]
-        lines.append(f"- **Identity:** `{ident['kind']}` (required={str(ident['required']).lower()}) — {ident['details']}")
+        ident_prefix = "Required" if ident["required"] else "Optional"
+        lines.append(f"- **Account / contact check:** {ident_prefix} — {ident['details']}")
         consent = req["consent_write_approval"]
-        lines.append(
-            f"- **Write/consent approval:** `{consent['mechanism']}` "
-            f"(required={str(consent['required']).lower()}) — {consent['notes']}"
-        )
+        consent_prefix = "Confirmation required" if consent["required"] else "No confirmation required"
+        lines.append(f"- **Before confirming:** {consent_prefix} — {consent['notes']}")
         if status != "intentional_human_handoff":
             fb = req["staff_fallback"]
             if fb["available"]:
                 target_text = f" ({fb['target']})" if fb.get("target") else ""
-                lines.append(f"- **Staff fallback:** `{fb['channel']}`{target_text} — {fb['notes']}")
+                lines.append(f"- **Need staff help:** {fb['channel']}{target_text} — {fb['notes']}")
             else:
-                lines.append(f"- **Staff fallback:** unavailable — {fb['notes']}")
+                lines.append(f"- **Need staff help:** Not listed — {fb['notes']}")
         lines.append("")
 
     return "\n".join(lines)
+
+
+def _scan_object_strings(
+    value: Any,
+    path: str,
+    errors: list[str],
+    *,
+    check_emails: bool,
+    check_urls: bool,
+) -> None:
+    if isinstance(value, str):
+        for rule in find_text_secrets(value):
+            errors.append(f"{path}: contains secret-shaped content ({rule})")
+        if check_emails:
+            for _ in find_disallowed_emails(value):
+                errors.append(f"{path}: contains email outside approved safe domains")
+        if check_urls:
+            for _url, reason in find_unsafe_embedded_urls(value):
+                errors.append(f"{path}: contains unsafe embedded URL ({reason})")
+    elif isinstance(value, list):
+        for idx, item in enumerate(value):
+            _scan_object_strings(item, f"{path}[{idx}]", errors, check_emails=check_emails, check_urls=check_urls)
+    elif isinstance(value, dict):
+        for key, item in value.items():
+            _scan_object_strings(item, f"{path}.{key}", errors, check_emails=check_emails, check_urls=check_urls)
 
 
 def export_capability_profile(
     internal_profile: dict[str, Any],
     *,
     desk_poppy: dict[str, Any] | None = None,
+    desk_poppy_sha256: str | None = None,
     adapter: PoppyAdapter | None = None,
+    build_audit: dict[str, Any] | None = None,
+    verification_result: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Fail-closed export from internal profile -> public artifacts + Poppy draft + trace."""
-    redactions: list[dict[str, str]] = []
+    internal_errors = validate_capability_profile(
+        internal_profile, public=False, verification_result=verification_result
+    )
+    if internal_errors:
+        raise ValueError("internal capability profile failed fail-closed validation: " + "; ".join(internal_errors))
+
+    redactions: list[dict[str, str]] = list((build_audit or {}).get("redactions") or [])
+    build_rejected_by_journey: dict[str, list[dict[str, Any]]] = deepcopy(
+        (build_audit or {}).get("rejected_interfaces") or {}
+    )
     journey_traces: list[dict[str, Any]] = []
     public_journeys: list[dict[str, Any]] = []
 
     profile_copy = deepcopy(internal_profile)
     merchant = profile_copy["merchant"]
+    # Keep internal desk discovery metadata out of the public projection; pass separately to adapter.
+    desk_discovery = deepcopy(merchant.pop("desk_discovery", None))
 
-    # Validate merchant origin strictly for public export.
-    norm_origin, _, origin_err = normalize_public_origin(merchant.get("origin", ""))
-    if norm_origin and not origin_err:
-        merchant["origin"] = norm_origin
+    # Validate merchant origin strictly for public export; never emit invalid origin.
+    raw_origin = merchant.get("origin")
+    if raw_origin is not None:
+        norm_origin, _, origin_err = normalize_public_origin(raw_origin)
+        if norm_origin and not origin_err:
+            merchant["origin"] = norm_origin
+        else:
+            merchant["origin"] = None
+            redactions.append({
+                "source_field": "merchant.origin",
+                "rule": "invalid_serving_origin",
+                "action": "dropped_unsafe_url",
+            })
 
-    # Sanitize merchant name and optional contact fields.
+    # Sanitize merchant name, read_at, and optional contact fields.
     merchant["name"] = scan_and_redact_text(merchant["name"], "merchant.name", redactions)
     merchant["read_at"] = scan_and_redact_text(merchant["read_at"], "merchant.read_at", redactions)
     if "contact" in merchant and isinstance(merchant["contact"], dict):
@@ -916,9 +1382,11 @@ def export_capability_profile(
                     merchant["contact"][key], f"merchant.contact.{key}", redactions
                 )
         if _nonempty_str(merchant["contact"].get("url")):
-            ok, reason = validate_public_url(merchant["contact"]["url"], allow_tel=False)
-            if ok:
-                sanitized_contact["url"] = merchant["contact"]["url"]
+            canon_cu, reason = normalize_public_url(
+                merchant["contact"]["url"], allow_tel=False, allow_fragment=False
+            )
+            if canon_cu is not None:
+                sanitized_contact["url"] = canon_cu
             else:
                 redactions.append({
                     "source_field": "merchant.contact.url",
@@ -930,7 +1398,7 @@ def export_capability_profile(
         else:
             merchant.pop("contact", None)
 
-    rejected_interface_count = 0
+    rejected_interface_count = sum(len(rows) for rows in build_rejected_by_journey.values())
 
     for journey in profile_copy.get("journeys") or []:
         jid = journey["journey_id"]
@@ -938,7 +1406,7 @@ def export_capability_profile(
         visibility = journey.get("public_visibility") or {}
         approved = visibility.get("approved_for_public_disclosure") is True
         exclusion_reasons: list[str] = []
-        interface_traces: list[dict[str, Any]] = []
+        interface_traces: list[dict[str, Any]] = list(build_rejected_by_journey.get(jid) or [])
 
         if not evidence:
             exclusion_reasons.append("missing_source_evidence")
@@ -947,12 +1415,20 @@ def export_capability_profile(
         elif not _nonempty_str(visibility.get("approved_by")) or not _is_iso_datetime(visibility.get("approved_at")):
             exclusion_reasons.append("incomplete_disclosure_approval_metadata")
 
-        # Always inspect interfaces so audit trace records rejected admin/private URLs even if excluded.
+        # Validate interfaces; emit opaque IDs/digests only for rejected or excluded interfaces.
         safe_interfaces: list[dict[str, Any]] = []
+        used_indices = {int(row.get("candidate_index", -1)) for row in interface_traces}
+        next_free_idx = 0
         for idx, iface in enumerate(journey.get("interfaces") or []):
+            while next_free_idx in used_indices:
+                next_free_idx += 1
+            cand_idx = next_free_idx
+            used_indices.add(cand_idx)
             kind = iface.get("kind")
             url = iface.get("url")
+            iface_id = f"{jid}:iface:{cand_idx}"
             allow_tel = kind == "staff_handoff"
+
             if url is None:
                 if kind == "staff_handoff":
                     safe_iface = deepcopy(iface)
@@ -961,46 +1437,83 @@ def export_capability_profile(
                     )
                     safe_interfaces.append(safe_iface)
                     interface_traces.append({
+                        "candidate_index": cand_idx,
+                        "interface_id": iface_id,
                         "kind": kind,
-                        "url": None,
                         "decision": "exported" if not exclusion_reasons else "excluded_with_journey",
                         "reason": "staff_handoff_without_url",
                     })
                 else:
                     rejected_interface_count += 1
                     interface_traces.append({
+                        "candidate_index": cand_idx,
+                        "interface_id": iface_id,
                         "kind": kind,
-                        "url": None,
                         "decision": "rejected",
                         "reason": "missing_public_url_for_non_staff_interface",
                     })
                 continue
 
-            ok, url_reason = validate_public_url(url, allow_tel=allow_tel)
-            if not ok:
+            canon_url, url_reason = normalize_public_url(url, allow_tel=allow_tel, allow_fragment=False)
+            if canon_url is None:
                 rejected_interface_count += 1
                 interface_traces.append({
+                    "candidate_index": cand_idx,
+                    "interface_id": iface_id,
                     "kind": kind,
-                    "redacted_url": redact_url_for_trace(url),
                     "decision": "rejected",
                     "reason": url_reason,
+                    "url_sha256_prefix": opaque_url_digest(url),
+                })
+                continue
+
+            if not iface.get("source_action_ids"):
+                rejected_interface_count += 1
+                interface_traces.append({
+                    "candidate_index": cand_idx,
+                    "interface_id": iface_id,
+                    "kind": kind,
+                    "decision": "rejected",
+                    "reason": "missing_interface_source_evidence",
+                    "url_sha256_prefix": opaque_url_digest(canon_url),
                 })
                 continue
 
             safe_iface = deepcopy(iface)
+            safe_iface["url"] = canon_url
             safe_iface["description"] = scan_and_redact_text(
                 safe_iface["description"], f"journeys.{jid}.interfaces[{idx}].description", redactions
             )
             safe_interfaces.append(safe_iface)
-            interface_traces.append({
-                "kind": kind,
-                "url": url,
-                "decision": "exported" if not exclusion_reasons else "excluded_with_journey",
-                "reason": url_reason,
-            })
+            if exclusion_reasons:
+                # Never echo excluded/withheld journey URLs in export-trace.json!
+                interface_traces.append({
+                    "candidate_index": cand_idx,
+                    "interface_id": iface_id,
+                    "kind": kind,
+                    "decision": "excluded_with_journey",
+                    "reason": "journey_excluded",
+                    "url_sha256_prefix": opaque_url_digest(canon_url),
+                })
+            else:
+                interface_traces.append({
+                    "candidate_index": cand_idx,
+                    "interface_id": iface_id,
+                    "kind": kind,
+                    "url": canon_url,
+                    "decision": "exported",
+                    "reason": url_reason,
+                })
+
+        interface_traces.sort(key=lambda row: int(row.get("candidate_index", 0)))
 
         if journey["status"] == "supported" and not safe_interfaces:
             exclusion_reasons.append("no_valid_public_interface_after_filtering")
+            # Scrub any previously recorded 'url' from interface_traces if journey is now excluded!
+            for trace_row in interface_traces:
+                if "url" in trace_row:
+                    trace_row["url_sha256_prefix"] = opaque_url_digest(trace_row.pop("url"))
+                    trace_row["decision"] = "excluded_with_journey"
 
         if exclusion_reasons:
             journey_traces.append({
@@ -1045,8 +1558,12 @@ def export_capability_profile(
             redactions,
         )
         if req["staff_fallback"].get("target") is not None:
-            ok, reason = validate_public_url(req["staff_fallback"]["target"], allow_tel=True)
-            if not ok:
+            canon_t, reason = normalize_public_url(
+                req["staff_fallback"]["target"], allow_tel=True, allow_fragment=False
+            )
+            if canon_t is not None:
+                req["staff_fallback"]["target"] = canon_t
+            else:
                 req["staff_fallback"]["target"] = None
                 redactions.append({
                     "source_field": f"journeys.{jid}.requirements.staff_fallback.target",
@@ -1060,19 +1577,47 @@ def export_capability_profile(
             redactions,
         )
 
-        # Sanitize evidence summaries and drop any unsafe inspected URL references.
+        # Sanitize evidence references and drop any unsafe inspected URL entries.
         clean_evidence: list[dict[str, Any]] = []
         for idx, ev in enumerate(clean_journey["source_evidence"]):
             ev_copy = deepcopy(ev)
+            if ev_copy.get("source_file") == "inspected_url":
+                canon_ref, reason = normalize_public_url(
+                    ev_copy.get("ref"), allow_tel=False, allow_fragment=True
+                )
+                if canon_ref is None:
+                    redactions.append({
+                        "source_field": f"journeys.{jid}.source_evidence[{idx}].ref",
+                        "rule": reason,
+                        "action": "dropped_unsafe_url",
+                    })
+                    continue
+                ev_copy["ref"] = canon_ref
+            else:
+                ev_copy["ref"] = scan_and_redact_text(
+                    ev_copy["ref"], f"journeys.{jid}.source_evidence[{idx}].ref", redactions
+                )
             ev_copy["summary"] = scan_and_redact_text(
                 ev_copy["summary"], f"journeys.{jid}.source_evidence[{idx}].summary", redactions
             )
-            ev_copy["ref"] = scan_and_redact_text(
-                ev_copy["ref"], f"journeys.{jid}.source_evidence[{idx}].ref", redactions
-            )
             clean_evidence.append(ev_copy)
-        clean_journey["source_evidence"] = clean_evidence
 
+        if not clean_evidence:
+            journey_traces.append({
+                "journey_id": jid,
+                "source_evidence_ids": [],
+                "internal_status": journey["status"],
+                "internal_verification_level": journey["verification_level"],
+                "approved_for_public_disclosure": True,
+                "decision": "excluded",
+                "exclusion_reasons": ["missing_source_evidence"],
+                "interface_traces": [
+                    {k: v for k, v in row.items() if k != "url"} for row in interface_traces
+                ],
+            })
+            continue
+
+        clean_journey["source_evidence"] = clean_evidence
         public_journeys.append(clean_journey)
         journey_traces.append({
             "journey_id": jid,
@@ -1088,20 +1633,39 @@ def export_capability_profile(
     public_profile = {
         "schema_version": SCHEMA_VERSION,
         "artifact_kind": "public_capability_profile",
+        "artifact_sensitivity": PUBLIC_SENSITIVITY,
         "artifact_guarantee": ARTIFACT_GUARANTEE,
         "merchant": merchant,
         "source_inputs": profile_copy["source_inputs"],
         "journeys": public_journeys,
     }
 
-    public_errors = validate_capability_profile(public_profile, public=True)
+    public_errors = validate_capability_profile(
+        public_profile, public=True, verification_result=verification_result
+    )
     if public_errors:
         raise ValueError("public capability profile failed fail-closed validation: " + "; ".join(public_errors))
 
     instructions_md = render_agent_instructions(public_profile)
+    instr_errors: list[str] = []
+    _scan_object_strings(instructions_md, "agent-instructions.md", instr_errors, check_emails=True, check_urls=True)
+    if instr_errors:
+        raise ValueError("agent-instructions.md failed privacy validation: " + "; ".join(instr_errors))
 
     poppy_adapter = adapter or PoppyAdapter()
-    poppy_result: AdapterResult = poppy_adapter.export(public_profile, desk_poppy=desk_poppy)
+    poppy_result: AdapterResult = poppy_adapter.export(
+        public_profile, desk_poppy=desk_poppy, desk_discovery=desk_discovery
+    )
+
+    resolved_desk_sha = desk_poppy_sha256
+    if resolved_desk_sha is None and desk_poppy is not None:
+        resolved_desk_sha = sha256_json(desk_poppy)
+
+    candidate_iface_total = (
+        int(build_audit["candidate_interface_count"])
+        if build_audit and "candidate_interface_count" in build_audit
+        else sum(len(j.get("interfaces") or []) for j in (internal_profile.get("journeys") or []))
+    )
 
     export_trace = {
         "trace_version": SCHEMA_VERSION,
@@ -1111,9 +1675,7 @@ def export_capability_profile(
         "public_profile_digest": sha256_json(public_profile),
         "before_summary": {
             "candidate_journey_count": len(internal_profile.get("journeys") or []),
-            "candidate_interface_count": sum(
-                len(j.get("interfaces") or []) for j in (internal_profile.get("journeys") or [])
-            ),
+            "candidate_interface_count": candidate_iface_total,
         },
         "after_summary": {
             "exported_journey_count": len(public_journeys),
@@ -1127,7 +1689,9 @@ def export_capability_profile(
         "poppy_adapter": {
             "adapter_name": poppy_result.adapter_name,
             "protocol_version": poppy_result.protocol_version,
+            "draft_generated": poppy_result.document is not None,
             "output_file": poppy_result.output_filename if poppy_result.document is not None else None,
+            "desk_poppy_sha256": resolved_desk_sha,
             "auto_published": poppy_result.auto_published,
             "status": poppy_result.status,
             "reconciliation": poppy_result.reconciliation,
@@ -1136,6 +1700,12 @@ def export_capability_profile(
             "refusal_reasons": poppy_result.refusal_reasons,
         },
     }
+
+    # Final fail-closed privacy/URL/secret validation across the ENTIRE export trace.
+    trace_errors: list[str] = []
+    _scan_object_strings(export_trace, "export-trace.json", trace_errors, check_emails=True, check_urls=True)
+    if trace_errors:
+        raise ValueError("export-trace.json failed privacy validation: " + "; ".join(trace_errors))
 
     return {
         "public_profile": public_profile,
@@ -1173,29 +1743,60 @@ def write_export_bundle(out_dir: Path, bundle: dict[str, Any]) -> dict[str, Path
     }
 
 
-def _scan_object_strings(value: Any, path: str, errors: list[str], *, check_emails: bool) -> None:
-    if isinstance(value, str):
-        for rule in find_text_secrets(value):
-            errors.append(f"{path}: contains secret-shaped content ({rule})")
-        if check_emails:
-            for _ in find_disallowed_emails(value):
-                errors.append(f"{path}: contains email outside approved safe domains")
-    elif isinstance(value, list):
-        for idx, item in enumerate(value):
-            _scan_object_strings(item, f"{path}[{idx}]", errors, check_emails=check_emails)
-    elif isinstance(value, dict):
-        for key, item in value.items():
-            _scan_object_strings(item, f"{path}.{key}", errors, check_emails=check_emails)
+def _check_bound_independent_completion(
+    profile_data: dict[str, Any],
+    jid: str,
+    verification_result: dict[str, Any] | None,
+) -> str | None:
+    """Return error message if independently_completed lacks a valid bound external proof."""
+    if verification_result is None:
+        return "'independently_completed' requires a validated external verification_result bound to this profile"
+    vr_errors = validate_verification_result(verification_result)
+    if vr_errors:
+        return "attached verification_result is invalid: " + "; ".join(vr_errors)
+    if verification_result.get("evaluator", {}).get("mode") != "independent_runtime_eval":
+        return "'independently_completed' requires evaluator.mode='independent_runtime_eval'"
+    expected_digest = sha256_json(profile_data)
+    if verification_result.get("capability_profile_digest") != expected_digest:
+        return "attached verification_result capability_profile_digest does not match this profile"
+    merchant_origin = (profile_data.get("merchant") or {}).get("origin")
+    if not merchant_origin or verification_result.get("merchant_origin") != merchant_origin:
+        return "attached verification_result merchant_origin does not match this profile"
+    row = next(
+        (r for r in (verification_result.get("results") or []) if isinstance(r, dict) and r.get("journey_id") == jid),
+        None,
+    )
+    if row is None:
+        return f"attached verification_result has no result entry for journey {jid!r}"
+    if row.get("authoritative_outcome") != "independently_completed":
+        return f"attached verification_result authoritative_outcome for {jid!r} is not 'independently_completed'"
+    step = row.get("actual_named_assistant_step") or {}
+    counts = step.get("raw_counts") or {}
+    readback = row.get("authoritative_readback") or {}
+    if step.get("observation_status") != "observed" or (counts.get("completed") or 0) < 1:
+        return f"attached verification_result lacks observed completed run for {jid!r}"
+    if (
+        readback.get("verified") is not True
+        or not _nonempty_str(readback.get("system_of_record"))
+        or not _nonempty_str(readback.get("evidence_ref"))
+    ):
+        return f"attached verification_result lacks attributable authoritative_readback for {jid!r}"
+    return None
 
 
-def validate_capability_profile(data: Any, *, public: bool = False) -> list[str]:
-    """Validate an internal or public capability profile against schema + fail-closed rules."""
+def validate_capability_profile(
+    data: Any,
+    *,
+    public: bool = False,
+    verification_result: dict[str, Any] | None = None,
+) -> list[str]:
+    """Validate an internal or public capability profile against full nested schema + fail-closed rules."""
     errors: list[str] = []
     if not isinstance(data, dict):
         return ["/: expected JSON object"]
 
     expected_top = {
-        "schema_version", "artifact_kind", "artifact_guarantee",
+        "schema_version", "artifact_kind", "artifact_sensitivity", "artifact_guarantee",
         "merchant", "source_inputs", "journeys",
     }
     for key in sorted(set(data) - expected_top):
@@ -1210,6 +1811,13 @@ def validate_capability_profile(data: Any, *, public: bool = False) -> list[str]
         errors.append(f"/artifact_kind: expected one of {ARTIFACT_KINDS}")
     if public and artifact_kind != "public_capability_profile":
         errors.append("/artifact_kind: public validation requires 'public_capability_profile'")
+    sensitivity = data.get("artifact_sensitivity")
+    if sensitivity not in ARTIFACT_SENSITIVITIES:
+        errors.append(f"/artifact_sensitivity: expected one of {ARTIFACT_SENSITIVITIES}")
+    elif artifact_kind == "internal_capability_profile" and sensitivity != INTERNAL_SENSITIVITY:
+        errors.append(f"/artifact_sensitivity: internal profile requires {INTERNAL_SENSITIVITY!r}")
+    elif artifact_kind == "public_capability_profile" and sensitivity != PUBLIC_SENSITIVITY:
+        errors.append(f"/artifact_sensitivity: public profile requires {PUBLIC_SENSITIVITY!r}")
     if data.get("artifact_guarantee") != ARTIFACT_GUARANTEE:
         errors.append(f"/artifact_guarantee: expected {ARTIFACT_GUARANTEE!r}")
 
@@ -1218,19 +1826,66 @@ def validate_capability_profile(data: Any, *, public: bool = False) -> list[str]
         errors.append("/merchant: expected object")
     else:
         allowed_merchant = {"name", "origin", "source_mode", "read_at", "contact", "desk_discovery"}
+        required_merchant = {"name", "origin", "source_mode", "read_at"}
         for key in sorted(set(merchant) - allowed_merchant):
             errors.append(f"/merchant/{key}: unexpected field")
-        for key in ("name", "origin", "read_at"):
+        for key in sorted(required_merchant - set(merchant)):
+            errors.append(f"/merchant/{key}: required")
+        for key in ("name", "read_at"):
             if not _nonempty_str(merchant.get(key)):
                 errors.append(f"/merchant/{key}: expected non-empty string")
         if merchant.get("source_mode") not in ("code", "docs"):
             errors.append("/merchant/source_mode: expected 'code' or 'docs'")
-        if _nonempty_str(merchant.get("origin")):
-            _, _, origin_err = normalize_public_origin(merchant["origin"])
-            if origin_err and public:
-                errors.append(f"/merchant/origin: {origin_err}")
-            elif not merchant["origin"].startswith("https://"):
-                errors.append("/merchant/origin: must start with https://")
+
+        origin_val = merchant.get("origin")
+        if origin_val is not None:
+            norm_o, _, origin_err = normalize_public_origin(origin_val)
+            if origin_err or norm_o != origin_val:
+                errors.append(f"/merchant/origin: {origin_err or 'must be canonical lowercase https:// origin'}")
+
+        if "contact" in merchant:
+            contact = merchant["contact"]
+            if not isinstance(contact, dict):
+                errors.append("/merchant/contact: expected object")
+            else:
+                for key in sorted(set(contact) - {"phone", "url", "hours"}):
+                    errors.append(f"/merchant/contact/{key}: unexpected field")
+                for key in ("phone", "hours"):
+                    if key in contact and not _nonempty_str(contact[key]):
+                        errors.append(f"/merchant/contact/{key}: expected non-empty string")
+                if "url" in contact:
+                    ok, reason = validate_public_url(contact["url"], allow_tel=False, allow_fragment=False)
+                    if not ok:
+                        errors.append(f"/merchant/contact/url: {reason}")
+
+        if "desk_discovery" in merchant:
+            if public or artifact_kind == "public_capability_profile":
+                errors.append("/merchant/desk_discovery: internal desk discovery metadata is forbidden in public profile")
+            dd = merchant["desk_discovery"]
+            if not isinstance(dd, dict):
+                errors.append("/merchant/desk_discovery: expected object")
+            else:
+                allowed_dd = {"has_act_desk", "desk_origin", "desk_mcp_url", "bridge_present", "bridge_open_blocking"}
+                req_dd = {"has_act_desk", "bridge_present", "bridge_open_blocking"}
+                for key in sorted(set(dd) - allowed_dd):
+                    errors.append(f"/merchant/desk_discovery/{key}: unexpected field")
+                for key in sorted(req_dd - set(dd)):
+                    errors.append(f"/merchant/desk_discovery/{key}: required")
+                if type(dd.get("has_act_desk")) is not bool:
+                    errors.append("/merchant/desk_discovery/has_act_desk: expected boolean")
+                if type(dd.get("bridge_present")) is not bool:
+                    errors.append("/merchant/desk_discovery/bridge_present: expected boolean")
+                bob = dd.get("bridge_open_blocking")
+                if not isinstance(bob, list) or not all(_nonempty_str(item) for item in bob):
+                    errors.append("/merchant/desk_discovery/bridge_open_blocking: expected array of non-empty strings")
+                if dd.get("desk_origin") is not None:
+                    _, _, err = normalize_public_origin(dd["desk_origin"])
+                    if err:
+                        errors.append(f"/merchant/desk_discovery/desk_origin: {err}")
+                if dd.get("desk_mcp_url") is not None:
+                    ok, reason = validate_public_url(dd["desk_mcp_url"], allow_tel=False, allow_fragment=False)
+                    if not ok:
+                        errors.append(f"/merchant/desk_discovery/desk_mcp_url: {reason}")
 
     source_inputs = data.get("source_inputs")
     if not isinstance(source_inputs, dict):
@@ -1282,8 +1937,13 @@ def validate_capability_profile(data: Any, *, public: bool = False) -> list[str]
         status = journey.get("status")
         if status not in JOURNEY_STATUSES:
             errors.append(f"{at}/status: invalid status")
-        if journey.get("verification_level") not in VERIFICATION_LEVELS:
+        vlevel = journey.get("verification_level")
+        if vlevel not in VERIFICATION_LEVELS:
             errors.append(f"{at}/verification_level: invalid verification_level")
+        elif vlevel == "independently_completed":
+            bound_err = _check_bound_independent_completion(data, str(jid or ""), verification_result)
+            if bound_err:
+                errors.append(f"{at}/verification_level: {bound_err}")
 
         interfaces = journey.get("interfaces")
         if not isinstance(interfaces, list):
@@ -1291,11 +1951,16 @@ def validate_capability_profile(data: Any, *, public: bool = False) -> list[str]
         else:
             if public and status == "supported" and not interfaces:
                 errors.append(f"{at}/interfaces: supported public journey must have at least one valid interface")
+            expected_iface_keys = {"kind", "url", "description", "auth_active", "auth_mechanism", "source_action_ids"}
             for i_idx, iface in enumerate(interfaces):
                 iat = f"{at}/interfaces/{i_idx}"
                 if not isinstance(iface, dict):
                     errors.append(f"{iat}: expected object")
                     continue
+                for key in sorted(set(iface) - expected_iface_keys):
+                    errors.append(f"{iat}/{key}: unexpected field")
+                for key in sorted(expected_iface_keys - set(iface)):
+                    errors.append(f"{iat}/{key}: required")
                 if iface.get("kind") not in INTERFACE_KINDS:
                     errors.append(f"{iat}/kind: invalid interface kind")
                 if not _nonempty_str(iface.get("description")):
@@ -1304,20 +1969,31 @@ def validate_capability_profile(data: Any, *, public: bool = False) -> list[str]
                     errors.append(f"{iat}/auth_active: expected boolean")
                 if iface.get("auth_mechanism") not in AUTH_MECHANISMS:
                     errors.append(f"{iat}/auth_mechanism: invalid auth_mechanism")
-                if public:
-                    url = iface.get("url")
-                    allow_tel = iface.get("kind") == "staff_handoff"
-                    if url is None and not allow_tel:
+                sids = iface.get("source_action_ids")
+                if not isinstance(sids, list) or not all(_nonempty_str(s) for s in sids):
+                    errors.append(f"{iat}/source_action_ids: expected array of non-empty strings")
+                url = iface.get("url")
+                allow_tel = iface.get("kind") == "staff_handoff"
+                if url is None:
+                    if public and not allow_tel:
                         errors.append(f"{iat}/url: non-staff public interface requires a valid https:// URL")
-                    elif url is not None:
-                        ok, reason = validate_public_url(url, allow_tel=allow_tel)
-                        if not ok:
-                            errors.append(f"{iat}/url: {reason}")
+                else:
+                    ok, reason = validate_public_url(url, allow_tel=allow_tel, allow_fragment=False)
+                    if not ok:
+                        errors.append(f"{iat}/url: {reason}")
 
         req = journey.get("requirements")
         if not isinstance(req, dict):
             errors.append(f"{at}/requirements: expected object")
         else:
+            expected_req = {"inputs", "material_terms", "identity", "consent_write_approval", "staff_fallback"}
+            for key in sorted(set(req) - expected_req):
+                errors.append(f"{at}/requirements/{key}: unexpected field")
+            for key in sorted(expected_req - set(req)):
+                errors.append(f"{at}/requirements/{key}: required")
+            inputs_val = req.get("inputs")
+            if not isinstance(inputs_val, list) or not all(_nonempty_str(item) for item in inputs_val):
+                errors.append(f"{at}/requirements/inputs: expected array of non-empty strings")
             terms = req.get("material_terms")
             if not isinstance(terms, dict) or set(terms) != set(MATERIAL_TERM_KEYS):
                 errors.append(f"{at}/requirements/material_terms: must contain exact keys {MATERIAL_TERM_KEYS}")
@@ -1326,18 +2002,46 @@ def validate_capability_profile(data: Any, *, public: bool = False) -> list[str]
                     if not _nonempty_str(terms.get(tkey)):
                         errors.append(f"{at}/requirements/material_terms/{tkey}: expected non-empty string")
             ident = req.get("identity")
-            if not isinstance(ident, dict) or ident.get("kind") not in IDENTITY_KINDS or type(ident.get("required")) is not bool:
-                errors.append(f"{at}/requirements/identity: invalid identity object")
+            if not isinstance(ident, dict):
+                errors.append(f"{at}/requirements/identity: expected object")
+            else:
+                for key in sorted(set(ident) - {"required", "kind", "details"}):
+                    errors.append(f"{at}/requirements/identity/{key}: unexpected field")
+                if (
+                    ident.get("kind") not in IDENTITY_KINDS
+                    or type(ident.get("required")) is not bool
+                    or not _nonempty_str(ident.get("details"))
+                ):
+                    errors.append(f"{at}/requirements/identity: invalid identity object")
             consent = req.get("consent_write_approval")
-            if (
-                not isinstance(consent, dict)
-                or consent.get("mechanism") not in CONSENT_MECHANISMS
-                or type(consent.get("required")) is not bool
-            ):
-                errors.append(f"{at}/requirements/consent_write_approval: invalid consent object")
+            if not isinstance(consent, dict):
+                errors.append(f"{at}/requirements/consent_write_approval: expected object")
+            else:
+                for key in sorted(set(consent) - {"required", "mechanism", "notes"}):
+                    errors.append(f"{at}/requirements/consent_write_approval/{key}: unexpected field")
+                if (
+                    consent.get("mechanism") not in CONSENT_MECHANISMS
+                    or type(consent.get("required")) is not bool
+                    or not _nonempty_str(consent.get("notes"))
+                ):
+                    errors.append(f"{at}/requirements/consent_write_approval: invalid consent object")
             fb = req.get("staff_fallback")
-            if not isinstance(fb, dict) or type(fb.get("available")) is not bool or not _nonempty_str(fb.get("channel")):
-                errors.append(f"{at}/requirements/staff_fallback: invalid staff_fallback object")
+            if not isinstance(fb, dict):
+                errors.append(f"{at}/requirements/staff_fallback: expected object")
+            else:
+                for key in sorted(set(fb) - {"available", "channel", "target", "notes"}):
+                    errors.append(f"{at}/requirements/staff_fallback/{key}: unexpected field")
+                if (
+                    type(fb.get("available")) is not bool
+                    or not _nonempty_str(fb.get("channel"))
+                    or not _nonempty_str(fb.get("notes"))
+                    or (fb.get("target") is not None and not _nonempty_str(fb.get("target")))
+                ):
+                    errors.append(f"{at}/requirements/staff_fallback: invalid staff_fallback object")
+                elif fb.get("target") is not None:
+                    ok, reason = validate_public_url(fb["target"], allow_tel=True, allow_fragment=False)
+                    if not ok:
+                        errors.append(f"{at}/requirements/staff_fallback/target: {reason}")
 
         evidence = journey.get("source_evidence")
         if not isinstance(evidence, list):
@@ -1345,15 +2049,24 @@ def validate_capability_profile(data: Any, *, public: bool = False) -> list[str]
         else:
             if public and not evidence:
                 errors.append(f"{at}/source_evidence: public journey requires at least one source_evidence entry")
+            expected_ev = {"evidence_id", "source_file", "ref", "source_digest", "summary"}
             for e_idx, ev in enumerate(evidence):
                 eat = f"{at}/source_evidence/{e_idx}"
                 if not isinstance(ev, dict):
                     errors.append(f"{eat}: expected object")
                     continue
+                for key in sorted(set(ev) - expected_ev):
+                    errors.append(f"{eat}/{key}: unexpected field")
+                for key in sorted(expected_ev - set(ev)):
+                    errors.append(f"{eat}/{key}: required")
                 if ev.get("source_file") not in EVIDENCE_SOURCES:
                     errors.append(f"{eat}/source_file: invalid source_file")
                 if not _nonempty_str(ev.get("evidence_id")) or not _nonempty_str(ev.get("ref")):
                     errors.append(f"{eat}: evidence_id and ref required")
+                if ev.get("source_file") == "inspected_url":
+                    ok, reason = validate_public_url(ev.get("ref"), allow_tel=False, allow_fragment=True)
+                    if not ok:
+                        errors.append(f"{eat}/ref: {reason}")
                 if not isinstance(ev.get("source_digest"), str) or not SHA256_RE.fullmatch(ev["source_digest"]):
                     errors.append(f"{eat}/source_digest: expected sha256:<64 hex>")
                 if not _nonempty_str(ev.get("summary")):
@@ -1363,6 +2076,11 @@ def validate_capability_profile(data: Any, *, public: bool = False) -> list[str]
         if not isinstance(vis, dict):
             errors.append(f"{at}/public_visibility: expected object")
         else:
+            expected_vis = {"approved_for_public_disclosure", "approved_by", "approved_at", "reason"}
+            for key in sorted(set(vis) - expected_vis):
+                errors.append(f"{at}/public_visibility/{key}: unexpected field")
+            for key in sorted(expected_vis - set(vis)):
+                errors.append(f"{at}/public_visibility/{key}: required")
             approved = vis.get("approved_for_public_disclosure")
             if type(approved) is not bool:
                 errors.append(f"{at}/public_visibility/approved_for_public_disclosure: expected boolean")
@@ -1376,9 +2094,8 @@ def validate_capability_profile(data: Any, *, public: bool = False) -> list[str]
             if not _nonempty_str(vis.get("reason")):
                 errors.append(f"{at}/public_visibility/reason: expected non-empty string")
 
-    if public:
-        _scan_object_strings(data, "", errors, check_emails=True)
-
+    # Enforce secret + unsafe embedded URL checks on BOTH internal portable and public profiles.
+    _scan_object_strings(data, "", errors, check_emails=public, check_urls=True)
     return errors
 
 
@@ -1521,6 +2238,17 @@ def validate_verification_result(data: Any) -> list[str]:
             if type(readback.get("verified")) is not bool:
                 errors.append(f"{at}/authoritative_readback/verified: expected boolean")
 
+            completed_positive = isinstance(counts, dict) and type(counts.get("completed")) is int and counts["completed"] > 0
+            if readback.get("verified") is True or completed_positive:
+                if not _nonempty_str(readback.get("system_of_record")):
+                    errors.append(
+                        f"{at}/authoritative_readback/system_of_record: non-empty string required when completed > 0 or verified=true"
+                    )
+                if not _nonempty_str(readback.get("evidence_ref")):
+                    errors.append(
+                        f"{at}/authoritative_readback/evidence_ref: non-empty string required when completed > 0 or verified=true"
+                    )
+
         # Strict separation: independently_completed requires observed run + >=1 completed + verified readback.
         if outcome == "independently_completed":
             if obs_status != "observed":
@@ -1533,5 +2261,5 @@ def validate_verification_result(data: Any) -> list[str]:
         if obs_status == "not_observed" and outcome in ("independently_completed", "reaches_final_confirmation_only"):
             errors.append(f"{at}/authoritative_outcome: not_observed cannot claim {outcome!r}")
 
-    _scan_object_strings(data, "", errors, check_emails=True)
+    _scan_object_strings(data, "", errors, check_emails=True, check_urls=True)
     return errors

@@ -1,6 +1,7 @@
 {
   "artifact_guarantee": "spec_valid_declaration_only_not_runtime_proof",
   "artifact_kind": "internal_capability_profile",
+  "artifact_sensitivity": "internal_restricted_do_not_publish",
   "journeys": [
     {
       "interfaces": [
@@ -75,14 +76,14 @@
           "ref": "OH-04 (status=decided)",
           "source_digest": "sha256:c4fb6697549ae0b55208fc2a4ae6f07af1ee929dc60dd803ab1cfcff868e7d86",
           "source_file": "decisions.json",
-          "summary": "No customer accounts exist; guests book on the public web page and call staff for changes or cancellations. Note: Publish verified public booking links and staff handoff rules only."
+          "summary": "No customer accounts exist; guests book on the public web page and call staff for changes or cancellations."
         },
         {
           "evidence_id": "EV-DEC-OH-10",
           "ref": "OH-10 (status=decided)",
           "source_digest": "sha256:c4fb6697549ae0b55208fc2a4ae6f07af1ee929dc60dd803ab1cfcff868e7d86",
           "source_file": "decisions.json",
-          "summary": "Booking uses the public website form; rescheduling and cancellations are handled intentionally by phone staff. Note: Send new bookings to the public web form; hand reschedules and cancellations to phone staff."
+          "summary": "Booking uses the public website form; rescheduling and cancellations are handled intentionally by phone staff."
         },
         {
           "evidence_id": "EV-URL-BOOK-1",
@@ -165,7 +166,7 @@
           "ref": "OH-10 (status=decided)",
           "source_digest": "sha256:c4fb6697549ae0b55208fc2a4ae6f07af1ee929dc60dd803ab1cfcff868e7d86",
           "source_file": "decisions.json",
-          "summary": "Booking uses the public website form; rescheduling and cancellations are handled intentionally by phone staff. Note: Send new bookings to the public web form; hand reschedules and cancellations to phone staff."
+          "summary": "Booking uses the public website form; rescheduling and cancellations are handled intentionally by phone staff."
         },
         {
           "evidence_id": "EV-URL-CHANGE-1",
@@ -247,7 +248,7 @@
           "ref": "OH-10 (status=decided)",
           "source_digest": "sha256:c4fb6697549ae0b55208fc2a4ae6f07af1ee929dc60dd803ab1cfcff868e7d86",
           "source_file": "decisions.json",
-          "summary": "Booking uses the public website form; rescheduling and cancellations are handled intentionally by phone staff. Note: Send new bookings to the public web form; hand reschedules and cancellations to phone staff."
+          "summary": "Booking uses the public website form; rescheduling and cancellations are handled intentionally by phone staff."
         },
         {
           "evidence_id": "EV-URL-CANCEL-1",

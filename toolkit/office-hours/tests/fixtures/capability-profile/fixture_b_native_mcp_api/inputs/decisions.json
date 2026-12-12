@@ -30,6 +30,197 @@
       "note": "In-house API and MCP server maintained by Ridge Cycles engineering."
     },
     {
+      "id": "OH-02",
+      "status": "decided",
+      "found": "Ridge Cycles targets Claude, ChatGPT, Gemini, and Muse.",
+      "citations": [
+        "https://ridge-cycles.example/docs/api#overview"
+      ],
+      "asked": "Which assistants do your customers use, and is this a private connection or a public listing?",
+      "options": [
+        {
+          "key": "a",
+          "label": "Start with private connections in Claude, ChatGPT, Gemini and Muse.",
+          "cost": "Test a connection in each assistant.",
+          "requires_note": true
+        },
+        {
+          "key": "b",
+          "label": "Start with a smaller private set or seek a public listing.",
+          "cost": "Some customers wait, or listing rules add review and setup.",
+          "requires_note": true
+        }
+      ],
+      "recommended": "a",
+      "changes": [
+        "map.intent.assistants"
+      ],
+      "answer": "a",
+      "answered_by": "ops@example.test",
+      "at": "2026-12-09T14:15:00Z",
+      "note": "Start with private connections in Claude, ChatGPT, Gemini, and Muse."
+    },
+    {
+      "id": "OH-03",
+      "status": "decided",
+      "found": "Ridge Cycles operates desk.ridge-cycles.example for the ACT desk.",
+      "citations": [
+        "https://ridge-cycles.example/docs/api#hosting"
+      ],
+      "asked": "Where will the connection be served, and under what name customers will see?",
+      "options": [
+        {
+          "key": "a",
+          "label": "Use a stable address we control and the name customers know.",
+          "cost": "Someone owns hosting, certificates and uptime.",
+          "requires_note": true
+        },
+        {
+          "key": "b",
+          "label": "Use a managed host with a stable endpoint and the name customers know.",
+          "cost": "Reserve the URL and agree who owns TLS, renewals and uptime. Losing the managed endpoint can mean reconnecting customers.",
+          "requires_note": true
+        }
+      ],
+      "recommended": "a",
+      "changes": [
+        "bridge.business",
+        "map.blockers"
+      ],
+      "answer": "a",
+      "answered_by": "ops@example.test",
+      "at": "2026-12-09T14:15:00Z",
+      "note": "Serve the ACT desk at https://desk.ridge-cycles.example under the name Ridge Cycles."
+    },
+    {
+      "id": "OH-04",
+      "status": "decided",
+      "found": "Existing customer accounts support OAuth 2.0 and email verification codes for the front door.",
+      "citations": [
+        "https://ridge-cycles.example/docs/api#auth"
+      ],
+      "asked": "Your sign-in cannot give an outside application limited access. Which way forward? (a) the front door, (b) a sign-in service you already pay for, (c) public information only",
+      "options": [
+        {
+          "key": "a",
+          "label": "Use the front door with our current sign-in.",
+          "cost": "Add the fixed private bridge calls."
+        },
+        {
+          "key": "b",
+          "label": "Use a sign-in service we already pay for.",
+          "cost": "Verify every requirement in the authorization needs table. This version has no worked example for that route.",
+          "requires_note": true
+        },
+        {
+          "key": "c",
+          "label": "Offer only public information.",
+          "cost": "No signed-in account or booking reads."
+        }
+      ],
+      "recommended": "a",
+      "changes": [
+        "bridge.signin",
+        "map.blockers"
+      ],
+      "answer": "a",
+      "answered_by": "ops@example.test",
+      "at": "2026-12-09T14:15:00Z",
+      "note": "Use the front door with existing customer accounts."
+    },
+    {
+      "id": "OH-05",
+      "status": "decided",
+      "found": "Ridge Cycles API can look up customers by email and deliver a verification code.",
+      "citations": [
+        "https://ridge-cycles.example/docs/api#auth"
+      ],
+      "asked": "How should a customer prove who they are in the connect window: their password, a code typed from email, or both?",
+      "options": [
+        {
+          "key": "a",
+          "label": "Use the existing password.",
+          "cost": "Reuse the business's password verification through the private bridge."
+        },
+        {
+          "key": "b",
+          "label": "Use a typed email code.",
+          "cost": "Add delivery and lookup, handle mail delays and provide a password account for reviewers when supported."
+        },
+        {
+          "key": "c",
+          "label": "Offer both.",
+          "cost": "Maintain both methods and verify that both resolve the same account."
+        }
+      ],
+      "recommended": "b",
+      "changes": [
+        "bridge.signin.methods"
+      ],
+      "answer": "b",
+      "answered_by": "ops@example.test",
+      "at": "2026-12-09T14:15:00Z",
+      "note": "Use a typed email code for connect verification."
+    },
+    {
+      "id": "OH-06",
+      "status": "decided",
+      "found": "Account creation stays on the Ridge Cycles website.",
+      "citations": [
+        "https://ridge-cycles.example/docs/api#customers"
+      ],
+      "asked": "May someone with no account create one from the assistant?",
+      "options": [
+        {
+          "key": "a",
+          "label": "No. Send new customers to sign up on the site first.",
+          "cost": "Some new customers stop."
+        },
+        {
+          "key": "b",
+          "label": "Yes, with the same details our form asks for.",
+          "cost": "Add account creation and measure sign-ups from chat."
+        }
+      ],
+      "recommended": "a",
+      "changes": [
+        "bridge.signin.new_accounts"
+      ],
+      "answer": "a",
+      "answered_by": "ops@example.test",
+      "at": "2026-12-09T14:15:00Z",
+      "note": "Send new customers to sign up on the site first."
+    },
+    {
+      "id": "OH-07",
+      "status": "decided",
+      "found": "Service catalog and availability summary can be read without signing in.",
+      "citations": [
+        "https://ridge-cycles.example/docs/api#catalog"
+      ],
+      "asked": "Should one operation work with no sign-in, to say what you offer?",
+      "options": [
+        {
+          "key": "a",
+          "label": "Expose one read-only description of what we offer.",
+          "cost": "Maintain the public description and its limit."
+        },
+        {
+          "key": "b",
+          "label": "Require sign-in for every operation.",
+          "cost": "Customers must connect before seeing what is available."
+        }
+      ],
+      "recommended": "a",
+      "changes": [
+        "bridge.open_operation"
+      ],
+      "answer": "a",
+      "answered_by": "ops@example.test",
+      "at": "2026-12-09T14:15:00Z",
+      "note": "Expose one read-only capability summary without sign-in."
+    },
+    {
       "id": "OH-08",
       "status": "decided",
       "found": "Booking list endpoint returns only the signed-in member's service appointments.",
@@ -102,6 +293,683 @@
         "A-02": "needs_approval",
         "A-03": "needs_approval"
       }
+    },
+    {
+      "id": "OH-10",
+      "status": "not_applicable",
+      "found": "All actions in the Ridge Cycles inventory are signed-in customer reads or writes; no separate public or staff-only actions are listed.",
+      "citations": [
+        "https://ridge-cycles.example/docs/api#overview"
+      ],
+      "asked": "For each listed action, which site or staff hand-offs must the assistant respect, and which actions should it omit?",
+      "options": [
+        {
+          "key": "a",
+          "label": "Hand account closure, identity checks and staff work back to the site or staff.",
+          "cost": "Customers leave the conversation for those steps."
+        },
+        {
+          "key": "b",
+          "label": "Keep selected unsupported actions out of the assistant entirely.",
+          "cost": "Customers receive no assisted route for those actions."
+        }
+      ],
+      "recommended": "a",
+      "changes": [
+        "map.actions[].mark"
+      ],
+      "reason": "No candidate actions apply to OH-10 in this inventory."
+    },
+    {
+      "id": "OH-11",
+      "status": "decided",
+      "found": "Each service appointment belongs to the signed-in member account only.",
+      "citations": [
+        "https://ridge-cycles.example/docs/api#customers"
+      ],
+      "asked": "Can one person act for another here (a parent, an employee, a second driver)? Where is that recorded?",
+      "options": [
+        {
+          "key": "a",
+          "label": "Use the signed-in person's own account only.",
+          "cost": "People who share duties must use existing site or staff arrangements."
+        },
+        {
+          "key": "b",
+          "label": "Allow named delegates where our records prove their scope.",
+          "cost": "Define roles, affected accounts and withdrawal before enabling delegation.",
+          "requires_note": true
+        }
+      ],
+      "recommended": "a",
+      "changes": [
+        "map.actions[].who"
+      ],
+      "answer": "a",
+      "answered_by": "ops@example.test",
+      "at": "2026-12-09T14:15:00Z",
+      "note": "Restrict every request to the signed-in member's own account."
+    },
+    {
+      "id": "OH-12",
+      "status": "decided",
+      "found": "Account summary returns member display name and active bikes; service bookings are read via A-04.",
+      "citations": [
+        "https://ridge-cycles.example/docs/api#customers"
+      ],
+      "asked": "Which customer-facing account fields does the account summary return today, and which live on another page or in a separate response?",
+      "options": [
+        {
+          "key": "a",
+          "label": "The summary already contains all customer-facing account fields.",
+          "cost": "Verify the field list against the current account page or response.",
+          "requires_note": true
+        },
+        {
+          "key": "b",
+          "label": "The summary has a subset and other fields require another read.",
+          "cost": "Record the missing fields and the source that serves them.",
+          "requires_note": true
+        }
+      ],
+      "recommended": "a",
+      "changes": [
+        "bridge.calls.account",
+        "bridge.operations"
+      ],
+      "answer": "a",
+      "answered_by": "ops@example.test",
+      "at": "2026-12-09T14:15:00Z",
+      "note": "Account summary returns display name and bikes; bookings come from list_service_bookings."
+    },
+    {
+      "id": "OH-13",
+      "status": "decided",
+      "found": "Customers can be linked to the web service portal when needed.",
+      "citations": [
+        "https://ridge-cycles.example/service/book#form"
+      ],
+      "asked": "Must everything happen in the chat, or may a step send the customer to your site?",
+      "options": [
+        {
+          "key": "a",
+          "label": "Give text and a link where the customer needs the site.",
+          "cost": "Customers switch surfaces for the linked step."
+        },
+        {
+          "key": "b",
+          "label": "Require every step in chat.",
+          "cost": "Deeper steps wait for a later build and assistant support."
+        }
+      ],
+      "recommended": "a",
+      "changes": [
+        "map.intent"
+      ],
+      "answer": "a",
+      "answered_by": "ops@example.test",
+      "at": "2026-12-09T14:15:00Z",
+      "note": "Provide text and a verified link whenever the customer needs the site."
+    },
+    {
+      "id": "OH-14",
+      "status": "decided",
+      "found": "Connected assistants can be revoked by the customer or automatically on password change or account closure.",
+      "citations": [
+        "https://ridge-cycles.example/docs/api#auth"
+      ],
+      "asked": "How does a customer end an assistant's access, and when must you end it for them?",
+      "options": [
+        {
+          "key": "a",
+          "label": "Offer Connected assistants and revoke access for password changes and account closure.",
+          "cost": "Connect the two business events to revocation and keep ordinary site sign-out separate.",
+          "requires_note": true
+        },
+        {
+          "key": "b",
+          "label": "Route withdrawal through staff and define other revocation events.",
+          "cost": "Staff must handle requests and explain when access ends.",
+          "requires_note": true
+        }
+      ],
+      "recommended": "a",
+      "changes": [
+        "bridge.withdrawal"
+      ],
+      "answer": "a",
+      "answered_by": "ops@example.test",
+      "at": "2026-12-09T14:15:00Z",
+      "note": "Revoke on password_change and account_closed, plus manual revocation in account settings."
+    },
+    {
+      "id": "OH-15",
+      "status": "decided",
+      "found": "Standard rate limits apply to signed and unsigned requests.",
+      "citations": [
+        "https://ridge-cycles.example/docs/api#limits"
+      ],
+      "asked": "How many requests a minute is reasonable for one customer, and for callers who have not signed in?",
+      "options": [
+        {
+          "key": "a",
+          "label": "Start at 60 signed-in requests and 120 unsigned requests per minute.",
+          "cost": "Measure actual demand before changing the limits."
+        },
+        {
+          "key": "b",
+          "label": "Set different limits from 30 to 120 per minute.",
+          "cost": "Check expected traffic and retest both limits.",
+          "requires_note": true
+        }
+      ],
+      "recommended": "a",
+      "changes": [
+        "bridge.limits"
+      ],
+      "answer": "a",
+      "answered_by": "ops@example.test",
+      "at": "2026-12-09T14:15:00Z",
+      "note": "Use 60 requests/min signed and 120 requests/min unsigned."
+    },
+    {
+      "id": "OH-16",
+      "status": "decided",
+      "found": "Ridge Cycles maintains a synthetic staging customer dataset for integration testing.",
+      "citations": [
+        "https://ridge-cycles.example/docs/api#staging"
+      ],
+      "asked": "How will assistant hosts and customer browsers reach the connection and sign-in from outside the network, given any firewall, bot filter or staging login?",
+      "options": [
+        {
+          "key": "a",
+          "label": "Expose the connection and sign-in routes through the existing edge controls.",
+          "cost": "Set exceptions for the needed routes and verify external access while keeping account checks in place.",
+          "requires_note": true
+        },
+        {
+          "key": "b",
+          "label": "Expose a dedicated connector hostname and keep the main site controls in place.",
+          "cost": "Maintain the extra hostname and certificates, and verify that hosted sign-in and callbacks remain reachable.",
+          "requires_note": true
+        }
+      ],
+      "recommended": "a",
+      "changes": [
+        "map.blockers"
+      ],
+      "answer": "a",
+      "answered_by": "ops@example.test",
+      "at": "2026-12-09T14:15:00Z",
+      "note": "Use two synthetic staging customer accounts in the disposable test environment."
+    },
+    {
+      "id": "OH-17",
+      "status": "decided",
+      "found": "A disposable staging copy of the booking service is available for verification.",
+      "citations": [
+        "https://ridge-cycles.example/docs/api#staging"
+      ],
+      "asked": "Is there a staging copy, and can you give two test customers who sign in with no extra step?",
+      "options": [
+        {
+          "key": "a",
+          "label": "Provide a staging copy and two test customers with ordinary sign-in.",
+          "cost": "Maintain the copy and test records.",
+          "requires_note": true
+        },
+        {
+          "key": "b",
+          "label": "Use a separate sandbox with seeded test customers and equivalent sign-in.",
+          "cost": "Keep sandbox settings and fixtures representative and rerun the checks on staging before using live customer records.",
+          "requires_note": true
+        }
+      ],
+      "recommended": "a",
+      "changes": [
+        "map.blockers"
+      ],
+      "answer": "a",
+      "answered_by": "ops@example.test",
+      "at": "2026-12-09T14:15:00Z",
+      "note": "Run verification against the disposable Ridge Cycles staging instance."
+    },
+    {
+      "id": "OH-18",
+      "status": "decided",
+      "found": "Ridge Cycles engineering runs scheduled health checks on the adapter and desk.",
+      "citations": [
+        "https://ridge-cycles.example/docs/api#ops"
+      ],
+      "asked": "Who is told when this breaks, and who rereads the set-up steps when an app moves a menu?",
+      "options": [
+        {
+          "key": "a",
+          "label": "Name one owner and rerun the check on a schedule.",
+          "cost": "The owner handles alerts and updates when menus or setup change.",
+          "requires_note": true
+        },
+        {
+          "key": "b",
+          "label": "Assign a team and check manually after reported failures.",
+          "cost": "Problems may sit unnoticed longer.",
+          "requires_note": true
+        }
+      ],
+      "recommended": "a",
+      "changes": [
+        "map.open_decisions"
+      ],
+      "answer": "a",
+      "answered_by": "ops@example.test",
+      "at": "2026-12-09T14:15:00Z",
+      "note": "Owned by Ridge Cycles engineering with a daily automated check."
+    },
+    {
+      "id": "OH-19",
+      "status": "decided",
+      "found": "Internal shop mechanic notes are excluded from API responses returned to assistants.",
+      "citations": [
+        "https://ridge-cycles.example/docs/api#customers"
+      ],
+      "asked": "Everything returned goes to the assistant maker's servers. Is there anything a customer's account shows that you may not pass on?",
+      "options": [
+        {
+          "key": "a",
+          "label": "List excluded fields now and describe the returned fields on approval.",
+          "cost": "Review every result and the approval copy.",
+          "requires_note": true
+        },
+        {
+          "key": "b",
+          "label": "Withhold account reads until someone can review the fields.",
+          "cost": "Customers must use the site for those reads in the meantime."
+        }
+      ],
+      "recommended": "a",
+      "changes": [
+        "bridge.operations",
+        "map.actions[].mark"
+      ],
+      "answer": "a",
+      "answered_by": "ops@example.test",
+      "at": "2026-12-09T14:15:00Z",
+      "note": "Exclude internal mechanic notes and billing IDs; return appointment time, package, and bike nickname only."
+    },
+    {
+      "id": "OH-20",
+      "status": "decided",
+      "found": "Bicycle tune-ups do not involve regulated health or identity documents.",
+      "citations": [
+        "https://ridge-cycles.example/policies#service-terms"
+      ],
+      "asked": "Does anything here involve health, identity documents or a regulator?",
+      "options": [
+        {
+          "key": "a",
+          "label": "Hand any such steps to staff or the existing trusted workflow.",
+          "cost": "Customers complete the sensitive step outside chat."
+        },
+        {
+          "key": "b",
+          "label": "Keep the whole affected workflow out of the connection.",
+          "cost": "The assistant offers fewer services."
+        }
+      ],
+      "recommended": "a",
+      "changes": [
+        "map.actions[].mark"
+      ],
+      "answer": "a",
+      "answered_by": "ops@example.test",
+      "at": "2026-12-09T14:15:00Z",
+      "note": "Hand any exceptional identity or warranty disputes directly to shop staff."
+    },
+    {
+      "id": "OH-21",
+      "status": "decided",
+      "found": "Serving host desk.ridge-cycles.example and email-code sign-in are stable.",
+      "citations": [
+        "https://ridge-cycles.example/docs/api#hosting"
+      ],
+      "asked": "Will the address and the sign-in arrangement stay as they are?",
+      "options": [
+        {
+          "key": "a",
+          "label": "Set both before the first customer connects.",
+          "cost": "Reserve the address and keep the sign-in arrangement supported."
+        },
+        {
+          "key": "b",
+          "label": "Plan a named cutover for an upcoming host or sign-in change.",
+          "cost": "Test both arrangements with a pilot, budget for reconnects, and tell customers who need to reconnect when the change takes effect.",
+          "requires_note": true
+        }
+      ],
+      "recommended": "a",
+      "changes": [
+        "map.open_decisions"
+      ],
+      "answer": "a",
+      "answered_by": "ops@example.test",
+      "at": "2026-12-09T14:15:00Z",
+      "note": "Host and sign-in arrangement are finalized before customer connections."
+    },
+    {
+      "id": "OH-22",
+      "status": "decided",
+      "found": "Only retail bicycle service customers use this connection initially.",
+      "citations": [
+        "https://ridge-cycles.example/docs/api#overview"
+      ],
+      "asked": "Is there a second kind of customer (a supplier, a professional) who would use an assistant too?",
+      "options": [
+        {
+          "key": "a",
+          "label": "Name other groups now and serve one group first.",
+          "cost": "The remaining groups wait.",
+          "requires_note": true
+        },
+        {
+          "key": "b",
+          "label": "Require every group at the first release.",
+          "cost": "Additional roles and workflows need a later version.",
+          "requires_note": true
+        }
+      ],
+      "recommended": "a",
+      "changes": [
+        "map.intent"
+      ],
+      "answer": "a",
+      "answered_by": "ops@example.test",
+      "at": "2026-12-09T14:15:00Z",
+      "note": "Serve retail service customers first; fleet accounts are out of scope."
+    },
+    {
+      "id": "OH-23",
+      "status": "decided",
+      "found": "Listing upcoming service bookings (A-04) is the first workflow.",
+      "citations": [
+        "https://ridge-cycles.example/docs/api#rest-bookings"
+      ],
+      "asked": "Of the things a customer can do, which one should work first?",
+      "options": [
+        {
+          "key": "a",
+          "label": "Start with the most frequent customer-scoped read.",
+          "cost": "Writes and deeper work wait.",
+          "requires_note": true
+        },
+        {
+          "key": "b",
+          "label": "Start with a rarer read that solves a bigger customer problem.",
+          "cost": "Fewer customers may use the first connection.",
+          "requires_note": true
+        }
+      ],
+      "recommended": "a",
+      "changes": [
+        "map.first_workflow"
+      ],
+      "answer": "a",
+      "answered_by": "ops@example.test",
+      "at": "2026-12-09T14:15:00Z",
+      "note": "Start with A-04 (list_service_bookings) before preparing any write."
+    },
+    {
+      "id": "OH-24",
+      "status": "not_applicable",
+      "found": "All actions marked needs_approval (A-01, A-02, A-03) have money='none' because payment is collected in-shop at pickup.",
+      "citations": [
+        "https://ridge-cycles.example/policies#service-terms"
+      ],
+      "asked": "Which system can prove that outcome? What do the terms consist of, and what makes them stale? How is payment taken today, and how does the business learn it succeeded? What is the cancellation policy? What is the refund policy? What happens on retries and duplicates today? What happens when the business cannot fulfil after payment?",
+      "options": [
+        {
+          "key": "a",
+          "label": "Record the existing payment and booking rules, with sources and gaps.",
+          "cost": "Read the payment, cancellation and retry paths now for the approval chapter.",
+          "requires_note": true
+        },
+        {
+          "key": "b",
+          "label": "Defer answers until the payment and booking owners can confirm them.",
+          "cost": "The approval chapter waits on the unresolved gaps."
+        }
+      ],
+      "recommended": "a",
+      "changes": [
+        "map.open_decisions"
+      ],
+      "reason": "No money-moving actions are marked needs_approval in this inventory."
+    },
+    {
+      "id": "OH-25",
+      "status": "decided",
+      "found": "Existing customer-scoped API and MCP surfaces carry customer authority.",
+      "citations": [
+        "https://ridge-cycles.example/docs/api#overview"
+      ],
+      "asked": "You already have an interface for other software. Should the connection use it, and does it charge or behave differently?",
+      "options": [
+        {
+          "key": "a",
+          "label": "Reuse the strongest complete surface that carries the customer's authority.",
+          "cost": "Check plan and region, scope, result lookup, test mode and any extra fees or behavioral differences."
+        },
+        {
+          "key": "b",
+          "label": "Write an in-app bridge beside the business's own handlers.",
+          "cost": "Maintain the bridge calls and use the existing authorization and policy checks."
+        },
+        {
+          "key": "c",
+          "label": "Use a hosted link only for a human step.",
+          "cost": "With no scoped read-back, report only that the customer was handed off."
+        }
+      ],
+      "recommended": "a",
+      "changes": [
+        "bridge.implementation"
+      ],
+      "answer": "a",
+      "answered_by": "ops@example.test",
+      "at": "2026-12-09T14:15:00Z",
+      "note": "Reuse the existing documented customer-scoped adapter interface."
+    },
+    {
+      "id": "OH-26",
+      "status": "decided",
+      "found": "Operations identify customers via member_id and booking_reference without collecting street addresses.",
+      "citations": [
+        "https://ridge-cycles.example/docs/api#customers"
+      ],
+      "asked": "Does any operation need a precise address or another personal detail as an input?",
+      "options": [
+        {
+          "key": "a",
+          "label": "Use an existing customer reference.",
+          "cost": "Resolve and authorize it in the business's own service."
+        },
+        {
+          "key": "b",
+          "label": "Hand off steps that still need the full detail.",
+          "cost": "Customers disclose it on the site or to staff, outside chat."
+        }
+      ],
+      "recommended": "a",
+      "changes": [
+        "map.actions[].notes"
+      ],
+      "answer": "a",
+      "answered_by": "ops@example.test",
+      "at": "2026-12-09T14:15:00Z",
+      "note": "Use member_id and booking_reference; no street address input is required."
+    },
+    {
+      "id": "OH-27",
+      "status": "decided",
+      "found": "Account emails are normalized to trimmed lowercase before lookup.",
+      "citations": [
+        "https://ridge-cycles.example/docs/api#customers"
+      ],
+      "asked": "How do you store and compare sign-in identifiers? Does the database comparison ignore accents or case, and what happens to whitespace?",
+      "options": [
+        {
+          "key": "a",
+          "label": "Store identifiers lower-cased and compare exactly.",
+          "cost": "Align registration and lookup with the front door's NFKC and lower-case normalization. Check for existing identifiers that would collide before changing storage.",
+          "requires_note": true
+        },
+        {
+          "key": "b",
+          "label": "Store identifiers as typed and compare case-insensitively in the business.",
+          "cost": "Preserve display spelling and verify that the business compares the front door's NFKC-normalized, lower-cased input with the intended unique account. Check accent and width differences.",
+          "requires_note": true
+        },
+        {
+          "key": "c",
+          "label": "Keep case-sensitive identifier matching.",
+          "cost": "Password sign-in through the front door is unavailable because it NFKC-normalizes and lower-cases the input. Use an independently supported method or keep signed-in access on the site.",
+          "requires_note": true
+        }
+      ],
+      "recommended": "a",
+      "changes": [
+        "bridge.signin",
+        "bridge.calls",
+        "map.blockers"
+      ],
+      "answer": "a",
+      "answered_by": "ops@example.test",
+      "at": "2026-12-09T14:15:00Z",
+      "note": "Store account emails lower-cased and trimmed, comparing exact lowercase strings."
+    },
+    {
+      "id": "OH-28",
+      "status": "decided",
+      "found": "Booking status returns current appointment state and directs customers to refresh if changed.",
+      "citations": [
+        "https://ridge-cycles.example/docs/api#rest-bookings"
+      ],
+      "asked": "What should the assistant report when a record is stale or a hold has lapsed by the time it reads it?",
+      "options": [
+        {
+          "key": "a",
+          "label": "Return the current effective state with a clear label and next step.",
+          "cost": "Calculate the displayed state during the read without changing records. Keep the site's wording and time rules in sync.",
+          "requires_note": true
+        },
+        {
+          "key": "b",
+          "label": "Withhold stale details and direct the customer to the site for an update.",
+          "cost": "The assistant cannot explain the current result until the customer checks the site.",
+          "requires_note": true
+        }
+      ],
+      "recommended": "a",
+      "changes": [
+        "bridge.operations[].requirements"
+      ],
+      "answer": "a",
+      "answered_by": "ops@example.test",
+      "at": "2026-12-09T14:15:00Z",
+      "note": "Return current effective appointment status and note if a slot has changed."
+    },
+    {
+      "id": "OH-29",
+      "status": "decided",
+      "found": "Approved connections persist across desk restarts; in-progress approvals restart cleanly.",
+      "citations": [
+        "https://ridge-cycles.example/docs/api#ops"
+      ],
+      "asked": "Which connections and pending approvals must still work after the front door restarts?",
+      "options": [
+        {
+          "key": "a",
+          "label": "Keep approved connections and have customers restart any pending approval.",
+          "cost": "Keep the front door's durable data on persistent storage. Customers caught mid-approval start again.",
+          "requires_note": true
+        },
+        {
+          "key": "b",
+          "label": "Keep approved connections and in-progress approvals.",
+          "cost": "Add and test persistent approval state before promising resumption. The current build preserves grants and restarts pending approvals.",
+          "requires_note": true
+        }
+      ],
+      "recommended": "a",
+      "changes": [
+        "map.open_decisions"
+      ],
+      "answer": "a",
+      "answered_by": "ops@example.test",
+      "at": "2026-12-09T14:15:00Z",
+      "note": "Persist approved customer grants across restarts; restart any pending approval."
+    },
+    {
+      "id": "OH-30",
+      "status": "decided",
+      "found": "Requests arrive directly at the desk host without a shared multi-tenant proxy.",
+      "citations": [
+        "https://ridge-cycles.example/docs/api#limits"
+      ],
+      "asked": "Does a reverse proxy or load balancer sit in front of the front door, and which address should key the unsigned request limit?",
+      "options": [
+        {
+          "key": "a",
+          "label": "Use the direct network peer address, or intentionally share one limit per proxy.",
+          "cost": "A shared proxy address also shares the limit across callers routed through it.",
+          "requires_note": true
+        },
+        {
+          "key": "b",
+          "label": "Key the unsigned limit on each caller at a trusted proxy boundary.",
+          "cost": "Enforce per-caller limits at the proxy and account for the front door's shared per-peer limit. Keying the front door itself on a forwarded caller address needs an implementation change and verification.",
+          "requires_note": true
+        }
+      ],
+      "recommended": "a",
+      "changes": [
+        "bridge.limits",
+        "map.open_decisions"
+      ],
+      "answer": "a",
+      "answered_by": "ops@example.test",
+      "at": "2026-12-09T14:15:00Z",
+      "note": "Key unsigned rate limits on direct peer IP."
+    },
+    {
+      "id": "OH-31",
+      "status": "decided",
+      "found": "Operations lead reviewed the documented actions A-01 through A-04 against shop workflows.",
+      "citations": [
+        "https://ridge-cycles.example/docs/api#overview"
+      ],
+      "asked": "Here are the things the documentation describes. Is anything a customer can do missing?",
+      "options": [
+        {
+          "key": "a",
+          "label": "The inventory covers every customer action.",
+          "cost": "Review any action whose effects are still unknown before enabling it."
+        },
+        {
+          "key": "b",
+          "label": "Add customer actions missing from the documentation.",
+          "cost": "Name each missing action. Record what it reads or changes and where the customer does it. Keep unsupported behavior open.",
+          "requires_note": true
+        }
+      ],
+      "recommended": "a",
+      "changes": [
+        "inventory.actions",
+        "map.blockers"
+      ],
+      "answer": "a",
+      "answered_by": "ops@example.test",
+      "at": "2026-12-09T14:15:00Z",
+      "note": "Confirmed A-01 through A-04 cover all customer service appointment actions."
     }
   ]
 }

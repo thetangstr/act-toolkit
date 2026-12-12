@@ -17,7 +17,9 @@
       "exclusion_reasons": [],
       "interface_traces": [
         {
+          "candidate_index": 0,
           "decision": "exported",
+          "interface_id": "book:iface:0",
           "kind": "signed_out_web",
           "reason": "validated_public_https_url",
           "url": "https://harbor-kayak.example/book"
@@ -40,7 +42,9 @@
       "exclusion_reasons": [],
       "interface_traces": [
         {
+          "candidate_index": 0,
           "decision": "exported",
+          "interface_id": "change:iface:0",
           "kind": "staff_handoff",
           "reason": "validated_tel_target",
           "url": "tel:+1-555-0101"
@@ -62,7 +66,9 @@
       "exclusion_reasons": [],
       "interface_traces": [
         {
+          "candidate_index": 0,
           "decision": "exported",
+          "interface_id": "cancel:iface:0",
           "kind": "staff_handoff",
           "reason": "validated_tel_target",
           "url": "tel:+1-555-0101"
@@ -83,6 +89,8 @@
   "poppy_adapter": {
     "adapter_name": "poppy",
     "auto_published": false,
+    "desk_poppy_sha256": null,
+    "draft_generated": true,
     "field_mappings": [
       {
         "source_field": "merchant.name",
@@ -122,8 +130,8 @@
     "refusal_reasons": [],
     "status": "minimal_draft_no_api_or_mcp"
   },
-  "profile_digest": "sha256:12ad70853e54763b9d2394c5d59a5e188214cfc4c9cfac4e8093be6400ee8edb",
-  "public_profile_digest": "sha256:cfc9ed1f6a71300e6c7742758909945b5137f9b2499f4117bdf49e8d9ff37e2c",
+  "profile_digest": "sha256:37649062a480aef1f28b22805aaedefbafed0362e61bccf04ee9798f822004c0",
+  "public_profile_digest": "sha256:9297a589235f648426eddebf8648294e7a573a6a943206d76e778577cdde33d2",
   "redactions": [],
   "source_inputs": {
     "bridge.json": {

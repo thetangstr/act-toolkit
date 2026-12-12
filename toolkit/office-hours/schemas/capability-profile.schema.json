@@ -13,6 +13,12 @@
         "public_capability_profile"
       ]
     },
+    "artifact_sensitivity": {
+      "enum": [
+        "internal_restricted_do_not_publish",
+        "public_approved_projection"
+      ]
+    },
     "artifact_guarantee": {
       "const": "spec_valid_declaration_only_not_runtime_proof"
     },
@@ -25,7 +31,10 @@
           "pattern": "\\S"
         },
         "origin": {
-          "type": "string",
+          "type": [
+            "string",
+            "null"
+          ],
           "pattern": "^https://[^\\s/?#]+$"
         },
         "source_mode": {
@@ -485,6 +494,7 @@
   "required": [
     "schema_version",
     "artifact_kind",
+    "artifact_sensitivity",
     "artifact_guarantee",
     "merchant",
     "source_inputs",
@@ -496,12 +506,38 @@
       "if": {
         "properties": {
           "artifact_kind": {
+            "const": "internal_capability_profile"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "artifact_sensitivity": {
+            "const": "internal_restricted_do_not_publish"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "artifact_kind": {
             "const": "public_capability_profile"
           }
         }
       },
       "then": {
         "properties": {
+          "artifact_sensitivity": {
+            "const": "public_approved_projection"
+          },
+          "merchant": {
+            "not": {
+              "required": [
+                "desk_discovery"
+              ]
+            }
+          },
           "journeys": {
             "items": {
               "properties": {

@@ -32,6 +32,7 @@ class ProtocolAdapter(Protocol):
         public_profile: dict[str, Any],
         *,
         desk_poppy: dict[str, Any] | None = None,
+        desk_discovery: dict[str, Any] | None = None,
     ) -> AdapterResult:
         """Build a validated protocol draft strictly from a public capability profile."""
         ...

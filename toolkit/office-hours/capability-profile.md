@@ -25,8 +25,16 @@ This extension reuses those existing Component 1 files directly:
   it, public export fails closed.
 - **Strict separation of declaration vs. runtime proof.** Every generated
   profile carries `artifact_guarantee: "spec_valid_declaration_only_not_runtime_proof"`.
-  A spec-valid profile or Poppy draft is discovery/declaration metadata only; it
-  is never proof that any assistant discovered it or completed a transaction.
+  Internal profiles carry `artifact_sensitivity: "internal_restricted_do_not_publish"`
+  (with secrets and unsafe routes redacted before persisting); public exports
+  carry `artifact_sensitivity: "public_approved_projection"` and strip internal
+  desk discovery metadata and raw decision notes. A spec-valid profile or Poppy
+  draft is discovery/declaration metadata only; it is never proof that any
+  assistant discovered it or completed a transaction.
+- **No stale cached overrides.** `oh.py export-profile` always rebuilds from the
+  current validated Component 1 inputs and disclosure approvals. When
+  `--profile` is supplied, exact canonical agreement with the freshly built
+  profile is required so revoked approvals or tampered fields always fail closed.
 
 ## 2. Versioned, protocol-neutral capability profile (`schema_version: "1.0"`)
 
@@ -68,9 +76,13 @@ Each journey strictly separates four concerns:
      linking back to `inventory.json`, `decisions.json`, `map.json`,
      `bridge.json`, `survey/findings.jsonl`, or inspected public URLs.
    - `verification_level`: strictly distinct `declared`, `observed`, or
-     `independently_completed`. Component 1 alone never grants
-     `independently_completed` from self-declaration or docs alone; that level
-     requires an independent authoritative readback result.
+     `independently_completed`. Component 1 rejects self-asserted
+     `independently_completed` in `build-profile`, `validate-profile`, and
+     `export-profile` unless bound to a validated external
+     `verification-result.json` (`evaluator.mode: "independent_runtime_eval"`,
+     matching `capability_profile_digest`, `completed >= 1`, and attributable
+     `authoritative_readback` with non-null `system_of_record` and
+     `evidence_ref`).
    - `public_visibility`: separate per-journey merchant approval
      (`approved_for_public_disclosure`, `approved_by`, `approved_at`, `reason`).
      Export fails closed whenever `source_evidence` is empty or
@@ -93,10 +105,12 @@ discovery protocol:
    bespoke file; merchants can publish or paste it in help pages or developer
    docs.
 3. **`export-trace.json`** — auditable before/after trace mapping each input
-   file digest and evidence ID to the internal profile, public profile, and
-   Poppy draft, plus every excluded journey, rejected interface, redacted
-   field (recording rule and field path without echoing raw secrets), and
-   adapter omission/refusal reason.
+   file digest, optional consumed `--desk-poppy` digest (`desk_poppy_sha256`),
+   and evidence ID to the internal profile, public profile, and Poppy draft.
+   Excluded journeys, rejected interfaces, and desk conflicts emit only opaque
+   IDs/digests, reason codes, and sanitized field-level summaries — never
+   echoing excluded/rejected URLs, private paths, or raw query tokens. The
+   entire trace passes final privacy, URL, and secret validation before write.
 
 ## 4. Narrow adapter seam and Poppy 1.0 draft exporter
 
@@ -108,35 +122,53 @@ explicitly requested.
 
 ### Poppy 1.0 draft rules (`poppy.draft.json`)
 
+- **Offline subset conformance scope.** The offline adapter conforms strictly to
+  this repository's existing ACT desk Poppy 1.0 subset (`desk/actdesk/server.py`,
+  matching `protocol_version`, `organization`, and `apis[]` with `type`, `url`,
+  and `description`). Without external normative Poppy 1.0 conformance vectors
+  in this offline repository, REST entries and organization-only minimal drafts
+  are treated as strict subset drafts rather than live-platform certification.
 - **Draft only, never auto-published.** Review and publish manually on the
   merchant's serving origin at `/.well-known/poppy.json`.
-- **Exact serving origin.** Uses the merchant's lowercase `https://` origin
-  (dropping default port `:443`) for `organization.domain`, matching
-  `desk/actdesk/server.py`.
-- **No invented Poppy fields and no false-active auth.** Emits only verified
-  Poppy 1.0 section 3 fields: `protocol_version: "1.0"`,
-  `organization: {"name", "domain"}`, and `apis[]` **only** when real,
-  evidence-grounded, publicly approved `existing_mcp` (`type: "mcp"`) or
-  `existing_api` (`type: "rest"`) endpoints exist. Never fabricates an `/mcp`
-  route, never invents `browser`/`web` fields, and never marks auth/OAuth as
-  active when it is not.
+- **Explicit canonical serving origin required.** Uses the merchant's lowercase
+  `https://` origin (dropping default port `:443` and rejecting shorthand/non-public
+  IPs, invalid RFC 1035/1123 host labels, and reserved/internal hosts) for
+  `organization.domain`. If the serving origin is missing or invalid, draft
+  generation is refused cleanly (`draft_generated: false`, no fabricated
+  domain, and explicit refusal reason in `export-trace.json`).
+- **Per-interface grounding, strict booleans, and no false-active auth.** Emits
+  `apis[]` **only** when real, per-interface evidence-grounded, publicly
+  approved `existing_mcp` (`type: "mcp"`) or `existing_api` (`type: "rest"`)
+  endpoints exist in `inventory.json`, `bridge.json`, or survey findings.
+  Boolean flags require strict JSON booleans, `map.json` restrictions apply
+  before requested status, and `auth_active: true` requires matching source
+  evidence. Never fabricates an `/mcp` route, never invents `browser`/`web`
+  fields, and never marks auth/OAuth as active when ungrounded.
 - **Refusal of unsupported claims.**
   - For a browser-only or staff-only merchant with publicly approved journeys
-    but no real API/MCP endpoint, emits a minimal spec-valid organization-only
-    draft (`protocol_version` + `organization`, no `apis`) and records every
-    non-API channel in `export-trace.json` under `poppy_adapter.omitted_claims`.
-  - If no publicly approved journeys remain or the merchant origin is invalid,
-    refuses to emit `poppy.draft.json` and records exact `refusal_reasons`.
-- **ACT desk reconciliation.** Inspects optional `desk_discovery`,
-  `bridge.json`, and an optional `--desk-poppy` snapshot of ACT desk's
-  `/.well-known/poppy.json` route, reporting one of three explicit states:
-  - `standalone_no_desk` — merchant does not run an ACT desk.
+    and a valid explicit serving origin but no real API/MCP endpoint, emits a
+    minimal organization-only draft (`protocol_version` + `organization`, no
+    `apis`) and records every non-API channel in `export-trace.json` under
+    `poppy_adapter.omitted_claims`.
+  - If no publicly approved journeys remain or the merchant origin is missing or
+    invalid, refuses to emit `poppy.draft.json` (`draft_generated: false`) and
+    records exact `refusal_reasons`.
+- **ACT desk reconciliation.** Validates consumed `bridge.json` fields and
+  checks bridge blockers **before** returning `standalone_no_desk`. When a desk
+  snapshot is supplied, validates snapshot shape and URLs, compares configured
+  `desk_origin` and `desk_mcp_url` against the snapshot before allowing genuine
+  separate-host deployments, and flags unknown or contradictory auth/scope
+  metadata for owner review, reporting one of three explicit states:
+  - `standalone_no_desk` — merchant does not run an ACT desk and has no open
+    bridge blockers.
   - `reconciled_with_act_desk` — draft aligns with the ACT desk's serving
-    origin and `/mcp` endpoint (or runs on a separate host/subdomain without
-    overlapping `/.well-known/poppy.json`).
-  - `conflict_requires_owner_resolution` — same-origin `organization.name` or
-    `apis` mismatch against the ACT desk's `/.well-known/poppy.json`, or
-    `bridge.json` still has `open_blocking` decisions. Never silently conflicts.
+    origin and `/mcp` endpoint (or runs on a separate verified host/subdomain
+    whose configured origin and MCP endpoint match the desk snapshot cleanly).
+  - `conflict_requires_owner_resolution` — bridge blockers remain open,
+    configured desk origin/endpoint contradicts the snapshot, snapshot declares
+    unknown/contradictory auth or scopes, snapshot contains invalid/unsafe URLs,
+    or same-origin `organization.name` / `apis` disagree. Never silently
+    conflicts and never echoes raw unsafe snapshot URLs into traces.
 
 ## 5. Attachable runtime result contract (`verification-result.schema.json`)
 

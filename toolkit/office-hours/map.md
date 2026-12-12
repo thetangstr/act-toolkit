@@ -50,7 +50,6 @@ Existing interview gaps remain available for later work:
 `paid-not-accepted-undefined`, and `hosts-undefined`. Name any uncovered gap
 and say which work must wait for an answer.
 
-Once the map is validated, you can build and export a verified merchant
-capability profile and Poppy 1.0 draft directly from `inventory.json`,
-`decisions.json`, `map.json`, and optional `bridge.json` using
-[capability-profile.md](capability-profile.md).
+After map validation and separate merchant public disclosure approval, you can
+export a capability profile declaration and optional Poppy 1.0 draft from these
+files via [capability-profile.md](capability-profile.md).
