@@ -56,24 +56,24 @@
       "source_evidence": [
         {
           "evidence_id": "EV-A-01-INV",
-          "ref": "A-01 (https://cedar-spa.example/book#session-form)",
+          "ref": "A-01",
           "source_digest": "sha256:46335546d1897110d1f2907290590b03a061b60698f1a7be03b364a4ff6064da",
           "source_file": "inventory.json",
-          "summary": "Book a massage session (who=signed-in customer, reached_today=page, confidence=documented)."
+          "summary": "Customer action A-01 is recorded in the merchant inventory."
         },
         {
           "evidence_id": "EV-A-01-MAP",
           "ref": "A-01 (mark=hand_off)",
           "source_digest": "sha256:0ab836a09b0e5cff70ef34e566a9aaac9ee4d834620096755c6e45a46753597e",
           "source_file": "map.json",
-          "summary": "Direct customers to the authenticated web booking portal."
+          "summary": "Enablement map entry A-01 (mark=hand_off)."
         },
         {
           "evidence_id": "EV-DEC-OH-09",
           "ref": "OH-09 (status=decided)",
           "source_digest": "sha256:7459fc97da0fd2b9bb971751ee8834d483b4b71bb8f5a78b6aa5dba8e6344284",
           "source_file": "decisions.json",
-          "summary": "Booking happens on the signed-in web portal; reschedule behavior is unconfirmed; cancellations are staff-only."
+          "summary": "Office-hours decision OH-09 (status=decided)."
         }
       ],
       "status": "supported",
@@ -118,24 +118,24 @@
       "source_evidence": [
         {
           "evidence_id": "EV-A-02-INV",
-          "ref": "A-02 (https://cedar-spa.example/help#reschedule)",
+          "ref": "A-02",
           "source_digest": "sha256:46335546d1897110d1f2907290590b03a061b60698f1a7be03b364a4ff6064da",
           "source_file": "inventory.json",
-          "summary": "Reschedule a massage session (who=signed-in customer, reached_today=page, confidence=unknown)."
+          "summary": "Customer action A-02 is recorded in the merchant inventory."
         },
         {
           "evidence_id": "EV-A-02-MAP",
           "ref": "A-02 (mark=hand_off)",
           "source_digest": "sha256:0ab836a09b0e5cff70ef34e566a9aaac9ee4d834620096755c6e45a46753597e",
           "source_file": "map.json",
-          "summary": "Online reschedule behavior is unconfirmed and remains unknown."
+          "summary": "Enablement map entry A-02 (mark=hand_off)."
         },
         {
           "evidence_id": "EV-DEC-OH-09",
           "ref": "OH-09 (status=decided)",
           "source_digest": "sha256:7459fc97da0fd2b9bb971751ee8834d483b4b71bb8f5a78b6aa5dba8e6344284",
           "source_file": "decisions.json",
-          "summary": "Booking happens on the signed-in web portal; reschedule behavior is unconfirmed; cancellations are staff-only."
+          "summary": "Office-hours decision OH-09 (status=decided)."
         }
       ],
       "status": "unknown",
@@ -194,24 +194,24 @@
       "source_evidence": [
         {
           "evidence_id": "EV-A-03-INV",
-          "ref": "A-03 (https://cedar-spa.example/policies#cancellations)",
+          "ref": "A-03",
           "source_digest": "sha256:46335546d1897110d1f2907290590b03a061b60698f1a7be03b364a4ff6064da",
           "source_file": "inventory.json",
-          "summary": "Cancel a massage session (who=signed-in customer, reached_today=staff only, confidence=documented)."
+          "summary": "Customer action A-03 is recorded in the merchant inventory."
         },
         {
           "evidence_id": "EV-A-03-MAP",
           "ref": "A-03 (mark=hand_off)",
           "source_digest": "sha256:0ab836a09b0e5cff70ef34e566a9aaac9ee4d834620096755c6e45a46753597e",
           "source_file": "map.json",
-          "summary": "Cancellations are handled exclusively by front-desk staff."
+          "summary": "Enablement map entry A-03 (mark=hand_off)."
         },
         {
           "evidence_id": "EV-DEC-OH-09",
           "ref": "OH-09 (status=decided)",
           "source_digest": "sha256:7459fc97da0fd2b9bb971751ee8834d483b4b71bb8f5a78b6aa5dba8e6344284",
           "source_file": "decisions.json",
-          "summary": "Booking happens on the signed-in web portal; reschedule behavior is unconfirmed; cancellations are staff-only."
+          "summary": "Office-hours decision OH-09 (status=decided)."
         }
       ],
       "status": "intentional_human_handoff",

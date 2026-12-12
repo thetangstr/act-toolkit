@@ -70,11 +70,15 @@ Each journey strictly separates four concerns:
      `"unknown"` when unconfirmed, never silently omitted).
    - `identity`: whether sign-in or contact details are required.
    - `consent_write_approval`: whether human write approval is required and how.
-   - `staff_fallback`: available human channel, target, and notes.
+     A `needs_approval` map mark or a writing action always requires it.
+   - `staff_fallback`: available human channel, target, and notes. The target
+     must be the approved merchant contact or a grounded interface.
 4. **Evidence, verification level, and disclosure approval:**
    - `source_evidence[]`: concrete citations, IDs, and SHA-256 source digests
      linking back to `inventory.json`, `decisions.json`, `map.json`,
-     `bridge.json`, `survey/findings.jsonl`, or inspected public URLs.
+     `bridge.json`, `survey/findings.jsonl`, or inspected public URLs. The
+     public projection keeps only record IDs, digests and fixed-template
+     summaries; raw evidence text and locations stay in the internal profile.
    - `verification_level`: strictly distinct `declared`, `observed`, or
      `independently_completed`. Component 1 rejects self-asserted
      `independently_completed` in `build-profile`, `validate-profile`, and
@@ -140,6 +144,9 @@ explicitly requested.
   `apis[]` **only** when real, per-interface evidence-grounded, publicly
   approved `existing_mcp` (`type: "mcp"`) or `existing_api` (`type: "rest"`)
   endpoints exist in `inventory.json`, `bridge.json`, or survey findings.
+  Each interface must be vouched for by one action that `map.json` permits and
+  whose channel fits the interface kind, and a URL declared or observed as a
+  web page is never accepted as an API or MCP endpoint.
   Boolean flags require strict JSON booleans, `map.json` restrictions apply
   before requested status, and `auth_active: true` requires matching source
   evidence. Never fabricates an `/mcp` route, never invents `browser`/`web`
@@ -154,8 +161,9 @@ explicitly requested.
     invalid, refuses to emit `poppy.draft.json` (`draft_generated: false`) and
     records exact `refusal_reasons`.
 - **ACT desk reconciliation.** Validates consumed `bridge.json` fields and
-  checks bridge blockers **before** returning `standalone_no_desk`. When a desk
-  snapshot is supplied, validates snapshot shape and URLs, compares configured
+  checks bridge blockers **before** returning `standalone_no_desk`. A declared
+  desk needs its served snapshot (`--desk-poppy`); without one the result is a
+  conflict. With a snapshot, validates snapshot shape and URLs, compares configured
   `desk_origin` and `desk_mcp_url` against the snapshot before allowing genuine
   separate-host deployments, and flags unknown or contradictory auth/scope
   metadata for owner review, reporting one of three explicit states:

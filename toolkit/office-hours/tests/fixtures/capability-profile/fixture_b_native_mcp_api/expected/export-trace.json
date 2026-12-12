@@ -185,7 +185,7 @@
     "status": "draft_generated"
   },
   "profile_digest": "sha256:4d5723b189f4f8641204f9c21a6870c7866fba592974bdf626eace17f50f87f8",
-  "public_profile_digest": "sha256:2325531f9e8cdc391d7d0b2ca517418de0d92f84bdd298d6ebd64e9886695fe3",
+  "public_profile_digest": "sha256:7665a141e4939f89daef1ab692e2a4838e20db0c0e48a8b0062ceb64efba3a78",
   "redactions": [],
   "source_inputs": {
     "bridge.json": {

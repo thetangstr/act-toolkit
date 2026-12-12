@@ -67,31 +67,31 @@
       "source_evidence": [
         {
           "evidence_id": "EV-A-01-INV",
-          "ref": "A-01 (https://ridge-cycles.example/mcp#book, https://ridge-cycles.example/docs/api#mcp-book, https://ridge-cycles.example/service/book#form)",
+          "ref": "A-01",
           "source_digest": "sha256:6051c36e26d3d6187eb9302957f7147755c7e1f5a773cc5068f1d39189a1ac52",
           "source_file": "inventory.json",
-          "summary": "Book a bicycle tune-up (who=signed-in customer, reached_today=api, confidence=documented)."
+          "summary": "Customer action A-01 is recorded in the merchant inventory."
         },
         {
           "evidence_id": "EV-A-01-MAP",
           "ref": "A-01 (mark=needs_approval)",
           "source_digest": "sha256:0e104e67b4a65c3dcd372f6a9f579e602a335f9233e9874a94a2ee9b59e91174",
           "source_file": "map.json",
-          "summary": "Creates a tune-up booking through MCP or web portal after customer confirms terms."
+          "summary": "Enablement map entry A-01 (mark=needs_approval)."
         },
         {
           "evidence_id": "EV-DEC-OH-09",
           "ref": "OH-09 (status=decided)",
           "source_digest": "sha256:bee072748ef947c222bcedd91d1aaa052c9d55683aca4b17471385f3e7a98d77",
           "source_file": "decisions.json",
-          "summary": "Booking, rescheduling, and cancellation mutate service_appointment records; payment is collected in-shop at pickup."
+          "summary": "Office-hours decision OH-09 (status=decided)."
         },
         {
           "evidence_id": "EV-BRIDGE-NB-A-01",
           "ref": "not_built.A-01 (mark=needs_approval)",
           "source_digest": "sha256:3b9abe141316d907b4346d08252756617dfcb55f8d5564dcf35478ceaeed8d3d",
           "source_file": "bridge.json",
-          "summary": "Booking write requires explicit customer approval."
+          "summary": "Bridge specification entry not_built.A-01 (mark=needs_approval)."
         },
         {
           "evidence_id": "EV-URL-BOOK-1",
@@ -168,31 +168,31 @@
       "source_evidence": [
         {
           "evidence_id": "EV-A-02-INV",
-          "ref": "A-02 (https://ridge-cycles.example/mcp#change, https://ridge-cycles.example/docs/api#mcp-change, https://ridge-cycles.example/service/manage#reschedule)",
+          "ref": "A-02",
           "source_digest": "sha256:6051c36e26d3d6187eb9302957f7147755c7e1f5a773cc5068f1d39189a1ac52",
           "source_file": "inventory.json",
-          "summary": "Reschedule a bicycle tune-up (who=signed-in customer, reached_today=api, confidence=documented)."
+          "summary": "Customer action A-02 is recorded in the merchant inventory."
         },
         {
           "evidence_id": "EV-A-02-MAP",
           "ref": "A-02 (mark=needs_approval)",
           "source_digest": "sha256:0e104e67b4a65c3dcd372f6a9f579e602a335f9233e9874a94a2ee9b59e91174",
           "source_file": "map.json",
-          "summary": "Reschedules an existing tune-up through MCP or web portal after customer confirms new time."
+          "summary": "Enablement map entry A-02 (mark=needs_approval)."
         },
         {
           "evidence_id": "EV-DEC-OH-09",
           "ref": "OH-09 (status=decided)",
           "source_digest": "sha256:bee072748ef947c222bcedd91d1aaa052c9d55683aca4b17471385f3e7a98d77",
           "source_file": "decisions.json",
-          "summary": "Booking, rescheduling, and cancellation mutate service_appointment records; payment is collected in-shop at pickup."
+          "summary": "Office-hours decision OH-09 (status=decided)."
         },
         {
           "evidence_id": "EV-BRIDGE-NB-A-02",
           "ref": "not_built.A-02 (mark=needs_approval)",
           "source_digest": "sha256:3b9abe141316d907b4346d08252756617dfcb55f8d5564dcf35478ceaeed8d3d",
           "source_file": "bridge.json",
-          "summary": "Reschedule write requires explicit customer approval."
+          "summary": "Bridge specification entry not_built.A-02 (mark=needs_approval)."
         },
         {
           "evidence_id": "EV-URL-CHANGE-1",
@@ -257,31 +257,31 @@
       "source_evidence": [
         {
           "evidence_id": "EV-A-03-INV",
-          "ref": "A-03 (https://api.ridge-cycles.example/v1/appointments/cancel#cancel, https://ridge-cycles.example/docs/api#rest-cancel)",
+          "ref": "A-03",
           "source_digest": "sha256:6051c36e26d3d6187eb9302957f7147755c7e1f5a773cc5068f1d39189a1ac52",
           "source_file": "inventory.json",
-          "summary": "Cancel a bicycle tune-up (who=signed-in customer, reached_today=api, confidence=documented)."
+          "summary": "Customer action A-03 is recorded in the merchant inventory."
         },
         {
           "evidence_id": "EV-A-03-MAP",
           "ref": "A-03 (mark=needs_approval)",
           "source_digest": "sha256:0e104e67b4a65c3dcd372f6a9f579e602a335f9233e9874a94a2ee9b59e91174",
           "source_file": "map.json",
-          "summary": "Cancels an existing tune-up via REST API after customer confirms cancellation terms."
+          "summary": "Enablement map entry A-03 (mark=needs_approval)."
         },
         {
           "evidence_id": "EV-DEC-OH-09",
           "ref": "OH-09 (status=decided)",
           "source_digest": "sha256:bee072748ef947c222bcedd91d1aaa052c9d55683aca4b17471385f3e7a98d77",
           "source_file": "decisions.json",
-          "summary": "Booking, rescheduling, and cancellation mutate service_appointment records; payment is collected in-shop at pickup."
+          "summary": "Office-hours decision OH-09 (status=decided)."
         },
         {
           "evidence_id": "EV-BRIDGE-NB-A-03",
           "ref": "not_built.A-03 (mark=needs_approval)",
           "source_digest": "sha256:3b9abe141316d907b4346d08252756617dfcb55f8d5564dcf35478ceaeed8d3d",
           "source_file": "bridge.json",
-          "summary": "Cancel write requires explicit customer approval."
+          "summary": "Bridge specification entry not_built.A-03 (mark=needs_approval)."
         },
         {
           "evidence_id": "EV-URL-CANCEL-1",

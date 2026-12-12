@@ -17,6 +17,7 @@ from typing import Any
 
 from adapters import AdapterResult
 from adapters.poppy import PoppyAdapter
+from schema_check import load_schema, schema_errors
 from adapters.url_safety import (
     CREDENTIAL_QUERY_KEYS,
     EMAIL_RE,
@@ -335,7 +336,8 @@ def _is_auth_active_grounded(
         )
     if auth_mechanism == "poppy_session":
         return (
-            bridge is not None
+            kind == "existing_mcp"
+            and bridge is not None
             and can_grant_limited
             and not (bridge.get("open_blocking") or [])
         )
@@ -385,6 +387,7 @@ def _ground_interface(
     inventory_signin: dict[str, Any],
     redactions: list[dict[str, str]],
     notes: list[str],
+    web_page_endpoints: frozenset[tuple[str, str]] = frozenset(),
 ) -> tuple[dict[str, Any] | None, dict[str, Any] | None]:
     """Validate and ground one candidate interface -> (clean_interface, opaque_rejection_trace)."""
     iface_id = f"{jid}:iface:{idx}"
@@ -393,7 +396,7 @@ def _ground_interface(
         return None, {
             "candidate_index": idx,
             "interface_id": iface_id,
-            "kind": str(kind),
+            "kind": "unrecognized",
             "decision": "rejected",
             "reason": "invalid_interface_kind",
         }
@@ -443,40 +446,60 @@ def _ground_interface(
     if not marks or marks == {"not_offered"}:
         return _reject("rejected_map_not_offered")
 
-    # Kind compatibility with inventory action channel/audience.
-    if kind in ("existing_mcp", "existing_api"):
-        if not any(a.get("reached_today") == "api" for a in matched_actions):
-            return _reject("ungrounded_interface_kind_mismatch")
-    elif kind == "signed_out_web":
-        if not any(a.get("reached_today") in ("page", "api") and a.get("who") == "anyone" for a in matched_actions):
-            return _reject("ungrounded_interface_kind_mismatch")
-    elif kind == "authenticated_web":
-        if not any(a.get("reached_today") in ("page", "api") and a.get("who") != "staff" for a in matched_actions):
-            return _reject("ungrounded_interface_kind_mismatch")
-    elif kind == "staff_handoff":
-        if not (any(a.get("reached_today") == "staff only" for a in matched_actions) or "hand_off" in marks):
-            return _reject("ungrounded_interface_kind_mismatch")
+    # Ground per action: only actions that map.json permits (marked, not not_offered)
+    # and whose channel/audience fits this interface kind can vouch for it.
+    mark_by_action = {row.get("id"): row.get("mark") for row in matched_marks}
 
-    # Endpoint URL grounding per interface.
-    grounded_endpoints = _collect_grounded_endpoints(matched_actions, bridge, survey_endpoints)
+    def _kind_fits(action: dict[str, Any]) -> bool:
+        reached = action.get("reached_today")
+        if kind in ("existing_mcp", "existing_api"):
+            return reached == "api"
+        if kind == "signed_out_web":
+            return reached in ("page", "api") and action.get("who") == "anyone"
+        if kind == "authenticated_web":
+            return reached in ("page", "api") and action.get("who") != "staff"
+        return reached == "staff only" or mark_by_action.get(action.get("id")) == "hand_off"
+
+    permitted = [
+        a for a in matched_actions
+        if mark_by_action.get(a.get("id")) not in (None, "not_offered")
+    ]
+    if not permitted:
+        return _reject("rejected_map_not_offered")
+    eligible = [a for a in permitted if _kind_fits(a)]
+    if not eligible:
+        return _reject("ungrounded_interface_kind_mismatch")
+
+    # Endpoint URL grounding per interface, using only eligible actions' evidence.
+    grounding_actions = eligible
     if canon_url is not None:
-        if kind == "staff_handoff":
-            if canon_url.startswith("tel:"):
-                approved_phone = merchant_contact.get("phone")
-                if not approved_phone or canon_url != f"tel:{approved_phone}":
-                    return _reject("ungrounded_staff_contact_target")
-            else:
-                hp = canonical_host_and_path(canon_url)
-                contact_hp = canonical_host_and_path(merchant_contact["url"]) if merchant_contact.get("url") else None
-                if hp is None or (hp not in grounded_endpoints and hp != contact_hp):
-                    return _reject("ungrounded_interface_endpoint")
+        if kind == "staff_handoff" and canon_url.startswith("tel:"):
+            approved_phone = merchant_contact.get("phone")
+            if not approved_phone or canon_url != f"tel:{approved_phone}":
+                return _reject("ungrounded_staff_contact_target")
         else:
             hp = canonical_host_and_path(canon_url)
-            if hp is None or hp not in grounded_endpoints:
+            if hp is None:
                 return _reject("ungrounded_interface_endpoint")
+            vouching = [
+                a for a in eligible
+                if hp in _collect_grounded_endpoints([a], bridge, set())
+            ]
+            contact_hp = (
+                canonical_host_and_path(merchant_contact["url"]) if merchant_contact.get("url") else None
+            )
+            if vouching:
+                grounding_actions = vouching
+            elif hp in survey_endpoints or (kind == "staff_handoff" and hp == contact_hp):
+                grounding_actions = eligible
+            else:
+                return _reject("ungrounded_interface_endpoint")
+            # A URL declared or observed as a web page is never also an API/MCP endpoint.
+            if kind in ("existing_mcp", "existing_api") and hp in web_page_endpoints:
+                return _reject("endpoint_declared_as_web_page")
 
     # Ground auth_active=true claim; fail closed / downgrade if ungrounded.
-    if auth_active and not _is_auth_active_grounded(kind, auth_mech, matched_actions, inventory_signin, bridge):
+    if auth_active and not _is_auth_active_grounded(kind, auth_mech, grounding_actions, inventory_signin, bridge):
         auth_active = False
         notes.append(
             f"auth_active_downgraded:{jid}:iface:{idx}: ungrounded {auth_mech} auth claim downgraded to false."
@@ -491,7 +514,7 @@ def _ground_interface(
         "description": clean_desc,
         "auth_active": auth_active,
         "auth_mechanism": auth_mech,
-        "source_action_ids": [a["id"] for a in matched_actions],
+        "source_action_ids": [a["id"] for a in grounding_actions],
     }, None
 
 
@@ -515,7 +538,7 @@ def _derive_status(
             return "unknown"
         if marks == {"not_offered"}:
             return "unsupported"
-        if "not_offered" in marks and requested_status == "supported":
+        if "not_offered" in marks and requested_status in (None, "supported"):
             return "unsupported"
         if all(action.get("reached_today") == "staff only" or action.get("who") == "staff" for action in matched_actions):
             if requested_status in ("intentional_human_handoff", "unsupported", "unknown"):
@@ -582,6 +605,9 @@ def _build_requirements(
     merchant_contact: dict[str, str],
     status: str,
     redactions: list[dict[str, str]],
+    matched_marks: list[dict[str, Any]] | None = None,
+    interfaces: list[dict[str, Any]] | None = None,
+    notes: list[str] | None = None,
 ) -> dict[str, Any]:
     raw_terms = spec.get("material_terms") if isinstance(spec.get("material_terms"), dict) else {}
     material_terms = {
@@ -676,6 +702,26 @@ def _build_requirements(
             "notes": notes_text,
         }
 
+    # The enablement map and inventory decide whether a write needs confirmation;
+    # approvals text cannot switch it off.
+    needs_confirmation = (
+        any(row.get("mark") == "needs_approval" for row in (matched_marks or []))
+        or any(bool(a.get("changes")) or a.get("money") not in (None, "none") for a in matched_actions)
+    )
+    if needs_confirmation and status in ("supported", "intentional_human_handoff") and not consent["required"]:
+        consent = {
+            "required": True,
+            "mechanism": (
+                "staff_confirmation" if status == "intentional_human_handoff" else "explicit_human_approval"
+            ),
+            "notes": "Requires explicit human confirmation of exact material terms before committing.",
+        }
+        if notes is not None:
+            notes.append(
+                f"consent_required_restored:{jid}: map/inventory require confirmation; "
+                "approvals cannot disable it."
+            )
+
     # Require explicitly merchant-approved public contact text for staff fallback;
     # NEVER promote internal decisions.json notes to customer-facing staff instructions.
     raw_fallback = spec.get("staff_fallback") if isinstance(spec.get("staff_fallback"), dict) else {}
@@ -689,6 +735,17 @@ def _build_requirements(
         clean_target: str | None = None
         if raw_target is not None:
             canon_t, reason = normalize_public_url(raw_target.strip(), allow_tel=True, allow_fragment=False)
+            if canon_t is not None:
+                # A fallback target must be the approved contact or one of this journey's grounded interfaces.
+                approved_targets = {
+                    iface.get("url") for iface in (interfaces or []) if iface.get("url")
+                }
+                if _nonempty_str(merchant_contact.get("phone")):
+                    approved_targets.add(f"tel:{merchant_contact['phone']}")
+                if _nonempty_str(merchant_contact.get("url")):
+                    approved_targets.add(merchant_contact["url"])
+                if canon_t not in approved_targets:
+                    canon_t, reason = None, "ungrounded_staff_contact_target"
             if canon_t is not None:
                 clean_target = canon_t
             else:
@@ -966,6 +1023,19 @@ def build_capability_profile_with_audit(
     journeys: list[dict[str, Any]] = []
     mode = str(inventory.get("mode", "docs"))
 
+    # Every URL declared or observed as a customer web page, across all journeys.
+    web_page_endpoints: set[tuple[str, str]] = set()
+    for spec in journey_specs.values():
+        page_urls = [u for u in (spec.get("inspected_urls") or []) if _nonempty_str(u)]
+        for raw_iface in spec.get("interfaces") or []:
+            if isinstance(raw_iface, dict) and raw_iface.get("kind") in ("signed_out_web", "authenticated_web"):
+                if _nonempty_str(raw_iface.get("url")):
+                    page_urls.append(raw_iface["url"])
+        for raw_url in page_urls:
+            hp = canonical_host_and_path(raw_url.strip())
+            if hp is not None:
+                web_page_endpoints.add(hp)
+
     for jid in sorted(journey_specs, key=_journey_sort_key):
         spec = journey_specs[jid]
         requested_action_ids = [str(aid).strip() for aid in (spec.get("action_ids") or []) if _nonempty_str(aid)]
@@ -1114,6 +1184,7 @@ def build_capability_profile_with_audit(
                     inventory_signin,
                     build_redactions,
                     notes,
+                    frozenset(web_page_endpoints),
                 )
                 if clean_iface is not None:
                     interfaces.append(clean_iface)
@@ -1155,7 +1226,8 @@ def build_capability_profile_with_audit(
             jid=jid,
         )
         requirements = _build_requirements(
-            spec, jid, matched_actions, merchant_contact, status, build_redactions
+            spec, jid, matched_actions, merchant_contact, status, build_redactions,
+            matched_marks=matched_marks, interfaces=interfaces, notes=notes,
         )
         public_visibility = _build_public_visibility(
             spec.get("public_visibility"), jid, build_redactions
@@ -1327,6 +1399,28 @@ def _scan_object_strings(
     elif isinstance(value, dict):
         for key, item in value.items():
             _scan_object_strings(item, f"{path}.{key}", errors, check_emails=check_emails, check_urls=check_urls)
+
+
+_PUBLIC_EVIDENCE_SUMMARIES = {
+    "inventory.json": "Customer action {ref} is recorded in the merchant inventory.",
+    "map.json": "Enablement map entry {ref}.",
+    "decisions.json": "Office-hours decision {ref}.",
+    "bridge.json": "Bridge specification entry {ref}.",
+    "survey/findings.jsonl": "Survey finding {ref}.",
+}
+
+
+def _public_evidence_ref_and_summary(evidence: dict[str, Any]) -> tuple[str, str]:
+    """Return an ID-only ref and a fixed-template summary for one non-URL evidence entry."""
+    raw_ref = str(evidence.get("ref") or evidence.get("evidence_id") or "").strip()
+    source_file = str(evidence.get("source_file") or "")
+    if source_file == "inventory.json":
+        # Inventory refs carry raw "where" locations after the action ID; keep the ID only.
+        ref = raw_ref.split(" (", 1)[0].strip()
+    else:
+        ref = raw_ref
+    template = _PUBLIC_EVIDENCE_SUMMARIES.get(source_file, "Evidence record {ref}.")
+    return ref, template.format(ref=ref)
 
 
 def export_capability_profile(
@@ -1594,9 +1688,12 @@ def export_capability_profile(
                     continue
                 ev_copy["ref"] = canon_ref
             else:
-                ev_copy["ref"] = scan_and_redact_text(
-                    ev_copy["ref"], f"journeys.{jid}.source_evidence[{idx}].ref", redactions
-                )
+                # Raw evidence stays in the internal profile. The public projection names
+                # the source record by ID and digest only, never its free text or locations.
+                ev_copy["ref"], ev_copy["summary"] = _public_evidence_ref_and_summary(ev_copy)
+            ev_copy["ref"] = scan_and_redact_text(
+                ev_copy["ref"], f"journeys.{jid}.source_evidence[{idx}].ref", redactions
+            )
             ev_copy["summary"] = scan_and_redact_text(
                 ev_copy["summary"], f"journeys.{jid}.source_evidence[{idx}].summary", redactions
             )
@@ -1794,6 +1891,7 @@ def validate_capability_profile(
     errors: list[str] = []
     if not isinstance(data, dict):
         return ["/: expected JSON object"]
+    errors.extend(schema_errors(data, load_schema("capability-profile.schema.json")))
 
     expected_top = {
         "schema_version", "artifact_kind", "artifact_sensitivity", "artifact_guarantee",
@@ -2104,6 +2202,7 @@ def validate_verification_result(data: Any) -> list[str]:
     errors: list[str] = []
     if not isinstance(data, dict):
         return ["/: expected JSON object"]
+    errors.extend(schema_errors(data, load_schema("verification-result.schema.json")))
 
     req_top = {
         "schema_version", "contract_note", "merchant_origin",

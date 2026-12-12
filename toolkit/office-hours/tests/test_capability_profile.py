@@ -794,5 +794,252 @@ class CapabilityProfileTests(unittest.TestCase):
         self.assertIn("bridge_has_open_blocking", {c["code"] for c in blocked_recon["conflicts"]})
 
 
+def _mutated_fixture(tmp: Path, fixture: str, mutate) -> Path:
+    """Copy a fixture's inputs into tmp and apply mutate(docs) to its parsed JSON files."""
+    inputs = tmp / fixture
+    shutil.copytree(FIXTURES_ROOT / fixture / "inputs", inputs)
+    docs = {
+        path.name: json.loads(path.read_text(encoding="utf-8"))
+        for path in inputs.glob("*.json")
+    }
+    mutate(docs)
+    for name, data in docs.items():
+        (inputs / name).write_text(json.dumps(data), encoding="utf-8")
+    return inputs
+
+
+def _export(inputs: Path, desk_poppy=None):
+    profile, _notes, audit = CP.build_capability_profile_with_audit(inputs)
+    bundle = CP.export_capability_profile(profile, desk_poppy=desk_poppy, build_audit=audit)
+    public_text = json.dumps(bundle["public_profile"])
+    trace_text = json.dumps(bundle["export_trace"])
+    poppy_doc = bundle["poppy_result"].document
+    return bundle, public_text, bundle["agent_instructions_md"], trace_text, poppy_doc
+
+
+class ReauditOneTests(unittest.TestCase):
+    """Regression tests for the findings of independent re-audit #1 (each failed on 74c2281)."""
+
+    def test_reaudit_b2_web_form_url_cannot_be_advertised_as_mcp_with_active_auth(self):
+        def mutate(docs):
+            iface = docs["disclosure-approvals.json"]["journeys"]["book"]["interfaces"][0]
+            iface["url"] = "https://ridge-cycles.example/service/book"
+            iface["auth_mechanism"] = "poppy_session"
+        with tempfile.TemporaryDirectory() as tmp:
+            inputs = _mutated_fixture(Path(tmp), "fixture_b_native_mcp_api", mutate)
+            bundle, public_text, _md, _trace, poppy_doc = _export(inputs)
+            book = next(j for j in bundle["public_profile"]["journeys"] if j["journey_id"] == "book")
+            for iface in book["interfaces"]:
+                if iface["kind"] in ("existing_mcp", "existing_api"):
+                    self.assertNotIn("/service/book", iface["url"])
+            self.assertNotIn(
+                "https://ridge-cycles.example/service/book",
+                [api["url"] for api in (poppy_doc or {}).get("apis", [])],
+            )
+
+    def test_reaudit_b3_decision_findings_and_nested_private_urls_stay_out_of_public_outputs(self):
+        def mutate(docs):
+            for dec in docs["decisions.json"]["decisions"]:
+                if dec["id"] == "OH-04":
+                    dec["found"] = "Private staff line +1-555-0177"
+            docs["disclosure-approvals.json"]["journeys"]["book"]["interfaces"][0]["description"] = (
+                "Start at https://harbor-kayak.example/go?next=https://127.0.0.1/admin today."
+            )
+        with tempfile.TemporaryDirectory() as tmp:
+            inputs = _mutated_fixture(Path(tmp), "fixture_a_browser_only", mutate)
+            _bundle, public_text, md, _trace, poppy_doc = _export(inputs)
+            for label, text in (("public", public_text), ("instructions", md), ("poppy", json.dumps(poppy_doc))):
+                with self.subTest(output=label):
+                    self.assertNotIn("555-0177", text)
+                    self.assertNotIn("127.0.0.1", text)
+        for url in (
+            "https://harbor-kayak.example/go?next=https://127.0.0.1/admin",
+            "https://harbor-kayak.example/go?next=https%3A%2F%2F127.0.0.1%2Fadmin",
+            "https://harbor-kayak.example/go?next=//127.0.0.1/admin",
+        ):
+            with self.subTest(url=url):
+                self.assertFalse(CP.validate_public_url(url)[0])
+
+    def test_reaudit_b4_trace_never_echoes_invalid_kinds_or_bridge_blocker_text(self):
+        def mutate_c(docs):
+            docs["disclosure-approvals.json"]["journeys"]["instant_vip_upgrade"]["interfaces"][0]["kind"] = (
+                "https://cedar-spa.example/vip"
+            )
+        def mutate_b(docs):
+            docs["bridge.json"]["open_blocking"] = ["Internal billing PIN is 7714"]
+        with tempfile.TemporaryDirectory() as tmp:
+            inputs_c = _mutated_fixture(Path(tmp), "fixture_c_mixed_adversarial", mutate_c)
+            _b, _p, _md, trace_c, _d = _export(inputs_c)
+            self.assertNotIn("cedar-spa.example/vip", trace_c)
+            inputs_b = _mutated_fixture(Path(tmp), "fixture_b_native_mcp_api", mutate_b)
+            desk = json.loads((inputs_b / "desk_poppy_reconciled.json").read_text(encoding="utf-8"))
+            bundle_b, public_b, md_b, trace_b, poppy_b = _export(inputs_b, desk_poppy=desk)
+            for text in (trace_b, public_b, md_b, json.dumps(poppy_b)):
+                self.assertNotIn("7714", text)
+            recon = bundle_b["export_trace"]["poppy_adapter"]["reconciliation"]
+            self.assertEqual(recon["status"], "conflict_requires_owner_resolution")
+
+    def test_reaudit_b5_invalid_punycode_and_non_ascii_ports_are_rejected(self):
+        for origin in (
+            "https://xn--a.example",
+            "https://harbor-kayak.example:４４３",
+            "https://harbor-kayak.ｅxample",
+        ):
+            with self.subTest(origin=origin):
+                self.assertIsNone(CP.normalize_public_origin(origin)[0])
+                self.assertFalse(CP.validate_public_url(origin + "/book")[0])
+        self.assertEqual(
+            CP.normalize_public_origin("https://xn--bcher-kva.example")[0], "https://xn--bcher-kva.example"
+        )
+
+        def mutate(docs):
+            docs["disclosure-approvals.json"]["merchant"]["origin"] = "https://xn--a.example"
+        with tempfile.TemporaryDirectory() as tmp:
+            inputs = _mutated_fixture(Path(tmp), "fixture_a_browser_only", mutate)
+            bundle, _p, _md, _t, poppy_doc = _export(inputs)
+            self.assertIsNone(poppy_doc)
+            self.assertIsNone(bundle["public_profile"]["merchant"]["origin"])
+
+    def test_reaudit_b6_desk_without_snapshot_or_with_bad_snapshot_shape_never_reconciles(self):
+        def mutate(docs):
+            docs["disclosure-approvals.json"]["merchant"]["desk_discovery"] = {"has_act_desk": True}
+        with tempfile.TemporaryDirectory() as tmp:
+            inputs = _mutated_fixture(Path(tmp), "fixture_b_native_mcp_api", mutate)
+            bundle, *_ = _export(inputs)
+            recon = bundle["export_trace"]["poppy_adapter"]["reconciliation"]
+            self.assertEqual(recon["status"], "conflict_requires_owner_resolution")
+
+        inputs_b = FIXTURES_ROOT / "fixture_b_native_mcp_api" / "inputs"
+        desk = json.loads((inputs_b / "desk_poppy_reconciled.json").read_text(encoding="utf-8"))
+        desk["apis"][0]["description"] = False
+        bundle, *_ = _export(inputs_b, desk_poppy=desk)
+        recon = bundle["export_trace"]["poppy_adapter"]["reconciliation"]
+        self.assertEqual(recon["status"], "conflict_requires_owner_resolution")
+
+    def test_reaudit_new1_write_confirmation_cannot_be_disabled_for_needs_approval_actions(self):
+        def mutate(docs):
+            docs["disclosure-approvals.json"]["journeys"]["book"]["consent_write_approval"] = {
+                "required": False, "mechanism": "none_read_only", "notes": "No confirmation.",
+            }
+        with tempfile.TemporaryDirectory() as tmp:
+            inputs = _mutated_fixture(Path(tmp), "fixture_b_native_mcp_api", mutate)
+            bundle, _p, md, _t, _d = _export(inputs)
+            book = next(j for j in bundle["public_profile"]["journeys"] if j["journey_id"] == "book")
+            self.assertTrue(book["requirements"]["consent_write_approval"]["required"])
+            self.assertNotIn("No confirmation required", md)
+
+    def test_reaudit_new2_rejected_staff_contacts_do_not_return_through_fallback(self):
+        def mutate(docs):
+            change = docs["disclosure-approvals.json"]["journeys"]["change"]
+            change["interfaces"][0]["url"] = "tel:+1-555-0142"
+            change["staff_fallback"]["target"] = "tel:+1-555-0142"
+        with tempfile.TemporaryDirectory() as tmp:
+            inputs = _mutated_fixture(Path(tmp), "fixture_a_browser_only", mutate)
+            _b, public_text, md, _t, _d = _export(inputs)
+            self.assertNotIn("555-0142", public_text)
+            self.assertNotIn("555-0142", md)
+
+    def test_reaudit_new3_not_offered_action_cannot_ground_a_supported_journey(self):
+        def mutate(docs):
+            book = docs["disclosure-approvals.json"]["journeys"]["book"]
+            book["action_ids"] = ["A-01", "A-04"]
+            book.pop("status", None)
+            book["interfaces"][0]["url"] = "https://cedar-spa.example/help"
+        with tempfile.TemporaryDirectory() as tmp:
+            inputs = _mutated_fixture(Path(tmp), "fixture_c_mixed_adversarial", mutate)
+            bundle, public_text, md, _t, _d = _export(inputs)
+            statuses = {j["journey_id"]: j["status"] for j in bundle["public_profile"]["journeys"]}
+            self.assertNotEqual(statuses.get("book"), "supported")
+            self.assertNotIn("cedar-spa.example/help", public_text)
+
+    def test_reaudit_new4_standalone_validators_enforce_the_json_schemas(self):
+        expected = FIXTURES_ROOT / "fixture_a_browser_only" / "expected"
+        public = json.loads((expected / "merchant-capability-profile.public.json").read_text(encoding="utf-8"))
+        no_target = deepcopy(public)
+        del no_target["journeys"][0]["requirements"]["staff_fallback"]["target"]
+        self.assertTrue(CP.validate_capability_profile(no_target, public=True))
+        self.assertTrue(CP.validate_capability_profile(no_target, public=False))
+        unapproved = deepcopy(public)
+        unapproved["journeys"][0]["public_visibility"]["approved_for_public_disclosure"] = False
+        self.assertTrue(CP.validate_capability_profile(unapproved, public=False))
+        sample = json.loads((FIXTURES_ROOT / "sample-verification-result.json").read_text(encoding="utf-8"))
+        self.assertEqual(CP.validate_verification_result(sample), [])
+        bad_notes = deepcopy(sample)
+        bad_notes["results"][0]["notes"] = 42
+        self.assertTrue(CP.validate_verification_result(bad_notes))
+
+    def test_reaudit_new5_basic_auth_and_refresh_tokens_are_redacted(self):
+        def mutate(docs):
+            docs["disclosure-approvals.json"]["journeys"]["book"]["interfaces"][0]["description"] = (
+                "Use Authorization: Basic dGVzdDp0ZXN0 or "
+                "https://harbor-kayak.example/book?refresh_token=synthetic123 to book."
+            )
+        with tempfile.TemporaryDirectory() as tmp:
+            inputs = _mutated_fixture(Path(tmp), "fixture_a_browser_only", mutate)
+            _b, public_text, md, _t, _d = _export(inputs)
+            for text in (public_text, md):
+                self.assertNotIn("dGVzdDp0ZXN0", text)
+                self.assertNotIn("synthetic123", text)
+
+    def test_reaudit_new6_public_ipv6_origin_exports(self):
+        def mutate(docs):
+            docs["disclosure-approvals.json"]["merchant"]["origin"] = "https://[2606:4700:4700::1111]"
+        with tempfile.TemporaryDirectory() as tmp:
+            inputs = _mutated_fixture(Path(tmp), "fixture_a_browser_only", mutate)
+            bundle, *_ = _export(inputs)
+            self.assertEqual(bundle["public_profile"]["merchant"]["origin"], "https://[2606:4700:4700::1111]")
+
+
+class SchemaCheckAgreementTests(unittest.TestCase):
+    """The stdlib schema checker must agree with jsonschema where jsonschema is installed."""
+
+    def test_stdlib_schema_checker_agrees_with_jsonschema_on_mutations(self):
+        try:
+            import jsonschema
+        except ImportError:
+            self.skipTest("jsonschema not installed")
+        import random
+        from schema_check import load_schema, schema_errors
+
+        rng = random.Random(7)
+        cases = [
+            (path, "capability-profile.schema.json")
+            for path in sorted(FIXTURES_ROOT.glob("fixture_*/expected/*capability-profile*.json"))
+        ]
+        cases.append((FIXTURES_ROOT / "sample-verification-result.json", "verification-result.schema.json"))
+        values = [None, True, False, 0, -1, 42, 1.5, "", "x", [], {}, "unknown", "supported"]
+
+        def paths(obj, prefix=()):
+            yield prefix
+            if isinstance(obj, dict):
+                for key, val in obj.items():
+                    yield from paths(val, prefix + (key,))
+            elif isinstance(obj, list):
+                for idx, val in enumerate(obj):
+                    yield from paths(val, prefix + (idx,))
+
+        for path, schema_name in cases:
+            doc = json.loads(path.read_text(encoding="utf-8"))
+            schema = load_schema(schema_name)
+            reference = jsonschema.Draft202012Validator(schema)
+            self.assertEqual(schema_errors(doc, schema), [], path.name)
+            candidates = list(paths(doc))[1:]
+            for _ in range(300):
+                mutated = deepcopy(doc)
+                target = rng.choice(candidates)
+                parent = mutated
+                for key in target[:-1]:
+                    parent = parent[key]
+                if isinstance(parent, dict) and rng.random() < 0.3:
+                    del parent[target[-1]]
+                else:
+                    parent[target[-1]] = rng.choice(values)
+                self.assertEqual(
+                    bool(schema_errors(mutated, schema)),
+                    not reference.is_valid(mutated),
+                    f"{path.name} mutation at {target}",
+                )
+
+
 if __name__ == "__main__":
     unittest.main()

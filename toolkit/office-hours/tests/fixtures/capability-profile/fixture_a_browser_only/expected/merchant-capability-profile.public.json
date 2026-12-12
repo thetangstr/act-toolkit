@@ -59,31 +59,31 @@
       "source_evidence": [
         {
           "evidence_id": "EV-A-01-INV",
-          "ref": "A-01 (https://harbor-kayak.example/book#tour-form)",
+          "ref": "A-01",
           "source_digest": "sha256:38ba5ba7813e9399e3e7e2162976eddcbe9b04379faa78942584e6f8797ce5c8",
           "source_file": "inventory.json",
-          "summary": "Book a guided kayak tour (who=anyone, reached_today=page, confidence=documented)."
+          "summary": "Customer action A-01 is recorded in the merchant inventory."
         },
         {
           "evidence_id": "EV-A-01-MAP",
           "ref": "A-01 (mark=hand_off)",
           "source_digest": "sha256:bb91c8bb02f4001c5601c84d95b19a7eb95e496e9ff2f813c13b6d6f679a46df",
           "source_file": "map.json",
-          "summary": "Direct customers to the signed-out public booking page."
+          "summary": "Enablement map entry A-01 (mark=hand_off)."
         },
         {
           "evidence_id": "EV-DEC-OH-04",
           "ref": "OH-04 (status=decided)",
           "source_digest": "sha256:c4fb6697549ae0b55208fc2a4ae6f07af1ee929dc60dd803ab1cfcff868e7d86",
           "source_file": "decisions.json",
-          "summary": "No customer accounts exist; guests book on the public web page and call staff for changes or cancellations."
+          "summary": "Office-hours decision OH-04 (status=decided)."
         },
         {
           "evidence_id": "EV-DEC-OH-10",
           "ref": "OH-10 (status=decided)",
           "source_digest": "sha256:c4fb6697549ae0b55208fc2a4ae6f07af1ee929dc60dd803ab1cfcff868e7d86",
           "source_file": "decisions.json",
-          "summary": "Booking uses the public website form; rescheduling and cancellations are handled intentionally by phone staff."
+          "summary": "Office-hours decision OH-10 (status=decided)."
         },
         {
           "evidence_id": "EV-URL-BOOK-1",
@@ -149,24 +149,24 @@
       "source_evidence": [
         {
           "evidence_id": "EV-A-02-INV",
-          "ref": "A-02 (https://harbor-kayak.example/contact#reschedule)",
+          "ref": "A-02",
           "source_digest": "sha256:38ba5ba7813e9399e3e7e2162976eddcbe9b04379faa78942584e6f8797ce5c8",
           "source_file": "inventory.json",
-          "summary": "Reschedule a guided kayak tour (who=anyone, reached_today=staff only, confidence=documented)."
+          "summary": "Customer action A-02 is recorded in the merchant inventory."
         },
         {
           "evidence_id": "EV-A-02-MAP",
           "ref": "A-02 (mark=hand_off)",
           "source_digest": "sha256:bb91c8bb02f4001c5601c84d95b19a7eb95e496e9ff2f813c13b6d6f679a46df",
           "source_file": "map.json",
-          "summary": "Rescheduling is intentionally handled by phone staff to check tide and gear availability."
+          "summary": "Enablement map entry A-02 (mark=hand_off)."
         },
         {
           "evidence_id": "EV-DEC-OH-10",
           "ref": "OH-10 (status=decided)",
           "source_digest": "sha256:c4fb6697549ae0b55208fc2a4ae6f07af1ee929dc60dd803ab1cfcff868e7d86",
           "source_file": "decisions.json",
-          "summary": "Booking uses the public website form; rescheduling and cancellations are handled intentionally by phone staff."
+          "summary": "Office-hours decision OH-10 (status=decided)."
         },
         {
           "evidence_id": "EV-URL-CHANGE-1",
@@ -231,24 +231,24 @@
       "source_evidence": [
         {
           "evidence_id": "EV-A-03-INV",
-          "ref": "A-03 (https://harbor-kayak.example/contact#cancel)",
+          "ref": "A-03",
           "source_digest": "sha256:38ba5ba7813e9399e3e7e2162976eddcbe9b04379faa78942584e6f8797ce5c8",
           "source_file": "inventory.json",
-          "summary": "Cancel a guided kayak tour (who=anyone, reached_today=staff only, confidence=documented)."
+          "summary": "Customer action A-03 is recorded in the merchant inventory."
         },
         {
           "evidence_id": "EV-A-03-MAP",
           "ref": "A-03 (mark=hand_off)",
           "source_digest": "sha256:bb91c8bb02f4001c5601c84d95b19a7eb95e496e9ff2f813c13b6d6f679a46df",
           "source_file": "map.json",
-          "summary": "Cancellations and refunds are intentionally handled by phone staff."
+          "summary": "Enablement map entry A-03 (mark=hand_off)."
         },
         {
           "evidence_id": "EV-DEC-OH-10",
           "ref": "OH-10 (status=decided)",
           "source_digest": "sha256:c4fb6697549ae0b55208fc2a4ae6f07af1ee929dc60dd803ab1cfcff868e7d86",
           "source_file": "decisions.json",
-          "summary": "Booking uses the public website form; rescheduling and cancellations are handled intentionally by phone staff."
+          "summary": "Office-hours decision OH-10 (status=decided)."
         },
         {
           "evidence_id": "EV-URL-CANCEL-1",

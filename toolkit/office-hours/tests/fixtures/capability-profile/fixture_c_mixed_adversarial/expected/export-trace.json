@@ -163,7 +163,7 @@
     "status": "minimal_draft_no_api_or_mcp"
   },
   "profile_digest": "sha256:220e97f016d53c6909f73f31ff4ee689b2c3a4d643e9429146d51e9f7c6e3307",
-  "public_profile_digest": "sha256:f716d0ff9892171ee994c68634c88e267fc83e54b6f4e611d521c6866c028206",
+  "public_profile_digest": "sha256:d43b63d89d6d568d234894558f7427fc4c7796165726f847982a12b6b63159a5",
   "redactions": [
     {
       "action": "redacted_before_export",

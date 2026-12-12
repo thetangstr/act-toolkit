@@ -37,6 +37,20 @@ PRIVATE_PATH_SEGMENTS = frozenset({
     "intranet",
 })
 
+# Query keys containing any of these fragments are treated as credentials.
+CREDENTIAL_QUERY_KEY_FRAGMENTS = (
+    "token",
+    "secret",
+    "password",
+    "passwd",
+    "apikey",
+    "api_key",
+    "api-key",
+    "signature",
+    "credential",
+    "jwt",
+)
+
 CREDENTIAL_QUERY_KEYS = frozenset({
     "token",
     "api_key",
@@ -49,6 +63,12 @@ CREDENTIAL_QUERY_KEYS = frozenset({
     "access_token",
     "client_secret",
     "bearer",
+    "sig",
+    "sid",
+    "session",
+    "sessionid",
+    "session_id",
+    "authorization",
 })
 
 TEL_RE = re.compile(r"^tel:\+?[0-9][0-9\-() ]{5,24}$")
@@ -56,7 +76,8 @@ EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+)")
 SAFE_EMAIL_DOMAINS = frozenset({"example.com", "example.test"})
 DNS_LABEL_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
 TLD_LABEL_RE = re.compile(r"^(?:[a-z]{2,63}|xn--[a-z0-9-]{2,59})$")
-EMBEDDED_URL_RE = re.compile(r"https?://[^\s<>'\"`)\]}]+", re.IGNORECASE)
+EMBEDDED_URL_RE = re.compile(r"https?://(?:\[[0-9A-Fa-f:.]+\])?[^\s<>'\"`)\]}\[]*", re.IGNORECASE)
+ASCII_DIGITS_RE = re.compile(r"^[0-9]{1,5}$")
 CONTROL_OR_SPACE_RE = re.compile(r"[\s\x00-\x1f\x7f]")
 
 _IPV4_NON_PUBLIC_NETS = (
@@ -91,10 +112,12 @@ SECRET_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
         ),
     ),
     ("bearer_token", re.compile(r"\bBearer\s+[A-Za-z0-9._~+/=-]{8,}\b", re.IGNORECASE)),
+    ("basic_auth", re.compile(r"\bBasic\s+[A-Za-z0-9+/]{8,}={0,2}", re.IGNORECASE)),
+    ("authorization_header", re.compile(r"\bAuthorization\s*:\s*\S+(?:\s+[A-Za-z0-9._~+/=-]{6,})?", re.IGNORECASE)),
     (
         "credential_assignment",
         re.compile(
-            r"\b(?:api_key|apikey|access_token|auth_token|client_secret|secret_key|password|token)"
+            r"\b[A-Za-z0-9_-]*(?:api_key|apikey|api-key|token|secret|password|passwd)"
             r"\s*[:=]\s*['\"]?[A-Za-z0-9._~+/=-]{6,}['\"]?",
             re.IGNORECASE,
         ),
@@ -164,7 +187,7 @@ def _parse_whatwg_ipv4_number(part: str) -> tuple[bool, int | None]:
         if not digits or not all(ch in "0123456789abcdef" for ch in digits):
             return True, None
         return True, int(digits, 16)
-    if not part.isdigit():
+    if not (part.isascii() and part.isdigit()):
         return False, None
     if len(part) > 1 and part.startswith("0"):
         if not all(ch in "01234567" for ch in part):
@@ -212,6 +235,15 @@ def _classify_ipv4_host(host: str) -> tuple[bool, ipaddress.IPv4Address | None, 
     return True, ipaddress.IPv4Address(ipv4_int), canonical
 
 
+def _is_valid_punycode_label(label: str) -> bool:
+    """A-labels must decode to a non-empty Unicode label that round-trips to the same A-label."""
+    try:
+        decoded = label.encode("ascii").decode("idna")
+        return bool(decoded) and decoded.encode("idna").decode("ascii") == label
+    except (UnicodeError, ValueError):
+        return False
+
+
 def validate_public_host(raw_host: str) -> tuple[str | None, str | None]:
     """Validate a public hostname or IP literal -> (canonical_host, error_code)."""
     if not isinstance(raw_host, str) or not raw_host:
@@ -220,6 +252,8 @@ def validate_public_host(raw_host: str) -> tuple[str | None, str | None]:
         return None, "invalid_host"
 
     host = raw_host.strip()
+    if not host.isascii():
+        return None, "non_ascii_host"
     is_bracketed = host.startswith("[") or host.endswith("]")
     if is_bracketed or ":" in host:
         inner = host[1:-1] if (host.startswith("[") and host.endswith("]")) else host
@@ -253,6 +287,8 @@ def validate_public_host(raw_host: str) -> tuple[str | None, str | None]:
     for label in labels:
         if not DNS_LABEL_RE.fullmatch(label):
             return None, "invalid_host_labels"
+        if label.startswith("xn--") and not _is_valid_punycode_label(label):
+            return None, "invalid_punycode_label"
     if not TLD_LABEL_RE.fullmatch(labels[-1]):
         return None, "invalid_host_labels"
     return lowered, None
@@ -270,7 +306,7 @@ def _split_netloc_host_port(netloc: str) -> tuple[str | None, int | None, str | 
         rest = netloc[end + 1 :]
         if not rest:
             return raw_host, None, None
-        if not rest.startswith(":") or not rest[1:].isdigit():
+        if not rest.startswith(":") or not ASCII_DIGITS_RE.fullmatch(rest[1:]):
             return None, None, "invalid_port"
         port = int(rest[1:])
         if not 1 <= port <= 65535:
@@ -281,7 +317,7 @@ def _split_netloc_host_port(netloc: str) -> tuple[str | None, int | None, str | 
         return None, None, "invalid_host"
     if ":" in netloc:
         raw_host, port_str = netloc.rsplit(":", 1)
-        if not port_str or not port_str.isdigit():
+        if not ASCII_DIGITS_RE.fullmatch(port_str):
             return None, None, "invalid_port"
         port = int(port_str)
         if not 1 <= port <= 65535:
@@ -294,6 +330,8 @@ def normalize_public_origin(origin: Any) -> tuple[str | None, str | None, str | 
     """Validate and normalize an https:// origin -> (normalized_origin, domain, error)."""
     if not isinstance(origin, str) or not origin.strip() or CONTROL_OR_SPACE_RE.search(origin) or "\\" in origin:
         return None, None, "origin must be a non-empty https:// URL without whitespace"
+    if not origin.isascii():
+        return None, None, "origin must be ASCII (use punycode for internationalized hosts)"
     parts = urlsplit(origin)
     if parts.scheme.lower() != "https":
         return None, None, "public origin must use https://"
@@ -335,6 +373,21 @@ def _has_private_or_traversal_path(path: str) -> bool:
     return False
 
 
+def _has_nested_url(component: str) -> bool:
+    """Detect URLs (absolute or scheme-relative) nested in a query or fragment, raw or percent-decoded."""
+    if not component:
+        return False
+    variants = {component, unquote(component), unquote(unquote(component))}
+    for candidate in variants:
+        if "://" in candidate:
+            return True
+        for pair in re.split(r"[&;]", candidate):
+            value = pair.split("=", 1)[1] if "=" in pair else pair
+            if value.strip().startswith("//"):
+                return True
+    return False
+
+
 def normalize_public_url(
     url: Any,
     *,
@@ -347,6 +400,8 @@ def normalize_public_url(
     if allow_tel and url.startswith("tel:"):
         return (url, "validated_tel_target") if TEL_RE.fullmatch(url) else (None, "invalid_tel_target")
 
+    if not urlsplit(url).netloc.isascii():
+        return None, "rejected_non_ascii_host"
     parts = urlsplit(url)
     if parts.scheme.lower() != "https":
         return None, "rejected_non_https_url"
@@ -369,8 +424,11 @@ def normalize_public_url(
         for pair in parts.query.split("&"):
             key_raw = pair.split("=", 1)[0].strip()
             key = unquote(key_raw).strip().lower()
-            if key in CREDENTIAL_QUERY_KEYS:
+            if key in CREDENTIAL_QUERY_KEYS or any(frag in key for frag in CREDENTIAL_QUERY_KEY_FRAGMENTS):
                 return None, "rejected_credential_query_param"
+
+    if _has_nested_url(parts.query) or _has_nested_url(parts.fragment):
+        return None, "rejected_nested_url"
 
     if find_text_secrets(url):
         return None, "rejected_secret_in_url"

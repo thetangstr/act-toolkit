@@ -131,7 +131,7 @@
     "status": "minimal_draft_no_api_or_mcp"
   },
   "profile_digest": "sha256:37649062a480aef1f28b22805aaedefbafed0362e61bccf04ee9798f822004c0",
-  "public_profile_digest": "sha256:9297a589235f648426eddebf8648294e7a573a6a943206d76e778577cdde33d2",
+  "public_profile_digest": "sha256:a67aab615ad34d5c26a044f484ac1b02d550dd194745970e7b73539c6a8d7f20",
   "redactions": [],
   "source_inputs": {
     "bridge.json": {

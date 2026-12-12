@@ -8,6 +8,7 @@ auth as active, echoing unsafe snapshot URLs, or auto-publishing.
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from . import AdapterResult
@@ -28,6 +29,7 @@ POPPY_API_TYPES = {"existing_mcp": "mcp", "existing_api": "rest"}
 ALLOWED_TOP_LEVEL_KEYS = frozenset({"protocol_version", "organization", "apis"})
 ALLOWED_ORG_KEYS = frozenset({"name", "domain"})
 ALLOWED_API_KEYS = frozenset({"type", "url", "description"})
+DECISION_ID_RE = re.compile(r"^[A-Z]{1,8}-[0-9]{1,4}$")
 ALLOWED_API_TYPE_VALUES = frozenset({"mcp", "rest"})
 AUTH_SCOPE_KEYS = frozenset({"auth", "scopes", "scope", "oauth", "oauth2", "security", "authentication", "authorization"})
 
@@ -95,10 +97,13 @@ def reconcile_with_act_desk(
     # Check bridge blockers BEFORE returning standalone_no_desk so incomplete bridge
     # claims never silently masquerade as standalone.
     if bridge_open:
+        # Name only decision-ID-shaped entries (e.g. OH-05); never echo free text.
+        named = sorted({item for item in bridge_open if DECISION_ID_RE.fullmatch(item)})
+        named_part = f" ({', '.join(named)})" if named else ""
         conflicts.append({
             "code": "bridge_has_open_blocking",
             "field": "bridge.open_blocking",
-            "summary": f"Bridge specification still has {len(bridge_open)} unresolved blocking decision(s): {', '.join(bridge_open)}.",
+            "summary": f"Bridge specification still has {len(bridge_open)} unresolved blocking decision(s){named_part}.",
         })
 
     if not has_desk:
@@ -122,6 +127,17 @@ def reconcile_with_act_desk(
                 "/.well-known/poppy.json only after owner review."
             ),
         }
+
+    # A declared desk can only be reconciled against the desk's own served snapshot.
+    if desk_poppy is None:
+        conflicts.append({
+            "code": "desk_snapshot_not_supplied",
+            "field": "desk_poppy",
+            "summary": (
+                "An ACT desk is declared but no snapshot of its /.well-known/poppy.json was supplied, "
+                "so the draft cannot be checked against it."
+            ),
+        })
 
     # Validate configured desk_discovery URLs strictly.
     raw_cfg_origin = discovery.get("desk_origin")
@@ -242,6 +258,13 @@ def reconcile_with_act_desk(
                             continue
                         entry_type = entry.get("type")
                         entry_url = entry.get("url")
+                        entry_desc = entry.get("description")
+                        if not isinstance(entry_desc, str) or not entry_desc.strip():
+                            conflicts.append({
+                                "code": "desk_snapshot_invalid",
+                                "field": f"apis[{idx}].description",
+                                "summary": f"Desk Poppy snapshot apis[{idx}] is missing a non-empty description.",
+                            })
                         if not isinstance(entry_type, str) or entry_type not in ALLOWED_API_TYPE_VALUES:
                             conflicts.append({
                                 "code": "desk_snapshot_invalid",
