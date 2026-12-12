@@ -1,0 +1,256 @@
+{
+  "artifact_guarantee": "spec_valid_declaration_only_not_runtime_proof",
+  "artifact_kind": "public_capability_profile",
+  "artifact_sensitivity": "public_approved_projection",
+  "journeys": [
+    {
+      "interfaces": [
+        {
+          "auth_active": false,
+          "auth_mechanism": "session_cookie",
+          "description": "Signed-in web booking portal for massage appointments.",
+          "kind": "authenticated_web",
+          "source_action_ids": [
+            "A-01"
+          ],
+          "url": "https://cedar-spa.example/book"
+        }
+      ],
+      "journey_id": "book",
+      "public_visibility": {
+        "approved_at": "2026-12-09T16:30:00Z",
+        "approved_by": "manager@example.test",
+        "approved_for_public_disclosure": true,
+        "reason": "Public web portal entry approved; admin routes must remain excluded."
+      },
+      "requirements": {
+        "consent_write_approval": {
+          "mechanism": "web_checkout_confirmation",
+          "notes": "Customer confirms card-on-file policy in the web portal.",
+          "required": true
+        },
+        "identity": {
+          "details": "Customer must sign into their Cedar Spa web account.",
+          "kind": "customer_account",
+          "required": true
+        },
+        "inputs": [
+          "treatment_type",
+          "date",
+          "time"
+        ],
+        "material_terms": {
+          "cancellation_change_policy": "24-hour cancellation notice required by phone; 50% fee for late cancellation.",
+          "deposit": "Card on file required; charged at appointment",
+          "price": "$120.00 for 60-minute massage",
+          "tax_and_fees": "unknown",
+          "waivers_and_eligibility": "Health intake form completed before first visit."
+        },
+        "staff_fallback": {
+          "available": true,
+          "channel": "phone",
+          "notes": "Call the front desk during spa hours.",
+          "target": "tel:+1-555-0199"
+        }
+      },
+      "source_evidence": [
+        {
+          "evidence_id": "EV-A-01-INV",
+          "ref": "A-01 (https://cedar-spa.example/book#session-form)",
+          "source_digest": "sha256:46335546d1897110d1f2907290590b03a061b60698f1a7be03b364a4ff6064da",
+          "source_file": "inventory.json",
+          "summary": "Book a massage session (who=signed-in customer, reached_today=page, confidence=documented)."
+        },
+        {
+          "evidence_id": "EV-A-01-MAP",
+          "ref": "A-01 (mark=hand_off)",
+          "source_digest": "sha256:0ab836a09b0e5cff70ef34e566a9aaac9ee4d834620096755c6e45a46753597e",
+          "source_file": "map.json",
+          "summary": "Direct customers to the authenticated web booking portal."
+        },
+        {
+          "evidence_id": "EV-DEC-OH-09",
+          "ref": "OH-09 (status=decided)",
+          "source_digest": "sha256:7459fc97da0fd2b9bb971751ee8834d483b4b71bb8f5a78b6aa5dba8e6344284",
+          "source_file": "decisions.json",
+          "summary": "Booking happens on the signed-in web portal; reschedule behavior is unconfirmed; cancellations are staff-only."
+        }
+      ],
+      "status": "supported",
+      "title": "Book a massage session",
+      "verification_level": "declared"
+    },
+    {
+      "interfaces": [],
+      "journey_id": "change",
+      "public_visibility": {
+        "approved_at": "2026-12-09T16:30:00Z",
+        "approved_by": "manager@example.test",
+        "approved_for_public_disclosure": true,
+        "reason": "Honest unknown status approved so assistants do not guess."
+      },
+      "requirements": {
+        "consent_write_approval": {
+          "mechanism": "unknown",
+          "notes": "Do not assume online rescheduling is supported; contact staff to confirm.",
+          "required": true
+        },
+        "identity": {
+          "details": "Self-serve reschedule support has not been confirmed.",
+          "kind": "customer_account",
+          "required": true
+        },
+        "inputs": [],
+        "material_terms": {
+          "cancellation_change_policy": "unknown",
+          "deposit": "unknown",
+          "price": "unknown",
+          "tax_and_fees": "unknown",
+          "waivers_and_eligibility": "unknown"
+        },
+        "staff_fallback": {
+          "available": true,
+          "channel": "phone",
+          "notes": "Call front desk for reschedule assistance.",
+          "target": "tel:+1-555-0199"
+        }
+      },
+      "source_evidence": [
+        {
+          "evidence_id": "EV-A-02-INV",
+          "ref": "A-02 (https://cedar-spa.example/help#reschedule)",
+          "source_digest": "sha256:46335546d1897110d1f2907290590b03a061b60698f1a7be03b364a4ff6064da",
+          "source_file": "inventory.json",
+          "summary": "Reschedule a massage session (who=signed-in customer, reached_today=page, confidence=unknown)."
+        },
+        {
+          "evidence_id": "EV-A-02-MAP",
+          "ref": "A-02 (mark=hand_off)",
+          "source_digest": "sha256:0ab836a09b0e5cff70ef34e566a9aaac9ee4d834620096755c6e45a46753597e",
+          "source_file": "map.json",
+          "summary": "Online reschedule behavior is unconfirmed and remains unknown."
+        },
+        {
+          "evidence_id": "EV-DEC-OH-09",
+          "ref": "OH-09 (status=decided)",
+          "source_digest": "sha256:7459fc97da0fd2b9bb971751ee8834d483b4b71bb8f5a78b6aa5dba8e6344284",
+          "source_file": "decisions.json",
+          "summary": "Booking happens on the signed-in web portal; reschedule behavior is unconfirmed; cancellations are staff-only."
+        }
+      ],
+      "status": "unknown",
+      "title": "Reschedule a massage session",
+      "verification_level": "declared"
+    },
+    {
+      "interfaces": [
+        {
+          "auth_active": false,
+          "auth_mechanism": "staff_channel",
+          "description": "Call front-desk staff to cancel a massage session.",
+          "kind": "staff_handoff",
+          "source_action_ids": [
+            "A-03"
+          ],
+          "url": "tel:+1-555-0199"
+        }
+      ],
+      "journey_id": "cancel",
+      "public_visibility": {
+        "approved_at": "2026-12-09T16:30:00Z",
+        "approved_by": "manager@example.test",
+        "approved_for_public_disclosure": true,
+        "reason": "Staff-only cancellation handoff approved for public disclosure."
+      },
+      "requirements": {
+        "consent_write_approval": {
+          "mechanism": "staff_confirmation",
+          "notes": "Staff confirms cancellation and any late fee on the phone.",
+          "required": true
+        },
+        "identity": {
+          "details": "Front desk verifies name and appointment date by phone.",
+          "kind": "staff_verified",
+          "required": true
+        },
+        "inputs": [
+          "customer_name",
+          "appointment_date"
+        ],
+        "material_terms": {
+          "cancellation_change_policy": "Must call front desk at least 24 hours ahead to avoid a 50% fee.",
+          "deposit": "Late cancellation fee charged to card on file",
+          "price": "$0.00 fee with 24+ hours notice; 50% fee inside 24 hours",
+          "tax_and_fees": "unknown",
+          "waivers_and_eligibility": "Medical exceptions reviewed by spa manager."
+        },
+        "staff_fallback": {
+          "available": true,
+          "channel": "phone",
+          "notes": "Call front desk; internal escalation uses [REDACTED_SECRET] and must be stripped.",
+          "target": "tel:+1-555-0199"
+        }
+      },
+      "source_evidence": [
+        {
+          "evidence_id": "EV-A-03-INV",
+          "ref": "A-03 (https://cedar-spa.example/policies#cancellations)",
+          "source_digest": "sha256:46335546d1897110d1f2907290590b03a061b60698f1a7be03b364a4ff6064da",
+          "source_file": "inventory.json",
+          "summary": "Cancel a massage session (who=signed-in customer, reached_today=staff only, confidence=documented)."
+        },
+        {
+          "evidence_id": "EV-A-03-MAP",
+          "ref": "A-03 (mark=hand_off)",
+          "source_digest": "sha256:0ab836a09b0e5cff70ef34e566a9aaac9ee4d834620096755c6e45a46753597e",
+          "source_file": "map.json",
+          "summary": "Cancellations are handled exclusively by front-desk staff."
+        },
+        {
+          "evidence_id": "EV-DEC-OH-09",
+          "ref": "OH-09 (status=decided)",
+          "source_digest": "sha256:7459fc97da0fd2b9bb971751ee8834d483b4b71bb8f5a78b6aa5dba8e6344284",
+          "source_file": "decisions.json",
+          "summary": "Booking happens on the signed-in web portal; reschedule behavior is unconfirmed; cancellations are staff-only."
+        }
+      ],
+      "status": "intentional_human_handoff",
+      "title": "Cancel a massage session",
+      "verification_level": "declared"
+    }
+  ],
+  "merchant": {
+    "contact": {
+      "hours": "Mon-Sun 09:00-20:00 local time",
+      "phone": "+1-555-0199",
+      "url": "https://cedar-spa.example/contact"
+    },
+    "name": "Cedar Spa",
+    "origin": "https://cedar-spa.example",
+    "read_at": "Cedar Spa booking portal notes, 2026-12-09",
+    "source_mode": "docs"
+  },
+  "schema_version": "1.0",
+  "source_inputs": {
+    "bridge.json": {
+      "present": false,
+      "sha256": null
+    },
+    "decisions.json": {
+      "present": true,
+      "sha256": "sha256:7459fc97da0fd2b9bb971751ee8834d483b4b71bb8f5a78b6aa5dba8e6344284"
+    },
+    "disclosure-approvals.json": {
+      "present": true,
+      "sha256": "sha256:3dde0743cf9a8bcacb228e8880b9219a29b9f69920d84128cade6eb31ab11ca8"
+    },
+    "inventory.json": {
+      "present": true,
+      "sha256": "sha256:46335546d1897110d1f2907290590b03a061b60698f1a7be03b364a4ff6064da"
+    },
+    "map.json": {
+      "present": true,
+      "sha256": "sha256:0ab836a09b0e5cff70ef34e566a9aaac9ee4d834620096755c6e45a46753597e"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "decisions": [
+    {
+      "id": "OH-08",
+      "status": "decided",
+      "found": "Member balance ledger contains internal billing notes and is withheld from assistant disclosure.",
+      "citations": [
+        "https://cedar-spa.example/help#ledger"
+      ],
+      "asked": "For each listed signed-in read, may an assistant read these records for this customer without an approval each time?",
+      "options": [
+        {
+          "key": "a",
+          "label": "Allow reads of the signed-in customer's own records.",
+          "cost": "Check scope and review the fields returned by each read."
+        },
+        {
+          "key": "b",
+          "label": "Keep some or all reads on the site.",
+          "cost": "Customers switch to the site to see those records."
+        }
+      ],
+      "recommended": "b",
+      "changes": [
+        "map.actions[].mark",
+        "bridge.operations"
+      ],
+      "answer": "b",
+      "answered_by": "manager@example.test",
+      "at": "2026-12-09T16:00:00Z",
+      "note": "Keep member ledger on the website only; do not expose publicly.",
+      "action_decisions": {
+        "A-04": "not_offered"
+      }
+    },
+    {
+      "id": "OH-09",
+      "status": "decided",
+      "found": "Booking happens on the signed-in web portal; reschedule behavior is unconfirmed; cancellations are staff-only.",
+      "citations": [
+        "https://cedar-spa.example/book#session-form",
+        "https://cedar-spa.example/help#reschedule",
+        "https://cedar-spa.example/policies#cancellations"
+      ],
+      "asked": "For each listed change or charge, should the assistant prepare it for human approval, hand it off, or omit it?",
+      "options": [
+        {
+          "key": "a",
+          "label": "Prepare selected actions for the customer's approval and mark the rest for hand-off or omission.",
+          "cost": "Build a human approval step in a later version."
+        },
+        {
+          "key": "b",
+          "label": "Keep these actions on the site or with staff.",
+          "cost": "Customers leave the conversation to complete them."
+        },
+        {
+          "key": "c",
+          "label": "Keep selected actions out of the assistant entirely.",
+          "cost": "Customers must find another way to complete those actions."
+        }
+      ],
+      "recommended": "b",
+      "changes": [
+        "map.actions[].mark"
+      ],
+      "answer": "b",
+      "answered_by": "manager@example.test",
+      "at": "2026-12-09T16:05:00Z",
+      "note": "Booking stays on the signed-in web portal, reschedule rules are still unknown, and cancellations go to front-desk staff (internal audit note: never reuse header Authorization: Bearer demo-internal-session-99887766).",
+      "action_decisions": {
+        "A-01": "hand_off",
+        "A-02": "hand_off",
+        "A-03": "hand_off"
+      }
+    }
+  ]
+}

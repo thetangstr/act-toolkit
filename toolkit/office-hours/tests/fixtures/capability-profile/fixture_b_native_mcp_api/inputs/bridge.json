@@ -1,0 +1,85 @@
+{
+  "bridge_version": 1,
+  "business": {
+    "name": "Ridge Cycles",
+    "test_business": true
+  },
+  "implementation": "adapter",
+  "signin": {
+    "methods": [
+      "email_code"
+    ],
+    "identifier": {
+      "kind": "email",
+      "label": "Account email"
+    },
+    "new_accounts": false
+  },
+  "calls": {
+    "account": {
+      "status": "exists",
+      "existing_code": [
+        "https://ridge-cycles.example/docs/api#customers"
+      ],
+      "note": "Returns member display name and active service bikes."
+    },
+    "deliver_code": {
+      "status": "to_add",
+      "existing_code": [
+        "https://ridge-cycles.example/docs/api#auth"
+      ],
+      "note": "Sends one-time verification code to the account email."
+    },
+    "resolve_customer": {
+      "status": "exists",
+      "existing_code": [
+        "https://ridge-cycles.example/docs/api#customers"
+      ],
+      "note": "Looks up member_id by lowercase email."
+    }
+  },
+  "operations": [
+    {
+      "name": "list_service_bookings",
+      "path": "/agent-bridge/customers/{customer_id}/bookings",
+      "title": "My bike tune-ups",
+      "description": "Show the signed-in customer's upcoming bicycle service appointments.",
+      "from_actions": [
+        "A-04"
+      ],
+      "existing_code": [
+        "https://ridge-cycles.example/docs/api#rest-bookings"
+      ],
+      "status": "exists"
+    }
+  ],
+  "open_operation": true,
+  "limits": {
+    "signed": 60,
+    "unsigned": 120
+  },
+  "withdrawal": {
+    "revoke_on": [
+      "password_change",
+      "account_closed"
+    ]
+  },
+  "not_built": [
+    {
+      "action": "A-01",
+      "mark": "needs_approval",
+      "why": "Booking write requires explicit customer approval."
+    },
+    {
+      "action": "A-02",
+      "mark": "needs_approval",
+      "why": "Reschedule write requires explicit customer approval."
+    },
+    {
+      "action": "A-03",
+      "mark": "needs_approval",
+      "why": "Cancel write requires explicit customer approval."
+    }
+  ],
+  "open_blocking": []
+}

@@ -149,3 +149,8 @@ Keep the JSON files as the decision record.
 ```sh
 python3 agents-welcomed/office-hours/oh.py render agent-access
 ```
+
+To export a capability profile declaration, plain-language guide, and optional
+Poppy 1.0 draft from these files (after separate merchant public disclosure
+approval, with or without an ACT desk), see
+[capability-profile.md](capability-profile.md).

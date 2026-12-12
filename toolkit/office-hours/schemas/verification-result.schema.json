@@ -1,0 +1,381 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Attachable runtime verification result",
+  "description": "Decoupled runtime evaluation result contract that external evaluators can attach to a Component 1 capability profile without coupling Component 1 to live assistant checks. Strictly separates declared capability metadata from actual named assistant steps and authoritative outcomes.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "contract_note": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "merchant_origin": {
+      "type": "string",
+      "pattern": "^https://[^\\s/?#]+$"
+    },
+    "capability_profile_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "evaluator": {
+      "type": "object",
+      "properties": {
+        "tool": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "mode": {
+          "enum": [
+            "offline_synthetic_fixture",
+            "independent_runtime_eval"
+          ]
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "tool",
+        "mode",
+        "notes"
+      ],
+      "additionalProperties": false
+    },
+    "results": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "journey_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]*$"
+          },
+          "declared": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "enum": [
+                  "supported",
+                  "unsupported",
+                  "unknown",
+                  "intentional_human_handoff"
+                ]
+              },
+              "verification_level": {
+                "enum": [
+                  "declared",
+                  "observed",
+                  "independently_completed"
+                ]
+              },
+              "interface_kinds": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "signed_out_web",
+                    "authenticated_web",
+                    "existing_api",
+                    "existing_mcp",
+                    "staff_handoff"
+                  ]
+                }
+              },
+              "publicly_approved": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "status",
+              "verification_level",
+              "interface_kinds",
+              "publicly_approved"
+            ],
+            "additionalProperties": false
+          },
+          "actual_named_assistant_step": {
+            "type": "object",
+            "properties": {
+              "assistant_name": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "observation_date": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "observation_status": {
+                "enum": [
+                  "observed",
+                  "not_observed",
+                  "not_on_site"
+                ]
+              },
+              "step_reached": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "stopped_reason": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "raw_counts": {
+                "type": "object",
+                "properties": {
+                  "attempts": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "completed": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "reached_final_confirmation": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "blocked": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "wrong_terms": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "permission_prompts": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "attempts",
+                  "completed",
+                  "reached_final_confirmation",
+                  "blocked",
+                  "wrong_terms",
+                  "permission_prompts"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "assistant_name",
+              "observation_date",
+              "observation_status",
+              "step_reached",
+              "stopped_reason",
+              "raw_counts"
+            ],
+            "additionalProperties": false
+          },
+          "authoritative_outcome": {
+            "enum": [
+              "independently_completed",
+              "reaches_final_confirmation_only",
+              "blocked",
+              "unknown",
+              "wrong_terms",
+              "unsupported"
+            ]
+          },
+          "authoritative_readback": {
+            "type": "object",
+            "properties": {
+              "verified": {
+                "type": "boolean"
+              },
+              "system_of_record": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "evidence_ref": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "verified",
+              "system_of_record",
+              "evidence_ref"
+            ],
+            "additionalProperties": false
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "journey_id",
+          "declared",
+          "actual_named_assistant_step",
+          "authoritative_outcome",
+          "authoritative_readback"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "authoritative_outcome": {
+                  "const": "independently_completed"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "actual_named_assistant_step": {
+                  "properties": {
+                    "observation_status": {
+                      "const": "observed"
+                    },
+                    "raw_counts": {
+                      "properties": {
+                        "completed": {
+                          "minimum": 1
+                        }
+                      }
+                    }
+                  }
+                },
+                "authoritative_readback": {
+                  "properties": {
+                    "verified": {
+                      "const": true
+                    },
+                    "system_of_record": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "evidence_ref": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actual_named_assistant_step": {
+                  "properties": {
+                    "raw_counts": {
+                      "properties": {
+                        "completed": {
+                          "minimum": 1
+                        }
+                      },
+                      "required": [
+                        "completed"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "raw_counts"
+                  ]
+                }
+              },
+              "required": [
+                "actual_named_assistant_step"
+              ]
+            },
+            "then": {
+              "properties": {
+                "authoritative_readback": {
+                  "properties": {
+                    "system_of_record": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "evidence_ref": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "authoritative_readback": {
+                  "properties": {
+                    "verified": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "verified"
+                  ]
+                }
+              },
+              "required": [
+                "authoritative_readback"
+              ]
+            },
+            "then": {
+              "properties": {
+                "authoritative_readback": {
+                  "properties": {
+                    "system_of_record": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "evidence_ref": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "contract_note",
+    "merchant_origin",
+    "capability_profile_digest",
+    "recorded_at",
+    "evaluator",
+    "results"
+  ],
+  "additionalProperties": false
+}

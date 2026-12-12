@@ -1,0 +1,340 @@
+{
+  "artifact_guarantee": "spec_valid_declaration_only_not_runtime_proof",
+  "artifact_kind": "internal_capability_profile",
+  "artifact_sensitivity": "internal_restricted_do_not_publish",
+  "journeys": [
+    {
+      "interfaces": [
+        {
+          "auth_active": true,
+          "auth_mechanism": "oauth2",
+          "description": "Book or reschedule bicycle tune-ups with Ridge Cycles.",
+          "kind": "existing_mcp",
+          "source_action_ids": [
+            "A-01"
+          ],
+          "url": "https://ridge-cycles.example/mcp"
+        },
+        {
+          "auth_active": true,
+          "auth_mechanism": "session_cookie",
+          "description": "Signed-in web service booking form.",
+          "kind": "authenticated_web",
+          "source_action_ids": [
+            "A-01"
+          ],
+          "url": "https://ridge-cycles.example/service/book"
+        }
+      ],
+      "journey_id": "book",
+      "public_visibility": {
+        "approved_at": "2026-12-09T15:00:00Z",
+        "approved_by": "ops@example.test",
+        "approved_for_public_disclosure": true,
+        "reason": "Native MCP and signed-in web booking paths approved for public capability profile."
+      },
+      "requirements": {
+        "consent_write_approval": {
+          "mechanism": "explicit_human_approval",
+          "notes": "Show exact package price, drop-off time, and 12-hour policy and obtain customer confirmation before booking.",
+          "required": true
+        },
+        "identity": {
+          "details": "Customer signs in with their Ridge Cycles account via OAuth 2.0 or web session.",
+          "kind": "customer_account",
+          "required": true
+        },
+        "inputs": [
+          "service_package",
+          "date",
+          "time",
+          "bike_type"
+        ],
+        "material_terms": {
+          "cancellation_change_policy": "Free reschedule or cancel up to 12 hours before drop-off.",
+          "deposit": "$0.00 due now; pay at shop pickup",
+          "price": "$85.00 basic tune-up; $165.00 full overhaul",
+          "tax_and_fees": "Parts tax applied at shop pickup if extra parts are approved",
+          "waivers_and_eligibility": "Standard repair estimate approval signed at drop-off for parts over $25."
+        },
+        "staff_fallback": {
+          "available": true,
+          "channel": "phone",
+          "notes": "Call the service counter Tue-Sat 09:00-18:00 local time.",
+          "target": "tel:+1-555-0142"
+        }
+      },
+      "source_evidence": [
+        {
+          "evidence_id": "EV-A-01-INV",
+          "ref": "A-01 (https://ridge-cycles.example/mcp#book, https://ridge-cycles.example/docs/api#mcp-book, https://ridge-cycles.example/service/book#form)",
+          "source_digest": "sha256:6051c36e26d3d6187eb9302957f7147755c7e1f5a773cc5068f1d39189a1ac52",
+          "source_file": "inventory.json",
+          "summary": "Book a bicycle tune-up (who=signed-in customer, reached_today=api, confidence=documented)."
+        },
+        {
+          "evidence_id": "EV-A-01-MAP",
+          "ref": "A-01 (mark=needs_approval)",
+          "source_digest": "sha256:0e104e67b4a65c3dcd372f6a9f579e602a335f9233e9874a94a2ee9b59e91174",
+          "source_file": "map.json",
+          "summary": "Creates a tune-up booking through MCP or web portal after customer confirms terms."
+        },
+        {
+          "evidence_id": "EV-DEC-OH-09",
+          "ref": "OH-09 (status=decided)",
+          "source_digest": "sha256:bee072748ef947c222bcedd91d1aaa052c9d55683aca4b17471385f3e7a98d77",
+          "source_file": "decisions.json",
+          "summary": "Booking, rescheduling, and cancellation mutate service_appointment records; payment is collected in-shop at pickup."
+        },
+        {
+          "evidence_id": "EV-BRIDGE-NB-A-01",
+          "ref": "not_built.A-01 (mark=needs_approval)",
+          "source_digest": "sha256:3b9abe141316d907b4346d08252756617dfcb55f8d5564dcf35478ceaeed8d3d",
+          "source_file": "bridge.json",
+          "summary": "Booking write requires explicit customer approval."
+        },
+        {
+          "evidence_id": "EV-URL-BOOK-1",
+          "ref": "https://ridge-cycles.example/service/book",
+          "source_digest": "sha256:ab91023c488ab55e2bb37023fc2a258846d484b1715327a8e3c01561bb2a555f",
+          "source_file": "inspected_url",
+          "summary": "Observed public URL for journey 'book'."
+        }
+      ],
+      "status": "supported",
+      "title": "Book a bicycle tune-up",
+      "verification_level": "observed"
+    },
+    {
+      "interfaces": [
+        {
+          "auth_active": true,
+          "auth_mechanism": "oauth2",
+          "description": "Book or reschedule bicycle tune-ups with Ridge Cycles.",
+          "kind": "existing_mcp",
+          "source_action_ids": [
+            "A-02"
+          ],
+          "url": "https://ridge-cycles.example/mcp"
+        },
+        {
+          "auth_active": true,
+          "auth_mechanism": "session_cookie",
+          "description": "Signed-in web appointment management page.",
+          "kind": "authenticated_web",
+          "source_action_ids": [
+            "A-02"
+          ],
+          "url": "https://ridge-cycles.example/service/manage"
+        }
+      ],
+      "journey_id": "change",
+      "public_visibility": {
+        "approved_at": "2026-12-09T15:00:00Z",
+        "approved_by": "ops@example.test",
+        "approved_for_public_disclosure": true,
+        "reason": "Native MCP and web reschedule endpoints approved for public disclosure."
+      },
+      "requirements": {
+        "consent_write_approval": {
+          "mechanism": "explicit_human_approval",
+          "notes": "Confirm old and new drop-off times with the customer before committing the change.",
+          "required": true
+        },
+        "identity": {
+          "details": "Signed-in account must own the appointment.",
+          "kind": "customer_account",
+          "required": true
+        },
+        "inputs": [
+          "booking_reference",
+          "new_date",
+          "new_time"
+        ],
+        "material_terms": {
+          "cancellation_change_policy": "Free reschedule up to 12 hours before drop-off.",
+          "deposit": "$0.00 due now",
+          "price": "$0.00 reschedule fee",
+          "tax_and_fees": "none",
+          "waivers_and_eligibility": "Applies only to unstarted service appointments."
+        },
+        "staff_fallback": {
+          "available": true,
+          "channel": "phone",
+          "notes": "Call the service counter for same-day changes.",
+          "target": "tel:+1-555-0142"
+        }
+      },
+      "source_evidence": [
+        {
+          "evidence_id": "EV-A-02-INV",
+          "ref": "A-02 (https://ridge-cycles.example/mcp#change, https://ridge-cycles.example/docs/api#mcp-change, https://ridge-cycles.example/service/manage#reschedule)",
+          "source_digest": "sha256:6051c36e26d3d6187eb9302957f7147755c7e1f5a773cc5068f1d39189a1ac52",
+          "source_file": "inventory.json",
+          "summary": "Reschedule a bicycle tune-up (who=signed-in customer, reached_today=api, confidence=documented)."
+        },
+        {
+          "evidence_id": "EV-A-02-MAP",
+          "ref": "A-02 (mark=needs_approval)",
+          "source_digest": "sha256:0e104e67b4a65c3dcd372f6a9f579e602a335f9233e9874a94a2ee9b59e91174",
+          "source_file": "map.json",
+          "summary": "Reschedules an existing tune-up through MCP or web portal after customer confirms new time."
+        },
+        {
+          "evidence_id": "EV-DEC-OH-09",
+          "ref": "OH-09 (status=decided)",
+          "source_digest": "sha256:bee072748ef947c222bcedd91d1aaa052c9d55683aca4b17471385f3e7a98d77",
+          "source_file": "decisions.json",
+          "summary": "Booking, rescheduling, and cancellation mutate service_appointment records; payment is collected in-shop at pickup."
+        },
+        {
+          "evidence_id": "EV-BRIDGE-NB-A-02",
+          "ref": "not_built.A-02 (mark=needs_approval)",
+          "source_digest": "sha256:3b9abe141316d907b4346d08252756617dfcb55f8d5564dcf35478ceaeed8d3d",
+          "source_file": "bridge.json",
+          "summary": "Reschedule write requires explicit customer approval."
+        },
+        {
+          "evidence_id": "EV-URL-CHANGE-1",
+          "ref": "https://ridge-cycles.example/service/manage",
+          "source_digest": "sha256:1acde3232b124009f6086054adfb145d47e9eee777e7c46fbcfbd2f74375b361",
+          "source_file": "inspected_url",
+          "summary": "Observed public URL for journey 'change'."
+        }
+      ],
+      "status": "supported",
+      "title": "Reschedule a bicycle tune-up",
+      "verification_level": "observed"
+    },
+    {
+      "interfaces": [
+        {
+          "auth_active": true,
+          "auth_mechanism": "oauth2",
+          "description": "REST endpoint to cancel a signed-in customer's bicycle tune-up.",
+          "kind": "existing_api",
+          "source_action_ids": [
+            "A-03"
+          ],
+          "url": "https://api.ridge-cycles.example/v1/appointments/cancel"
+        }
+      ],
+      "journey_id": "cancel",
+      "public_visibility": {
+        "approved_at": "2026-12-09T15:00:00Z",
+        "approved_by": "ops@example.test",
+        "approved_for_public_disclosure": true,
+        "reason": "Customer-scoped REST cancel endpoint approved for public disclosure."
+      },
+      "requirements": {
+        "consent_write_approval": {
+          "mechanism": "explicit_human_approval",
+          "notes": "Cancellation is irreversible; confirm reference and policy with customer first.",
+          "required": true
+        },
+        "identity": {
+          "details": "OAuth 2.0 customer token scoped to appointments:write.",
+          "kind": "customer_account",
+          "required": true
+        },
+        "inputs": [
+          "booking_reference"
+        ],
+        "material_terms": {
+          "cancellation_change_policy": "Free cancellation up to 12 hours before drop-off; late cancellations require calling staff.",
+          "deposit": "No deposit was collected.",
+          "price": "$0.00 cancellation fee up to 12 hours before drop-off",
+          "tax_and_fees": "none",
+          "waivers_and_eligibility": "Irreversible once cancelled; customer must book a new slot."
+        },
+        "staff_fallback": {
+          "available": true,
+          "channel": "phone",
+          "notes": "Call the service counter for cancellations inside 12 hours.",
+          "target": "tel:+1-555-0142"
+        }
+      },
+      "source_evidence": [
+        {
+          "evidence_id": "EV-A-03-INV",
+          "ref": "A-03 (https://api.ridge-cycles.example/v1/appointments/cancel#cancel, https://ridge-cycles.example/docs/api#rest-cancel)",
+          "source_digest": "sha256:6051c36e26d3d6187eb9302957f7147755c7e1f5a773cc5068f1d39189a1ac52",
+          "source_file": "inventory.json",
+          "summary": "Cancel a bicycle tune-up (who=signed-in customer, reached_today=api, confidence=documented)."
+        },
+        {
+          "evidence_id": "EV-A-03-MAP",
+          "ref": "A-03 (mark=needs_approval)",
+          "source_digest": "sha256:0e104e67b4a65c3dcd372f6a9f579e602a335f9233e9874a94a2ee9b59e91174",
+          "source_file": "map.json",
+          "summary": "Cancels an existing tune-up via REST API after customer confirms cancellation terms."
+        },
+        {
+          "evidence_id": "EV-DEC-OH-09",
+          "ref": "OH-09 (status=decided)",
+          "source_digest": "sha256:bee072748ef947c222bcedd91d1aaa052c9d55683aca4b17471385f3e7a98d77",
+          "source_file": "decisions.json",
+          "summary": "Booking, rescheduling, and cancellation mutate service_appointment records; payment is collected in-shop at pickup."
+        },
+        {
+          "evidence_id": "EV-BRIDGE-NB-A-03",
+          "ref": "not_built.A-03 (mark=needs_approval)",
+          "source_digest": "sha256:3b9abe141316d907b4346d08252756617dfcb55f8d5564dcf35478ceaeed8d3d",
+          "source_file": "bridge.json",
+          "summary": "Cancel write requires explicit customer approval."
+        },
+        {
+          "evidence_id": "EV-URL-CANCEL-1",
+          "ref": "https://ridge-cycles.example/docs/api",
+          "source_digest": "sha256:5aa6e2d09aa4780c7ebe57d0f2b6c91bd53de6cc4041c6ca25703eb51a24bac2",
+          "source_file": "inspected_url",
+          "summary": "Observed public URL for journey 'cancel'."
+        }
+      ],
+      "status": "supported",
+      "title": "Cancel a bicycle tune-up",
+      "verification_level": "observed"
+    }
+  ],
+  "merchant": {
+    "contact": {
+      "hours": "Tue-Sat 09:00-18:00 local time",
+      "phone": "+1-555-0142",
+      "url": "https://ridge-cycles.example/contact"
+    },
+    "desk_discovery": {
+      "bridge_open_blocking": [],
+      "bridge_present": true,
+      "desk_mcp_url": "https://desk.ridge-cycles.example/mcp",
+      "desk_origin": "https://desk.ridge-cycles.example",
+      "has_act_desk": true
+    },
+    "name": "Ridge Cycles",
+    "origin": "https://ridge-cycles.example",
+    "read_at": "Ridge Cycles API and MCP guide, 2026-12-09",
+    "source_mode": "docs"
+  },
+  "schema_version": "1.0",
+  "source_inputs": {
+    "bridge.json": {
+      "present": true,
+      "sha256": "sha256:3b9abe141316d907b4346d08252756617dfcb55f8d5564dcf35478ceaeed8d3d"
+    },
+    "decisions.json": {
+      "present": true,
+      "sha256": "sha256:bee072748ef947c222bcedd91d1aaa052c9d55683aca4b17471385f3e7a98d77"
+    },
+    "disclosure-approvals.json": {
+      "present": true,
+      "sha256": "sha256:dc12ce31030ea6f5d20ccd73369521d4ac08d182d3ca36745742e50565d78a9c"
+    },
+    "inventory.json": {
+      "present": true,
+      "sha256": "sha256:6051c36e26d3d6187eb9302957f7147755c7e1f5a773cc5068f1d39189a1ac52"
+    },
+    "map.json": {
+      "present": true,
+      "sha256": "sha256:0e104e67b4a65c3dcd372f6a9f579e602a335f9233e9874a94a2ee9b59e91174"
+    }
+  }
+}

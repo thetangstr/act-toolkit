@@ -1,0 +1,561 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Verified merchant capability profile",
+  "description": "Protocol-neutral Component 1 merchant capability profile (schema_version 1.0). Strictly separates spec-valid capability declaration from runtime assistant completion. Public export fails closed unless every journey has concrete source_evidence and explicit approved_for_public_disclosure: true.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "artifact_kind": {
+      "enum": [
+        "internal_capability_profile",
+        "public_capability_profile"
+      ]
+    },
+    "artifact_sensitivity": {
+      "enum": [
+        "internal_restricted_do_not_publish",
+        "public_approved_projection"
+      ]
+    },
+    "artifact_guarantee": {
+      "const": "spec_valid_declaration_only_not_runtime_proof"
+    },
+    "merchant": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "origin": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^https://[^\\s/?#]+$"
+        },
+        "source_mode": {
+          "enum": [
+            "code",
+            "docs"
+          ]
+        },
+        "read_at": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "contact": {
+          "type": "object",
+          "properties": {
+            "phone": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "url": {
+              "type": "string",
+              "pattern": "^https://[^\\s]+$"
+            },
+            "hours": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "additionalProperties": false
+        },
+        "desk_discovery": {
+          "type": "object",
+          "properties": {
+            "has_act_desk": {
+              "type": "boolean"
+            },
+            "desk_origin": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "desk_mcp_url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "bridge_present": {
+              "type": "boolean"
+            },
+            "bridge_open_blocking": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            }
+          },
+          "required": [
+            "has_act_desk",
+            "bridge_present",
+            "bridge_open_blocking"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "name",
+        "origin",
+        "source_mode",
+        "read_at"
+      ],
+      "additionalProperties": false
+    },
+    "source_inputs": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "present": {
+            "type": "boolean"
+          },
+          "sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "present",
+          "sha256"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "journeys": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "journey_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]*$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "status": {
+            "enum": [
+              "supported",
+              "unsupported",
+              "unknown",
+              "intentional_human_handoff"
+            ]
+          },
+          "interfaces": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "signed_out_web",
+                    "authenticated_web",
+                    "existing_api",
+                    "existing_mcp",
+                    "staff_handoff"
+                  ]
+                },
+                "url": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "auth_active": {
+                  "type": "boolean"
+                },
+                "auth_mechanism": {
+                  "enum": [
+                    "none",
+                    "session_cookie",
+                    "api_key",
+                    "oauth2",
+                    "poppy_session",
+                    "staff_channel"
+                  ]
+                },
+                "source_action_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  }
+                }
+              },
+              "required": [
+                "kind",
+                "url",
+                "description",
+                "auth_active",
+                "auth_mechanism",
+                "source_action_ids"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "requirements": {
+            "type": "object",
+            "properties": {
+              "inputs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              },
+              "material_terms": {
+                "type": "object",
+                "properties": {
+                  "price": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "tax_and_fees": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "deposit": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "cancellation_change_policy": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "waivers_and_eligibility": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "price",
+                  "tax_and_fees",
+                  "deposit",
+                  "cancellation_change_policy",
+                  "waivers_and_eligibility"
+                ],
+                "additionalProperties": false
+              },
+              "identity": {
+                "type": "object",
+                "properties": {
+                  "required": {
+                    "type": "boolean"
+                  },
+                  "kind": {
+                    "enum": [
+                      "none",
+                      "guest_contact",
+                      "customer_account",
+                      "staff_verified"
+                    ]
+                  },
+                  "details": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "required",
+                  "kind",
+                  "details"
+                ],
+                "additionalProperties": false
+              },
+              "consent_write_approval": {
+                "type": "object",
+                "properties": {
+                  "required": {
+                    "type": "boolean"
+                  },
+                  "mechanism": {
+                    "enum": [
+                      "none_read_only",
+                      "web_checkout_confirmation",
+                      "explicit_human_approval",
+                      "staff_confirmation",
+                      "unknown"
+                    ]
+                  },
+                  "notes": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "required",
+                  "mechanism",
+                  "notes"
+                ],
+                "additionalProperties": false
+              },
+              "staff_fallback": {
+                "type": "object",
+                "properties": {
+                  "available": {
+                    "type": "boolean"
+                  },
+                  "channel": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "target": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "notes": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "available",
+                  "channel",
+                  "target",
+                  "notes"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "inputs",
+              "material_terms",
+              "identity",
+              "consent_write_approval",
+              "staff_fallback"
+            ],
+            "additionalProperties": false
+          },
+          "source_evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "evidence_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "source_file": {
+                  "enum": [
+                    "inventory.json",
+                    "decisions.json",
+                    "map.json",
+                    "bridge.json",
+                    "survey/findings.jsonl",
+                    "inspected_url"
+                  ]
+                },
+                "ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "source_digest": {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                },
+                "summary": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "evidence_id",
+                "source_file",
+                "ref",
+                "source_digest",
+                "summary"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "verification_level": {
+            "enum": [
+              "declared",
+              "observed",
+              "independently_completed"
+            ]
+          },
+          "public_visibility": {
+            "type": "object",
+            "properties": {
+              "approved_for_public_disclosure": {
+                "type": "boolean"
+              },
+              "approved_by": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "approved_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "approved_for_public_disclosure",
+              "approved_by",
+              "approved_at",
+              "reason"
+            ],
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "approved_for_public_disclosure": {
+                      "const": true
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "approved_by": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "approved_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "required": [
+          "journey_id",
+          "title",
+          "status",
+          "interfaces",
+          "requirements",
+          "source_evidence",
+          "verification_level",
+          "public_visibility"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "artifact_kind",
+    "artifact_sensitivity",
+    "artifact_guarantee",
+    "merchant",
+    "source_inputs",
+    "journeys"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "artifact_kind": {
+            "const": "internal_capability_profile"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "artifact_sensitivity": {
+            "const": "internal_restricted_do_not_publish"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "artifact_kind": {
+            "const": "public_capability_profile"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "artifact_sensitivity": {
+            "const": "public_approved_projection"
+          },
+          "merchant": {
+            "not": {
+              "required": [
+                "desk_discovery"
+              ]
+            }
+          },
+          "journeys": {
+            "items": {
+              "properties": {
+                "source_evidence": {
+                  "minItems": 1
+                },
+                "public_visibility": {
+                  "properties": {
+                    "approved_for_public_disclosure": {
+                      "const": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

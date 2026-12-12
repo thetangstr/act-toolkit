@@ -1,0 +1,159 @@
+{
+  "after_summary": {
+    "excluded_journey_count": 0,
+    "exported_journey_count": 3,
+    "poppy_status": "minimal_draft_no_api_or_mcp",
+    "redaction_count": 0,
+    "rejected_interface_count": 0
+  },
+  "before_summary": {
+    "candidate_interface_count": 3,
+    "candidate_journey_count": 3
+  },
+  "journey_traces": [
+    {
+      "approved_for_public_disclosure": true,
+      "decision": "exported",
+      "exclusion_reasons": [],
+      "interface_traces": [
+        {
+          "candidate_index": 0,
+          "decision": "exported",
+          "interface_id": "book:iface:0",
+          "kind": "signed_out_web",
+          "reason": "validated_public_https_url",
+          "url": "https://harbor-kayak.example/book"
+        }
+      ],
+      "internal_status": "supported",
+      "internal_verification_level": "observed",
+      "journey_id": "book",
+      "source_evidence_ids": [
+        "EV-A-01-INV",
+        "EV-A-01-MAP",
+        "EV-DEC-OH-04",
+        "EV-DEC-OH-10",
+        "EV-URL-BOOK-1"
+      ]
+    },
+    {
+      "approved_for_public_disclosure": true,
+      "decision": "exported",
+      "exclusion_reasons": [],
+      "interface_traces": [
+        {
+          "candidate_index": 0,
+          "decision": "exported",
+          "interface_id": "change:iface:0",
+          "kind": "staff_handoff",
+          "reason": "validated_tel_target",
+          "url": "tel:+1-555-0101"
+        }
+      ],
+      "internal_status": "intentional_human_handoff",
+      "internal_verification_level": "observed",
+      "journey_id": "change",
+      "source_evidence_ids": [
+        "EV-A-02-INV",
+        "EV-A-02-MAP",
+        "EV-DEC-OH-10",
+        "EV-URL-CHANGE-1"
+      ]
+    },
+    {
+      "approved_for_public_disclosure": true,
+      "decision": "exported",
+      "exclusion_reasons": [],
+      "interface_traces": [
+        {
+          "candidate_index": 0,
+          "decision": "exported",
+          "interface_id": "cancel:iface:0",
+          "kind": "staff_handoff",
+          "reason": "validated_tel_target",
+          "url": "tel:+1-555-0101"
+        }
+      ],
+      "internal_status": "intentional_human_handoff",
+      "internal_verification_level": "observed",
+      "journey_id": "cancel",
+      "source_evidence_ids": [
+        "EV-A-03-INV",
+        "EV-A-03-MAP",
+        "EV-DEC-OH-10",
+        "EV-URL-CANCEL-1"
+      ]
+    }
+  ],
+  "merchant_origin": "https://harbor-kayak.example",
+  "poppy_adapter": {
+    "adapter_name": "poppy",
+    "auto_published": false,
+    "desk_poppy_sha256": null,
+    "draft_generated": true,
+    "field_mappings": [
+      {
+        "source_field": "merchant.name",
+        "target_field": "organization.name"
+      },
+      {
+        "source_field": "merchant.origin",
+        "target_field": "organization.domain"
+      }
+    ],
+    "omitted_claims": [
+      {
+        "interface_kind": "signed_out_web",
+        "journey_id": "book",
+        "reason": "non_api_channel_omitted_from_poppy_apis_to_avoid_inventing_routes_or_fields"
+      },
+      {
+        "journey_id": "change",
+        "reason": "journey_status_intentional_human_handoff_not_exposed_as_poppy_api",
+        "status": "intentional_human_handoff"
+      },
+      {
+        "journey_id": "cancel",
+        "reason": "journey_status_intentional_human_handoff_not_exposed_as_poppy_api",
+        "status": "intentional_human_handoff"
+      }
+    ],
+    "output_file": "poppy.draft.json",
+    "protocol_version": "1.0",
+    "reconciliation": {
+      "conflicts": [],
+      "desk_origin": null,
+      "draft_origin": "https://harbor-kayak.example",
+      "guidance": "Merchant does not run an ACT desk. Publish poppy.draft.json manually at /.well-known/poppy.json only after owner review.",
+      "status": "standalone_no_desk"
+    },
+    "refusal_reasons": [],
+    "status": "minimal_draft_no_api_or_mcp"
+  },
+  "profile_digest": "sha256:37649062a480aef1f28b22805aaedefbafed0362e61bccf04ee9798f822004c0",
+  "public_profile_digest": "sha256:9297a589235f648426eddebf8648294e7a573a6a943206d76e778577cdde33d2",
+  "redactions": [],
+  "source_inputs": {
+    "bridge.json": {
+      "present": false,
+      "sha256": null
+    },
+    "decisions.json": {
+      "present": true,
+      "sha256": "sha256:c4fb6697549ae0b55208fc2a4ae6f07af1ee929dc60dd803ab1cfcff868e7d86"
+    },
+    "disclosure-approvals.json": {
+      "present": true,
+      "sha256": "sha256:42f1be35470f4c080246ab5bc25042479d0f8cf16505a1718dae51c699098618"
+    },
+    "inventory.json": {
+      "present": true,
+      "sha256": "sha256:38ba5ba7813e9399e3e7e2162976eddcbe9b04379faa78942584e6f8797ce5c8"
+    },
+    "map.json": {
+      "present": true,
+      "sha256": "sha256:bb91c8bb02f4001c5601c84d95b19a7eb95e496e9ff2f813c13b6d6f679a46df"
+    }
+  },
+  "trace_version": "1.0"
+}

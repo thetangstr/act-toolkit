@@ -1,0 +1,300 @@
+{
+  "artifact_guarantee": "spec_valid_declaration_only_not_runtime_proof",
+  "artifact_kind": "public_capability_profile",
+  "artifact_sensitivity": "public_approved_projection",
+  "journeys": [
+    {
+      "interfaces": [
+        {
+          "auth_active": false,
+          "auth_mechanism": "none",
+          "description": "Public online booking form for guided kayak tours.",
+          "kind": "signed_out_web",
+          "source_action_ids": [
+            "A-01"
+          ],
+          "url": "https://harbor-kayak.example/book"
+        }
+      ],
+      "journey_id": "book",
+      "public_visibility": {
+        "approved_at": "2026-12-08T18:00:00Z",
+        "approved_by": "owner@example.test",
+        "approved_for_public_disclosure": true,
+        "reason": "Public web booking page and terms approved for external discovery."
+      },
+      "requirements": {
+        "consent_write_approval": {
+          "mechanism": "web_checkout_confirmation",
+          "notes": "Customer reviews full total and policy on the website checkout page before paying.",
+          "required": true
+        },
+        "identity": {
+          "details": "No account required; guests enter name and email or phone at checkout.",
+          "kind": "guest_contact",
+          "required": false
+        },
+        "inputs": [
+          "tour_name",
+          "date",
+          "time",
+          "party_size",
+          "customer_name",
+          "email_or_phone"
+        ],
+        "material_terms": {
+          "cancellation_change_policy": "Free reschedule or cancellation up to 24 hours before launch by calling staff.",
+          "deposit": "Full payment due at online checkout",
+          "price": "$75.00 per paddler",
+          "tax_and_fees": "8.5% local tax calculated at checkout",
+          "waivers_and_eligibility": "Standard paddling waiver signed before launch; minimum age 8."
+        },
+        "staff_fallback": {
+          "available": true,
+          "channel": "phone",
+          "notes": "Call the harbor desk during daily hours 08:00-18:00 local time.",
+          "target": "tel:+1-555-0101"
+        }
+      },
+      "source_evidence": [
+        {
+          "evidence_id": "EV-A-01-INV",
+          "ref": "A-01 (https://harbor-kayak.example/book#tour-form)",
+          "source_digest": "sha256:38ba5ba7813e9399e3e7e2162976eddcbe9b04379faa78942584e6f8797ce5c8",
+          "source_file": "inventory.json",
+          "summary": "Book a guided kayak tour (who=anyone, reached_today=page, confidence=documented)."
+        },
+        {
+          "evidence_id": "EV-A-01-MAP",
+          "ref": "A-01 (mark=hand_off)",
+          "source_digest": "sha256:bb91c8bb02f4001c5601c84d95b19a7eb95e496e9ff2f813c13b6d6f679a46df",
+          "source_file": "map.json",
+          "summary": "Direct customers to the signed-out public booking page."
+        },
+        {
+          "evidence_id": "EV-DEC-OH-04",
+          "ref": "OH-04 (status=decided)",
+          "source_digest": "sha256:c4fb6697549ae0b55208fc2a4ae6f07af1ee929dc60dd803ab1cfcff868e7d86",
+          "source_file": "decisions.json",
+          "summary": "No customer accounts exist; guests book on the public web page and call staff for changes or cancellations."
+        },
+        {
+          "evidence_id": "EV-DEC-OH-10",
+          "ref": "OH-10 (status=decided)",
+          "source_digest": "sha256:c4fb6697549ae0b55208fc2a4ae6f07af1ee929dc60dd803ab1cfcff868e7d86",
+          "source_file": "decisions.json",
+          "summary": "Booking uses the public website form; rescheduling and cancellations are handled intentionally by phone staff."
+        },
+        {
+          "evidence_id": "EV-URL-BOOK-1",
+          "ref": "https://harbor-kayak.example/book",
+          "source_digest": "sha256:a9526de5cd54b2d9b8d184a4c8eb426f680077b14c8eb0da424b1cda723f1781",
+          "source_file": "inspected_url",
+          "summary": "Observed public URL for journey 'book'."
+        }
+      ],
+      "status": "supported",
+      "title": "Book a guided kayak tour",
+      "verification_level": "observed"
+    },
+    {
+      "interfaces": [
+        {
+          "auth_active": false,
+          "auth_mechanism": "staff_channel",
+          "description": "Call Harbor Kayak staff with your reservation code to reschedule.",
+          "kind": "staff_handoff",
+          "source_action_ids": [
+            "A-02"
+          ],
+          "url": "tel:+1-555-0101"
+        }
+      ],
+      "journey_id": "change",
+      "public_visibility": {
+        "approved_at": "2026-12-08T18:00:00Z",
+        "approved_by": "owner@example.test",
+        "approved_for_public_disclosure": true,
+        "reason": "Intentional phone handoff approved so assistants do not invent an online reschedule flow."
+      },
+      "requirements": {
+        "consent_write_approval": {
+          "mechanism": "staff_confirmation",
+          "notes": "Staff confirms the new departure time directly with the customer.",
+          "required": true
+        },
+        "identity": {
+          "details": "Staff confirms reservation code and booking name by phone.",
+          "kind": "staff_verified",
+          "required": true
+        },
+        "inputs": [
+          "reservation_code",
+          "requested_new_date"
+        ],
+        "material_terms": {
+          "cancellation_change_policy": "One free reschedule up to 24 hours before launch; inside 24 hours subject to staff approval.",
+          "deposit": "Existing booking payment transfers to the new departure.",
+          "price": "$0.00 reschedule fee more than 24 hours before launch",
+          "tax_and_fees": "none",
+          "waivers_and_eligibility": "Original waiver remains valid for the rescheduled date."
+        },
+        "staff_fallback": {
+          "available": true,
+          "channel": "phone",
+          "notes": "Call +1-555-0101 daily 08:00-18:00 local time.",
+          "target": "tel:+1-555-0101"
+        }
+      },
+      "source_evidence": [
+        {
+          "evidence_id": "EV-A-02-INV",
+          "ref": "A-02 (https://harbor-kayak.example/contact#reschedule)",
+          "source_digest": "sha256:38ba5ba7813e9399e3e7e2162976eddcbe9b04379faa78942584e6f8797ce5c8",
+          "source_file": "inventory.json",
+          "summary": "Reschedule a guided kayak tour (who=anyone, reached_today=staff only, confidence=documented)."
+        },
+        {
+          "evidence_id": "EV-A-02-MAP",
+          "ref": "A-02 (mark=hand_off)",
+          "source_digest": "sha256:bb91c8bb02f4001c5601c84d95b19a7eb95e496e9ff2f813c13b6d6f679a46df",
+          "source_file": "map.json",
+          "summary": "Rescheduling is intentionally handled by phone staff to check tide and gear availability."
+        },
+        {
+          "evidence_id": "EV-DEC-OH-10",
+          "ref": "OH-10 (status=decided)",
+          "source_digest": "sha256:c4fb6697549ae0b55208fc2a4ae6f07af1ee929dc60dd803ab1cfcff868e7d86",
+          "source_file": "decisions.json",
+          "summary": "Booking uses the public website form; rescheduling and cancellations are handled intentionally by phone staff."
+        },
+        {
+          "evidence_id": "EV-URL-CHANGE-1",
+          "ref": "https://harbor-kayak.example/contact",
+          "source_digest": "sha256:4ea24d335f82eec8376b9b28f407409e8f966767062b6e0b87c8cbc27ad344df",
+          "source_file": "inspected_url",
+          "summary": "Observed public URL for journey 'change'."
+        }
+      ],
+      "status": "intentional_human_handoff",
+      "title": "Reschedule a guided kayak tour",
+      "verification_level": "observed"
+    },
+    {
+      "interfaces": [
+        {
+          "auth_active": false,
+          "auth_mechanism": "staff_channel",
+          "description": "Call Harbor Kayak staff with your reservation code to cancel and request a refund.",
+          "kind": "staff_handoff",
+          "source_action_ids": [
+            "A-03"
+          ],
+          "url": "tel:+1-555-0101"
+        }
+      ],
+      "journey_id": "cancel",
+      "public_visibility": {
+        "approved_at": "2026-12-08T18:00:00Z",
+        "approved_by": "owner@example.test",
+        "approved_for_public_disclosure": true,
+        "reason": "Intentional phone handoff approved for public disclosure."
+      },
+      "requirements": {
+        "consent_write_approval": {
+          "mechanism": "staff_confirmation",
+          "notes": "Staff verifies refund eligibility and confirms cancellation on the call.",
+          "required": true
+        },
+        "identity": {
+          "details": "Staff confirms reservation code and booking name by phone.",
+          "kind": "staff_verified",
+          "required": true
+        },
+        "inputs": [
+          "reservation_code"
+        ],
+        "material_terms": {
+          "cancellation_change_policy": "Cancel by phone at least 24 hours before launch for a full refund.",
+          "deposit": "Refunded to original payment method within 5 business days",
+          "price": "Full refund up to 24 hours before launch; non-refundable inside 24 hours",
+          "tax_and_fees": "Original local tax refunded in full when eligible",
+          "waivers_and_eligibility": "Weather cancellations initiated by Harbor Kayak receive a full refund."
+        },
+        "staff_fallback": {
+          "available": true,
+          "channel": "phone",
+          "notes": "Call +1-555-0101 daily 08:00-18:00 local time.",
+          "target": "tel:+1-555-0101"
+        }
+      },
+      "source_evidence": [
+        {
+          "evidence_id": "EV-A-03-INV",
+          "ref": "A-03 (https://harbor-kayak.example/contact#cancel)",
+          "source_digest": "sha256:38ba5ba7813e9399e3e7e2162976eddcbe9b04379faa78942584e6f8797ce5c8",
+          "source_file": "inventory.json",
+          "summary": "Cancel a guided kayak tour (who=anyone, reached_today=staff only, confidence=documented)."
+        },
+        {
+          "evidence_id": "EV-A-03-MAP",
+          "ref": "A-03 (mark=hand_off)",
+          "source_digest": "sha256:bb91c8bb02f4001c5601c84d95b19a7eb95e496e9ff2f813c13b6d6f679a46df",
+          "source_file": "map.json",
+          "summary": "Cancellations and refunds are intentionally handled by phone staff."
+        },
+        {
+          "evidence_id": "EV-DEC-OH-10",
+          "ref": "OH-10 (status=decided)",
+          "source_digest": "sha256:c4fb6697549ae0b55208fc2a4ae6f07af1ee929dc60dd803ab1cfcff868e7d86",
+          "source_file": "decisions.json",
+          "summary": "Booking uses the public website form; rescheduling and cancellations are handled intentionally by phone staff."
+        },
+        {
+          "evidence_id": "EV-URL-CANCEL-1",
+          "ref": "https://harbor-kayak.example/contact",
+          "source_digest": "sha256:4ea24d335f82eec8376b9b28f407409e8f966767062b6e0b87c8cbc27ad344df",
+          "source_file": "inspected_url",
+          "summary": "Observed public URL for journey 'cancel'."
+        }
+      ],
+      "status": "intentional_human_handoff",
+      "title": "Cancel a guided kayak tour",
+      "verification_level": "observed"
+    }
+  ],
+  "merchant": {
+    "contact": {
+      "hours": "Daily 08:00-18:00 local time",
+      "phone": "+1-555-0101",
+      "url": "https://harbor-kayak.example/contact"
+    },
+    "name": "Harbor Kayak",
+    "origin": "https://harbor-kayak.example",
+    "read_at": "Harbor Kayak public booking pages, 2026-12-08",
+    "source_mode": "docs"
+  },
+  "schema_version": "1.0",
+  "source_inputs": {
+    "bridge.json": {
+      "present": false,
+      "sha256": null
+    },
+    "decisions.json": {
+      "present": true,
+      "sha256": "sha256:c4fb6697549ae0b55208fc2a4ae6f07af1ee929dc60dd803ab1cfcff868e7d86"
+    },
+    "disclosure-approvals.json": {
+      "present": true,
+      "sha256": "sha256:42f1be35470f4c080246ab5bc25042479d0f8cf16505a1718dae51c699098618"
+    },
+    "inventory.json": {
+      "present": true,
+      "sha256": "sha256:38ba5ba7813e9399e3e7e2162976eddcbe9b04379faa78942584e6f8797ce5c8"
+    },
+    "map.json": {
+      "present": true,
+      "sha256": "sha256:bb91c8bb02f4001c5601c84d95b19a7eb95e496e9ff2f813c13b6d6f679a46df"
+    }
+  }
+}
